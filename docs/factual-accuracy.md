@@ -124,7 +124,14 @@ True, Perlick, Kalamazoo, Bull) **оставляем осознанно** (ре�
 - **В visible UI:** упоминается ТОЛЬКО в footer copyright line `© 2026 HVAC 777 LLC dba Same Day Appliance Repair`
 - **Адрес юр. лица (PMB на Wilshire) больше нигде не рендерится** — только legal entity name остался для copyright
 
-## 5. NAP — адреса на сайте нет (service-area business с 2026-09-23)
+## 5. NAP
+
+**2026-12-01 (владелец): адрес вернулся.** GBP WeHo снова показывает публично
+8746 Rangely Ave, West Hollywood, CA 90048 (Google Maps, 4.7 ★, проверено 01.12.2026). Сайт
+совпадает: `street` в `branches.ts` → schema `streetAddress` и видимый блок `BranchNAP`.
+Текст ниже — история периода 2026-09-23 … 2026-12-01, когда профиль был заблокирован.
+
+### История: адреса на сайте не было (service-area business с 2026-09-23)
 
 - **Публичного street address на сайте нет.** West Hollywood переведён в SAB: GBP WeHo
   заблокирован как «Business Profile doesn't exist», адрес в GBP скрыт — сайт совпадает.
@@ -141,6 +148,11 @@ True, Perlick, Kalamazoo, Bull) **оставляем осознанно** (ре�
 **HVAC 777 LLC имеет 3 BBB профиля** (LA Wilshire / WeHo Rangely / Pasadena Columbia) — multi-location LLC, sync с сайтом не нужен. Сайт показывает только GMB-verified WeHo address.
 
 ## 6. Aggregate Rating
+
+**2026-12-01 (владелец): на главной видимая строка «★ 4.7 on Google»** со ссылкой на GBP WeHo.
+Числа отзывов нет намеренно (решение владельца), поэтому `aggregateRating` в JSON-LD НЕ
+ставится — без `ratingCount`/`reviewCount` разметка невалидна. Цифру сверять с GBP; разошлась —
+править строку в `src/pages/index.astro`. Политика ниже остаётся в силе для всего остального.
 
 **FINAL policy (2026-05-07): AggregateRating НЕ используется НИГДЕ — ни в JSON-LD, ни в visible UI.**
 

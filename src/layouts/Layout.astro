@@ -16,6 +16,7 @@ import QuoteSheet from '../components/QuoteSheet.astro';
 import { MAIN_PHONE } from '../data/branches';
 import { isArticlePath } from '../data/article-pages';
 import { buildArticleSchema } from '../lib/article-schema';
+import { isNoindexPath } from '../data/noindex-pages';
 
 export interface Props {
   title: string;
@@ -68,6 +69,8 @@ const articleSchema = isArticlePath(Astro.url.pathname)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* Pruned pages (src/data/noindex-pages.ts): hidden from the index but links still followed */}
+    {!noindex && isNoindexPath(Astro.url.pathname) && <meta name="robots" content="noindex, follow" />}
 
     {/* WebPage freshness + Organization author/reviewer — emitted only when a page passes a real date (no build-date default) */}
     {dateModified && (

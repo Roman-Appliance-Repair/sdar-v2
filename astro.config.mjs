@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { COLLAPSED_COMBOS } from './src/data/combo-collapse';
+import { NOINDEX_PAGES } from './src/data/noindex-pages';
 import react from '@astrojs/react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,6 +120,8 @@ export default defineConfig({
       // so those 56 pages are excluded here.
       filter: (page) => {
         const key = new URL(page).pathname.replace(/^\/|\/$/g, '');
+        // Pruned pages carry robots noindex (src/data/noindex-pages.ts) — keep them out too.
+        if (NOINDEX_PAGES.has(`/${key}/`)) return false;
         return !COLLAPSED_COMBOS.has(key);
       },
       serialize(item) {

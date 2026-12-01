@@ -134,9 +134,11 @@ export const BRANCHES: Branch[] = [
     phone: '(323) 870-4790',
     phoneStatus: 'active',
     email: 'support@samedayappliance.repair',
-    // Service-area business since 2026-09-23: no street line and no door
-    // coordinate anywhere on the site (GBP address hidden). City + ZIP only.
+    // 2026-12-01 (owner): the GBP shows the street address publicly again
+    // (8746 Rangely Ave, checked on Google Maps 01.12.2026), so the site matches it.
+    // Was city + ZIP only from 2026-09-23 while the profile was blocked.
     address: {
+      street: '8746 Rangely Ave',
       city: 'West Hollywood',
       state: 'CA',
       zip: '90048'

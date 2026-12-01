@@ -14,8 +14,9 @@
 - **Зоны:** 7 каунти SoCal — LA, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, San Diego (Santa Barbara добавлен 2026-08-06, San Diego — 2026-08-07)
 - **Часы:** Пн–Сб 8:00–20:00, Вс закрыто. Звонки принимаются 24/7
 - **Цены:** $89 residential / $120 commercial (waived с repair). На mixed-scope страницах — базовая по основной аудитории, секционные цены внутри своих секций; два ценника рядом в одном блоке — никогда. См. §5 + @docs/factual-accuracy.md §9
-- **NAP:** публичного street address на сайте **нет** (с 2026-09-23). West Hollywood переведён в service-area business (GBP заблокирован как «Business Profile doesn't exist», адрес в GBP скрыт) — на сайте только «West Hollywood, CA 90048», без улицы, без `geo`, районы выезда в `serviceNeighborhoods`. Каталоги (Yelp/BBB/BrightLocal) со старым адресом пока не трогаем. См. seo-policies §1 п.2
-- **Aggregate Rating:** не используется нигде (ни в JSON-LD, ни в visible UI). Google берёт rating напрямую из GMB. См. @docs/factual-accuracy.md §6
+- **NAP (с 2026-12-01):** street address WeHo **снова на сайте** — 8746 Rangely Ave, West Hollywood, CA 90048 (`branches.ts`). Решение владельца: GBP WeHo показывает этот адрес публично (проверено на Google Maps 01.12.2026), сайт обязан совпадать. С 2026-09-23 по 2026-12-01 адреса не было — профиль был заблокирован. См. @docs/factual-accuracy.md §5
+- **Rating (с 2026-12-01):** на главной видимая строка «★ 4.7 on Google» со ссылкой на GBP — **без числа отзывов и без `aggregateRating` в JSON-LD** (решение владельца; schema без count невалидна). Цифру сверять с GBP перед правкой. См. @docs/factual-accuracy.md §6
+- **Чистка индекса (с 2026-12-01):** 560 страниц с <30 показов и 0 кликов за 90 дней — `noindex, follow` и вне sitemap, список `src/data/noindex-pages.ts`. Не удалять и не редиректить до замера GSC через 4–8 недель.
 - **Технари в текстах:** Mikhail V., Artur S., David K.
 
 ### Лицензии (4 credentials site-wide — FINAL 2026-05-07)
