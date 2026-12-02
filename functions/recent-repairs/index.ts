@@ -49,7 +49,7 @@ async function feedHtml(ctx: { waitUntil: (p: Promise<unknown>) => void }): Prom
     ctx.waitUntil(cache.put(key, res.clone()));
   }
   const data = (await res.json().catch(() => null)) as { items?: Item[] } | null;
-  const items = (data?.items ?? []).filter((x) => x && typeof x.text === "string" && x.text.trim());
+  const items = (data?.items ?? []).filter((x) => x && typeof x.text === "string" && x.text.trim() && Array.isArray(x.images) && x.images.length > 0);
   return items.length ? items.map(card).join("") : null;
 }
 
