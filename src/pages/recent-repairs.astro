@@ -1,0 +1,61 @@
+---
+// src/pages/recent-repairs.astro
+// Recent repairs log (owner decision 01.12.2026): real jobs we finished, newest first.
+// The shell is static; the cases are injected at request time by functions/recent-repairs/index.ts
+// from the CRM (Fixar) feed of posts that already went out on our Instagram / Facebook / YouTube /
+// Google profiles. A new job shows up without a rebuild, and crawlers read real HTML.
+//
+// Hard rules honoured (CLAUDE.md §5, docs/factual-accuracy.md): the page adds no claims of its own —
+// no star counts, no superlatives, no authorization / "certified technicians" wording. The feed
+// drops posts with those words on the Fixar side (sdarSiteOk). No customer names or addresses: the
+// posts were written without them. Breadcrumbs come from Layout.astro site-wide.
+import Layout from '../layouts/Layout.astro';
+
+const canonical = 'https://samedayappliance.repair/recent-repairs/';
+const title = 'Recent Appliance Repairs in Southern California | Same Day Appliance Repair';
+const description =
+  'Real appliance repairs we finished recently across Southern California: what the customer noticed, what our technician found and what was replaced, with job photos.';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${canonical}#webpage`,
+  name: 'Recent appliance repairs',
+  url: canonical,
+  description,
+  inLanguage: 'en-US',
+};
+---
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head-scripts">
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </Fragment>
+
+  <section class="hub">
+    <div class="container">
+      <p class="hub-eyebrow">Recent repairs · Southern California</p>
+      <h1 class="hub-title">Recent appliance repairs</h1>
+      <p class="hub-intro">
+        Jobs our technicians finished recently, newest first: what the customer noticed, what the
+        diagnosis turned up and what we replaced. Photos and videos are from the job itself. No names or
+        addresses — just the appliance and the repair.
+      </p>
+
+      <div id="recent-repairs-feed" class="rr-feed">
+        <p class="rr-empty">New repairs are being added. Meanwhile, <a href="/book/">book a repair</a> or see <a href="/about/">who we are</a>.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .rr-feed { display: grid; gap: 2rem; max-width: 52rem; margin: 2rem auto 0; }
+  .rr-card { border: 1px solid rgba(0, 0, 0, .1); border-radius: 12px; padding: 1.5rem; background: #fff; }
+  .rr-card__meta { font-size: .875rem; opacity: .7; margin: 0 0 .5rem; }
+  .rr-card__unit { font-size: 1.25rem; margin: 0 0 .75rem; }
+  .rr-card__text p { margin: 0 0 .75rem; line-height: 1.6; }
+  .rr-card__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; margin: 1rem 0 0; }
+  .rr-card__photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+  .rr-card__links { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 0; font-size: .9rem; }
+  .rr-empty { text-align: center; opacity: .8; }
+</style>
