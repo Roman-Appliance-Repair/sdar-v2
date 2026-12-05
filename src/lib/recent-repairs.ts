@@ -60,3 +60,66 @@ export function monthLabel(ym: string): string {
   if (!y || !m || m < 1 || m > 12) throw new Error(`[recent-repairs] bad date "${ym}" (want YYYY-MM)`);
   return `${MONTHS[m - 1]} ${y}`;
 }
+
+// ── Service hubs (2026-12-05) ───────────────────────────────────────────────
+// The same real jobs, picked by appliance type for a service hub (/services/dryer-repair/,
+// /commercial/fryer-repair/…). Residential hubs show residential jobs only, commercial hubs
+// commercial jobs only. Each card keeps its REAL city and links to that city's hub. No match
+// → the block is not rendered; it is never padded with another appliance's jobs.
+
+export const SERVICE_RECENT_MAX = 4;
+
+export interface ServiceMatch {
+  /** Tested against the job's `appliance` (case-insensitive). */
+  include: RegExp;
+  exclude?: RegExp;
+  commercial: boolean;
+}
+
+/** Hub path → which jobs belong there. A hub missing here shows no block. */
+export const SERVICE_MATCH: Record<string, ServiceMatch> = {
+  '/services/dryer-repair/': { include: /dryer/i, commercial: false },
+  '/services/washer-repair/': { include: /washer/i, commercial: false },
+  '/services/laundry-repair/': { include: /washer|dryer/i, commercial: false },
+  '/services/stackable-washer-dryer-repair/': { include: /stackable|combo|washer\/dryer|dryer and washer/i, commercial: false },
+  '/services/refrigerator-repair/': { include: /refrigerator/i, commercial: false },
+  '/services/built-in-refrigerator-repair/': { include: /built-in (refrigerator|freezer)/i, commercial: false },
+  '/services/freezer-repair/': { include: /freezer/i, commercial: false },
+  '/services/ice-maker-repair/': { include: /ice maker|ice machine/i, commercial: false },
+  '/services/dishwasher-repair/': { include: /dishwasher/i, commercial: false },
+  '/services/oven-repair/': { include: /oven/i, exclude: /microwave|pizza/i, commercial: false },
+  '/services/wall-oven-repair/': { include: /wall oven|double oven/i, commercial: false },
+  '/services/range-repair/': { include: /range/i, exclude: /hood/i, commercial: false },
+  '/services/stove-repair/': { include: /range|stove/i, exclude: /hood/i, commercial: false },
+  '/services/cooktop-repair/': { include: /cooktop/i, commercial: false },
+  '/services/microwave-repair/': { include: /microwave/i, commercial: false },
+  '/services/wine-cooler-repair/': { include: /wine cooler/i, commercial: false },
+  '/services/wine-cellar-cooling-repair/': { include: /wine cellar/i, commercial: false },
+  '/services/wine-cellar-repair/': { include: /wine cellar/i, commercial: false },
+  '/services/trash-compactor-repair/': { include: /trash compactor/i, commercial: false },
+  '/services/fireplace-repair/': { include: /fireplace/i, commercial: false },
+  '/commercial/dryer-repair/': { include: /dryer/i, commercial: true },
+  '/commercial/washer-repair/': { include: /washer/i, commercial: true },
+  '/commercial/laundry-repair/': { include: /washer|dryer/i, commercial: true },
+  '/commercial/dishwasher-repair/': { include: /dishwasher/i, commercial: true },
+  '/commercial/oven-repair/': { include: /oven|broiler/i, exclude: /microwave/i, commercial: true },
+  '/commercial/stove-repair/': { include: /range|stove/i, exclude: /hood/i, commercial: true },
+  '/commercial/fryer-repair/': { include: /fryer/i, commercial: true },
+  '/commercial/griddle-repair/': { include: /griddle/i, commercial: true },
+  '/commercial/grill-repair/': { include: /grill|broiler/i, commercial: true },
+  '/commercial/mixer-repair/': { include: /mixer/i, commercial: true },
+  '/commercial/slicer-repair/': { include: /slicer/i, commercial: true },
+  '/commercial/slushie-machine-repair/': { include: /frozen drink|slush/i, commercial: true },
+  '/commercial/holding-cabinet-repair/': { include: /warmer|holding/i, commercial: true },
+};
+
+export function repairsForService(path: string): PlacedRepair[] {
+  const m = SERVICE_MATCH[path];
+  if (!m) return [];
+  const all: PlacedRepair[] = Object.keys(RECENT_REPAIRS).flatMap((slug) => jobsOf(slug));
+  return all
+    .filter((r) => !!r.commercial === m.commercial && m.include.test(r.appliance) && !(m.exclude?.test(r.appliance)))
+    // Newest month first; inside a month, a card with a real job photo first.
+    .sort((a, b) => b.date.localeCompare(a.date) || Number(!!b.photo) - Number(!!a.photo))
+    .slice(0, SERVICE_RECENT_MAX);
+}

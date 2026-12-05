@@ -1,0 +1,93 @@
+---
+/** ServiceRecentRepairs — real completed jobs for THIS appliance on a service hub
+ *  (2026-12-05). Same source and rules as the city block (src/data/recent-repairs.ts):
+ *  one card = one Fixar job, its real city, no prices / names / streets / job numbers.
+ *  Which jobs a hub shows is decided in src/lib/recent-repairs.ts (SERVICE_MATCH); the hub
+ *  is taken from the page URL, so the same one-line include works on every page.
+ *  No matching job → nothing is rendered. */
+import { repairsForService, monthLabel } from '../lib/recent-repairs';
+import { CITIES } from '../data/cities';
+import { cityDisplayName } from '../lib/nearby';
+
+export interface Props {
+  /** Plural appliance word for the heading, e.g. "dryer". */
+  label: string;
+}
+
+const { label } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const repairs = repairsForService(path);
+
+const OUTCOME: Record<string, string> = {
+  repaired: '✓ Repaired',
+  'part-ordered': 'Diagnosed · part ordered',
+  diagnosed: 'Diagnosed'
+};
+
+const nameOf = (slug: string) => {
+  const c = CITIES.find((x) => x.slug === slug);
+  return c ? cityDisplayName(c) : null;
+};
+
+const cards = repairs.map((r) => {
+  const unit = [r.brand, r.appliance].filter(Boolean).join(' ');
+  const city = nameOf(r.citySlug);
+  return {
+    when: `${monthLabel(r.date)} · ${r.area}`,
+    title: r.model ? `${unit} (${r.model})` : unit,
+    symptom: r.symptom,
+    body: `${r.finding} ${r.work}`.trim(),
+    outcome: OUTCOME[r.outcome],
+    repaired: r.outcome === 'repaired',
+    photo: r.photo ?? null,
+    photoAlt: `${r.model ? `${unit} ${r.model}` : unit} — job photo, ${r.area}`,
+    cityLink: city ? { href: `/${r.citySlug}/`, name: city } : null
+  };
+});
+---
+
+{cards.length > 0 && (
+<section class="srr">
+  <div class="srr__wrap">
+    <h2 class="srr__title">Recent {label} repairs from our service records</h2>
+    <p class="srr__sub">Real jobs our technicians completed in Southern California: the unit, what was wrong, what we found and what was done. Customer details are left out.</p>
+    <div class="srr__grid">
+      {cards.map((c) => (
+        <article class="srr__card">
+          <p class="srr__when">{c.when}</p>
+          {c.photo && (
+            <img class="srr__photo" src={c.photo} alt={c.photoAlt} loading="lazy" decoding="async" width="600" height="400" />
+          )}
+          <h3 class="srr__unit">{c.title}</h3>
+          <p class="srr__text"><strong>Problem:</strong>{' '}{c.symptom}</p>
+          {c.body && <p class="srr__text">{c.body}</p>}
+          <p class={`srr__outcome ${c.repaired ? '' : 'srr__outcome--open'}`}>{c.outcome}</p>
+          {c.cityLink && (
+            <a class="srr__city" href={c.cityLink.href}>Appliance repair in {c.cityLink.name} →</a>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="srr__all"><a href="/recent-repairs/">See all recent repairs with job photos →</a></p>
+  </div>
+</section>
+)}
+
+<style>
+  .srr { padding: 64px 0; background: #fff; }
+  .srr__wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .srr__title { font-size: 28px; font-weight: 700; color: #111; margin: 0 0 8px; text-align: center; }
+  .srr__sub { font-size: 16px; color: #666; text-align: center; max-width: 760px; margin: 0 auto 32px; line-height: 1.5; }
+  .srr__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .srr__card { background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 12px; padding: 22px; }
+  .srr__when { font-size: 12px; color: #666; margin: 0 0 10px; }
+  .srr__photo { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin: 0 0 14px; background: #e5e5e5; }
+  .srr__unit { font-size: 16px; font-weight: 600; color: #111; margin: 0 0 10px; }
+  .srr__text { font-size: 14px; color: #333; line-height: 1.6; margin: 0 0 8px; }
+  .srr__outcome { font-size: 13px; color: #2a7a2a; font-weight: 500; margin: 4px 0 0; }
+  .srr__outcome--open { color: #666; }
+  .srr__city { display: inline-block; margin-top: 10px; font-size: 13px; color: #c8102e; text-decoration: none; }
+  .srr__city:hover, .srr__all a:hover { text-decoration: underline; }
+  .srr__all { text-align: center; margin: 26px 0 0; }
+  .srr__all a { color: #c8102e; font-weight: 600; text-decoration: none; }
+</style>
