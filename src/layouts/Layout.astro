@@ -136,16 +136,17 @@ const articleSchema = isArticlePath(Astro.url.pathname)
     <slot name="head-scripts" />
     {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
 
-    <!-- Microsoft Clarity — deferred with the SAME trigger mechanism as GTM below
-         (idle after DOMContentLoaded / first interaction / hard 3s cap). Delay,
-         not removal: still fires on every page. Pre-load clarity() calls queue
-         in window.clarity.q exactly as with the stock async snippet. -->
+    <!-- Microsoft Clarity — loaded on the FIRST HUMAN INTERACTION only, same gate as
+         GTM below (05.12.2026). Pre-load clarity() calls queue in window.clarity.q
+         exactly as with the stock async snippet. -->
     <script type="text/javascript">
       (function() {
         // Production host only. Local test runs (127.0.0.1) and *.pages.dev
         // previews loaded the real tags and wrote 426 fake quote_submit into
         // GA4, Meta and Nextdoor between 22.07 and 22.09.2026.
         if (location.hostname !== 'samedayappliance.repair') return;
+        // Automation and declared bots never get analytics (see the GTM block).
+        if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|prerender/i.test(navigator.userAgent)) return;
         var c = window;
         c.clarity = c.clarity || function() { (c.clarity.q = c.clarity.q || []).push(arguments); };
         var loaded = false;
@@ -157,19 +158,14 @@ const articleSchema = isArticlePath(Astro.url.pathname)
           t.src = 'https://www.clarity.ms/tag/wn15edpjlc';
           document.head.appendChild(t);
         }
-        function schedule() {
-          ('requestIdleCallback' in window) ? requestIdleCallback(loadClarity, {timeout: 1500}) : setTimeout(loadClarity, 300);
-        }
-        (document.readyState === 'loading') ? window.addEventListener('DOMContentLoaded', schedule) : schedule();
-        ['scroll', 'touchstart', 'click', 'keydown'].forEach(function(e) {
+        ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove', 'wheel'].forEach(function(e) {
           window.addEventListener(e, loadClarity, {once: true, passive: true});
         });
-        setTimeout(loadClarity, 3000);
       })();
     </script>
     <!-- End Microsoft Clarity -->
 
-    <!-- Google Tag Manager — early idle load + resilient tel: tracking -->
+    <!-- Google Tag Manager — loaded on first human interaction + resilient tel: tracking -->
     <script>
       (function() {
         // Typed like QuoteSheet.client.ts. Assigned on the next line, so defined below.
@@ -196,10 +192,18 @@ const articleSchema = isArticlePath(Astro.url.pathname)
         // everywhere, so the quote-sheet checks keep reading it; nothing is sent.
         if (location.hostname !== 'samedayappliance.repair') return;
 
-        // Load GTM as soon as the browser is idle — NOT gated behind a first user
-        // interaction. The old gate lost ~99% of phone taps: on mobile the tap that
-        // was the first interaction happened before GTM's link listener existed, so
-        // the auto-event "Just Links" trigger never saw it.
+        // Automation and declared bots never get analytics.
+        if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|prerender/i.test(navigator.userAgent)) return;
+
+        // Load GTM on the FIRST HUMAN INTERACTION only (owner decision 05.12.2026).
+        // Why: in Nov 2026 about half of GA4 sessions were data-centre bots (Singapore,
+        // Ashburn, Kashgar, Frankfurt, Hong Kong; "Direct", 0–2 s, zero engagement) that
+        // the old "load on idle / 3 s cap" counted as visitors. They render the page but
+        // never touch it, so an interaction gate drops them.
+        // Why this no longer loses phone taps (the reason the older interaction gate was
+        // removed on 15.07.2026): the tel: tap is now pushed into dataLayer by the capture
+        // listener above BEFORE GTM exists, and GTM replays queued events when it loads.
+        // Quote-form events go through dataLayer the same way.
         var loaded = false;
         function loadGTM() {
           if (loaded) return;
@@ -210,15 +214,9 @@ const articleSchema = isArticlePath(Astro.url.pathname)
           s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M43LT47K';
           document.head.appendChild(s);
         }
-        function schedule() {
-          ('requestIdleCallback' in window) ? requestIdleCallback(loadGTM, {timeout: 1500}) : setTimeout(loadGTM, 300);
-        }
-        (document.readyState === 'loading') ? window.addEventListener('DOMContentLoaded', schedule) : schedule();
-        // Fallbacks: any interaction, and a hard 3s cap for idle / bot sessions.
-        ['scroll', 'touchstart', 'click', 'keydown'].forEach(function(e) {
+        ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove', 'wheel'].forEach(function(e) {
           window.addEventListener(e, loadGTM, {once: true, passive: true});
         });
-        setTimeout(loadGTM, 3000);
       })();
     </script>
     <!-- End Google Tag Manager -->

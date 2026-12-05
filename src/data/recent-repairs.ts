@@ -3,7 +3,10 @@
 // REAL completed jobs — the only "recent repairs" any city hub may show (city stage 2,
 // 2026-10-08). Source: Fixar CRM, completed visits 12.07.2026 – 08.10.2026, read job by
 // job (estimate lines, technician diagnostic notes, internal notes; Russian notes
-// translated). Replaces 391 hand-written, undated "recent repair" cards that lived
+// translated). Refreshed 05.12.2026 with visits 09.10 – 05.12.2026 (207 read, 72 kept
+// under a city hub; 27 more were in cities with no hub page and are NOT filed under a
+// neighbour; 108 skipped: cancelled despite "completed", no detail, coffee, same fault
+// again, refund/dispute, recall). Replaces 391 hand-written, undated "recent repair" cards that lived
 // inside 99 city pages and could not be traced to any job.
 //
 // RULES
@@ -39,6 +42,10 @@ export interface RecentRepair {
   commercial?: boolean;
   /** Fixar job number — internal reference only, never rendered. */
   fixarJob: string;
+  /** Optional real photo from THIS job (public/images/repairs/<fixarJob>.webp). Picked by
+   *  hand from the job's own media: the appliance or the part only — no people, no papers,
+   *  no house numbers. EXIF (incl. GPS) stripped on export. */
+  photo?: string;
 }
 
 /** Keyed by the city hub slug the job belongs to. */
@@ -81,6 +88,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'highland-park': [
+    { date: '2026-11', appliance: 'Electric cooktop', brand: 'GE', model: 'JS760SP5SS', area: 'Highland Park', fixarJob: '101660', photo: '/images/repairs/101660.webp',
+      symptom: 'The glass surface of the electric cooktop was cracked.',
+      finding: '',
+      work: 'The glass top was replaced.',
+      outcome: 'repaired' },
     { date: '2026-08', appliance: 'Washer', brand: 'Maytag', model: 'LSG7800AAW', area: 'Highland Park', fixarJob: '100726',
       symptom: 'The washer was leaking from the bottom.',
       finding: 'The technician found the transmission had failed.',
@@ -105,6 +117,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'long-beach': [
+    { date: '2026-10', appliance: 'Dryer', brand: 'Kenmore', model: '110.92962102', area: 'Downtown Long Beach', fixarJob: '101501',
+      symptom: 'The dryer vent may have been disconnected when the unit was pulled out.',
+      finding: '',
+      work: 'A dryer vent channel replacement was quoted; it had not been approved at the time of writing.',
+      outcome: 'diagnosed' },
     { date: '2026-09', appliance: 'Washer', area: 'Long Beach', fixarJob: '101195',
       symptom: 'The washer was leaking water.',
       finding: '',
@@ -112,6 +129,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'los-angeles': [
+    { date: '2026-11', appliance: 'Oven', brand: 'Magic Chef', model: '9112WPA', area: 'North Hills, Los Angeles', fixarJob: '101744', photo: '/images/repairs/101744.webp',
+      symptom: 'The oven was not heating.',
+      finding: 'The technician found a problem with the ignition system.',
+      work: 'The oven igniter was replaced.',
+      outcome: 'repaired' },
     { date: '2026-10', appliance: 'Oven', brand: 'Hestan', commercial: true, area: 'Fairfax District, Los Angeles', fixarJob: '101302',
       symptom: 'The oven had trouble igniting.',
       finding: '',
@@ -162,6 +184,16 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'pico-rivera': [
+    { date: '2026-10', appliance: 'Washer', brand: 'Maytag', model: 'MVWC565FW1', area: 'Pico Rivera', fixarJob: '101507',
+      symptom: 'The washer was not draining or spinning.',
+      finding: '',
+      work: 'The suspension rods were replaced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Dryer', brand: 'LG', model: 'DLGX7801WE', area: 'Pico Rivera', fixarJob: '101513',
+      symptom: 'The dryer was not drying.',
+      finding: '',
+      work: 'A safety-system repair was carried out.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Refrigerator', brand: 'Samsung', model: 'RF28T5001SR', area: 'Pico Rivera', fixarJob: '100894',
       symptom: 'A four-year-old French-door refrigerator was not getting cold, top or bottom.',
       finding: 'The technician found the compressor was not working.',
@@ -169,6 +201,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'santa-clarita': [
+    { date: '2026-11', appliance: 'Commercial oven', brand: 'Alto-Shaam', commercial: true, area: 'Valencia, Santa Clarita', fixarJob: '101706',
+      symptom: 'One of two ovens needed a new handle, and the bottom section of the other was not heating.',
+      finding: '',
+      work: 'The fan motor, timer kit and door handle were replaced, and the wiring was restored with the fan reconnected to its original mounting points.',
+      outcome: 'repaired' },
     { date: '2026-10', appliance: 'Refrigerator', area: 'Valencia, Santa Clarita', fixarJob: '101322',
       symptom: 'The refrigerator was cold but not cooling the way it should.',
       finding: '',
@@ -195,6 +232,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'south-pasadena': [
+    { date: '2026-11', appliance: 'Ice maker', brand: 'Sub-Zero', model: '3211RFD', area: 'South Pasadena', fixarJob: '101725',
+      symptom: 'The ice maker was not working.',
+      finding: '',
+      work: 'The ice maker assembly was replaced and tested.',
+      outcome: 'repaired' },
     { date: '2026-08', appliance: 'Ice maker', brand: 'KitchenAid', area: 'South Pasadena', fixarJob: '100688',
       symptom: 'A two-year-old undercounter ice maker had stopped making ice.',
       finding: 'The technician found the ice maker transformer and the circulation pump both needed replacing.',
@@ -202,6 +244,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'west-hollywood': [
+    { date: '2026-10', appliance: 'Dryer', commercial: true, area: 'West Hollywood', fixarJob: '101371', photo: '/images/repairs/101371.webp',
+      symptom: 'The dryer was squeaking and not drying towels.',
+      finding: 'The technician found worn rollers; on the second visit the heating element had burned out, and after it was replaced the dryer showed an error pointing to the control board.',
+      work: 'The rollers and the heating element were replaced. A replacement control board was proposed and the customer asked for it to be ordered.',
+      outcome: 'part-ordered' },
     { date: '2026-09', appliance: 'Refrigerator', commercial: true, area: 'West Hollywood', fixarJob: '100870',
       symptom: 'A café refrigerator was not working correctly.',
       finding: 'The condenser fan was bad and the condenser coil needed repair.',
@@ -231,6 +278,36 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'whittier': [
+    { date: '2026-10', appliance: 'Washer', brand: 'Maytag', model: 'MVW7232HC3', area: 'Whittier', fixarJob: '101435',
+      symptom: 'The washer went into soak mode on its own after washing and filled completely.',
+      finding: 'The technician found a defective main control board: when powered, the washer started filling with water and the controls activated on their own.',
+      work: 'The main control board was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Dryer', brand: 'Samsung', model: 'DV42H5200GP/A3', area: 'Whittier', fixarJob: '101496',
+      symptom: 'The dryer had been making loud noises for a while.',
+      finding: '',
+      work: 'The idler pulley was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Dryer', brand: 'Kenmore', area: 'Whittier', fixarJob: '101577',
+      symptom: 'The dryer was not working and had a burning smell.',
+      finding: '',
+      work: 'The drum roller was replaced, a wire harness was repaired and the dryer was serviced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Washer', brand: 'Samsung', area: 'Whittier', fixarJob: '101585',
+      symptom: 'The washer was showing error 5C.',
+      finding: '',
+      work: 'The drain pump system was repaired after a part was ordered.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Refrigerator', brand: 'Atosa', model: 'MBB90GDR', commercial: true, area: 'Whittier', fixarJob: '101661',
+      symptom: 'The refrigerator was running noisily.',
+      finding: '',
+      work: 'The condenser fan motor was replaced and the condenser was cleaned.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Dryer', brand: 'Samsung', area: 'Whittier', fixarJob: '101669',
+      symptom: 'The dryer was noisy; a worn belt was suspected.',
+      finding: '',
+      work: 'The drive belt and idler pulley were replaced, the dryer\'s interior was cleaned of lint and the drum rotation, heating and airflow were tested.',
+      outcome: 'repaired' },
     { date: '2026-10', appliance: 'Refrigerator', brand: 'Whirlpool', model: 'WSF26C3EXW01', area: 'Whittier', fixarJob: '101339',
       symptom: 'A hissing noise, and water coming out behind the refrigerator.',
       finding: 'The water supply hose was cracked.',
@@ -255,6 +332,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
 
   // ── Orange County ──────────────────────────────────────────────────
   'anaheim': [
+    { date: '2026-11', appliance: 'Refrigerator', brand: 'LG', model: 'LMXC23796S', area: 'Anaheim', fixarJob: '101690',
+      symptom: 'The refrigerator had stopped cooling and had stopped making ice.',
+      finding: 'The technician diagnosed a compressor failure.',
+      work: 'A compressor replacement was quoted; no repair was recorded on this visit.',
+      outcome: 'diagnosed' },
     { date: '2026-09', appliance: 'Refrigerator', brand: 'Haier', area: 'Anaheim', fixarJob: '101065',
       symptom: 'Neither the freezer nor the fridge section was cooling.',
       finding: '',
@@ -262,6 +344,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'costa-mesa': [
+    { date: '2026-10', appliance: 'Frozen drink machine', brand: 'Vollrath', model: 'VCBF118-37', commercial: true, area: 'Costa Mesa', fixarJob: '101438',
+      symptom: 'The frozen drink machine was not working.',
+      finding: '',
+      work: 'The machine\'s switch was repaired.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Mixer', brand: 'Hobart', model: 'A200', commercial: true, area: 'Costa Mesa', fixarJob: '101179',
       symptom: 'The mixer was noisy, especially on start-up.',
       finding: 'The technician found the gear-shifting system needed to be rebuilt.',
@@ -269,6 +356,21 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'cypress': [
+    { date: '2026-10', appliance: 'Ice machine', brand: 'Vevor', model: 'T38-1318.V1S', area: 'Cypress', fixarJob: '101450',
+      symptom: 'The ice machine was not working.',
+      finding: 'The technician found the water distributor tube clogged with calcium deposits and recommended a scale-inhibitor water filter on the water line.',
+      work: 'The ice machine was serviced to clear the scale buildup.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Electric dryer', brand: 'Whirlpool', area: 'Cypress', fixarJob: '101567',
+      symptom: 'The dryer drum was not spinning.',
+      finding: '',
+      work: 'The drum drive belt, drum support rollers and idler pulley were replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Double oven', brand: 'Maytag', model: 'Gemini', area: 'Cypress', fixarJob: '101711',
+      symptom: 'The top oven of a dual oven would not turn on.',
+      finding: '',
+      work: 'The ignition system was repaired.',
+      outcome: 'repaired' },
     { date: '2026-10', appliance: 'Dryer', brand: 'Whirlpool', model: 'LER4634EQ2', area: 'Cypress', fixarJob: '101290',
       symptom: 'The dryer worked but rattled.',
       finding: 'The technician found a worn roller kit, tension pulley and drum sliders.',
@@ -310,6 +412,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'irvine': [
+    { date: '2026-11', appliance: 'Built-in freezer', brand: 'KitchenAid', model: 'KBFC42FTS04', area: 'Irvine', fixarJob: '101702',
+      symptom: 'The door gasket had broken, so the freezer was not sealing and was over-freezing.',
+      finding: 'The door gasket had come off.',
+      work: 'The door gasket was repaired.',
+      outcome: 'repaired' },
     { date: '2026-08', appliance: 'Washer', brand: 'Kenmore', area: 'Irvine', fixarJob: '100601',
       symptom: 'The washer was not draining.',
       finding: 'The drain pump had failed.',
@@ -317,6 +424,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'laguna-niguel': [
+    { date: '2026-10', appliance: 'Freezer', brand: 'Everest', model: 'ESF2', commercial: true, area: 'Laguna Niguel', fixarJob: '101476',
+      symptom: 'The commercial freezer was not working properly.',
+      finding: 'The technician found a broken evaporator fan thermostat.',
+      work: 'The evaporator fan thermostat switch was replaced once the part arrived; the freezer was kept running in the meantime.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Reach-in refrigerator', brand: 'Everest', model: 'ESR3', commercial: true, area: 'Laguna Niguel', fixarJob: '100903',
       symptom: 'One door section had frozen over while the other worked normally.',
       finding: 'The defrost system had failed and two evaporator fan blades were broken.',
@@ -329,6 +441,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'newport-beach': [
+    { date: '2026-11', appliance: 'Refrigerator', brand: 'KitchenAid', area: 'Newport Beach', fixarJob: '101707',
+      symptom: 'The freezer worked but the refrigerator section was not cooling.',
+      finding: '',
+      work: 'The main control board was replaced.',
+      outcome: 'repaired' },
     { date: '2026-08', appliance: 'Convection oven', brand: 'Blodgett', commercial: true, area: 'Newport Beach', fixarJob: '100608',
       symptom: 'The gas convection oven was not working.',
       finding: 'The technician found a defective blower motor.',
@@ -357,6 +474,16 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'ontario': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'Kenmore', model: '110.76862500', area: 'Ontario', fixarJob: '101663',
+      symptom: 'The dryer was not heating.',
+      finding: '',
+      work: 'The thermal fuse was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Dryer', brand: 'Maytag', model: 'MGD4500MW1', area: 'Ontario', fixarJob: '101812',
+      symptom: 'The dryer was not blowing hot air and not running the full cycle, so clothes came out damp.',
+      finding: '',
+      work: 'The thermostat assembly was replaced.',
+      outcome: 'repaired' },
     { date: '2026-10', appliance: 'Dryer and washer', brand: 'Whirlpool', model: 'WGD8000DW1', area: 'Ontario', fixarJob: '101383',
       symptom: 'The dryer was squeaking and the washer kept going out of balance.',
       finding: '',
@@ -379,6 +506,21 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'rancho-cucamonga': [
+    { date: '2026-10', appliance: 'Refrigerator', brand: 'KitchenAid', model: 'KSSC42QTS00', area: 'Rancho Cucamonga', fixarJob: '101389',
+      symptom: 'The ice dispenser was not twisting or engaging.',
+      finding: 'The technician found the auger motor broken and the motor connector in need of repair.',
+      work: 'Replacing the auger motor and repairing its connector was quoted; the quote had not been approved at the time of writing.',
+      outcome: 'diagnosed' },
+    { date: '2026-10', appliance: 'Dryer', brand: 'Electrolux', model: 'EFMG627UTT1', area: 'Rancho Cucamonga', fixarJob: '101455',
+      symptom: 'The dryer was showing an F1 error code.',
+      finding: '',
+      work: 'The dryer\'s thermostat was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Washer', area: 'Rancho Cucamonga', fixarJob: '101552',
+      symptom: 'The washer was not working.',
+      finding: '',
+      work: 'A repair involving a vibration sensor was quoted; the quote was declined and no repair was carried out.',
+      outcome: 'diagnosed' },
     { date: '2026-09', appliance: 'Dryer', brand: 'Maytag', model: 'MEDB755DW3', area: 'Rancho Cucamonga', fixarJob: '101196',
       symptom: 'The dryer had stopped working; the owner suspected the drum support wheels.',
       finding: '',
@@ -396,6 +538,16 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'redlands': [
+    { date: '2026-10', appliance: 'Washer', brand: 'Samsung', model: 'WA50R5400AV', area: 'Redlands', fixarJob: '101429',
+      symptom: 'In the spin cycle the tub moved back and forth and did not spin.',
+      finding: '',
+      work: 'The suspension rods were replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Commercial washer', brand: 'Speed Queen', commercial: true, area: 'Redlands', fixarJob: '101594',
+      symptom: 'The commercial washer was not working.',
+      finding: 'The technician found the timer was broken.',
+      work: 'An OEM replacement timer was ordered and the washer was repaired.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Ice maker', brand: 'Mecnosud', model: 'IM44AD', commercial: true, area: 'Redlands', fixarJob: '101144',
       symptom: 'The ice maker had stopped working.',
       finding: 'A wire harness was broken.',
@@ -440,6 +592,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'san-bernardino': [
+    { date: '2026-12', appliance: 'Dryer', brand: 'Whirlpool', model: 'WGD95HEXL0', area: 'San Bernardino', fixarJob: '101854',
+      symptom: 'The gas dryer had stopped working after a power outage and was showing an error code.',
+      finding: '',
+      work: 'The drive belt, idler pulley and drum roller were replaced.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Dryer', brand: 'Samsung', model: 'DV45K6500GWA', area: 'San Bernardino', fixarJob: '100877',
       symptom: 'The dryer was not heating.',
       finding: '',
@@ -466,6 +623,26 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
 
   // ── Riverside County ───────────────────────────────────────────────
   'corona': [
+    { date: '2026-10', appliance: 'Dryer', brand: 'Whirlpool', model: 'WGD8500DC1', area: 'Corona', fixarJob: '101493',
+      symptom: 'The dryer needed service; a broken belt was suspected.',
+      finding: '',
+      work: 'The idler pulley arm was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Gas fryer', brand: 'Dean', model: 'SR142GN', commercial: true, area: 'Corona', fixarJob: '101679',
+      symptom: 'The fryer was turning off after reaching 300 degrees.',
+      finding: 'The technician found the hi-limit thermostat broken.',
+      work: 'A hi-limit thermostat replacement was quoted; the quote had not been approved and no repair was carried out on this visit.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Dryer', brand: 'Maytag', area: 'Corona', fixarJob: '101787',
+      symptom: 'The dryer was making screeching noises.',
+      finding: '',
+      work: 'The drum rollers were replaced and the dryer was serviced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Wine cooler', brand: 'Blaze', model: 'BLZ-SSRF-15', area: 'Corona', fixarJob: '101798',
+      symptom: 'The outdoor refrigerator was off and not cooling.',
+      finding: 'The technician found a main control board problem.',
+      work: 'A control board replacement was recommended; no repair was carried out on this visit.',
+      outcome: 'diagnosed' },
     { date: '2026-10', appliance: 'Refrigerator', brand: 'GE', model: 'GSE25HSHEHSS', area: 'Corona', fixarJob: '101336',
       symptom: 'The refrigerator needed repair.',
       finding: 'The evaporator fan was broken.',
@@ -478,6 +655,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'lake-elsinore': [
+    { date: '2026-10', appliance: 'Walk-in freezer', model: 'PCL199L0', commercial: true, area: 'Lake Elsinore', fixarJob: '101401',
+      symptom: 'The walk-in freezer was not working.',
+      finding: 'The technician found the start device on the condenser unit had failed.',
+      work: 'The start device assembly was replaced.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Washer', brand: 'Samsung', model: 'WF45K6500AV', area: 'Lake Elsinore', fixarJob: '100860',
       symptom: 'The washer was showing a DC3 error.',
       finding: 'The AddWash door lock was broken.',
@@ -506,6 +688,36 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'riverside': [
+    { date: '2026-10', appliance: 'Dryer', brand: 'Whirlpool', model: 'WGD9470WL2', area: 'Riverside', fixarJob: '101418',
+      symptom: 'The dryer was making a squeaking sound.',
+      finding: '',
+      work: 'The idler pulley arm assembly was replaced and routine maintenance was carried out.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Washer', brand: 'Speed Queen', model: 'AWN43RSN115TW01', area: 'Riverside', fixarJob: '101659',
+      symptom: 'The washer\'s lid lock was broken.',
+      finding: '',
+      work: 'The lid lock and the lid lock catch were replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Ice machine', brand: 'Hoshizaki', model: 'KM-520MAJ', area: 'La Sierra, Riverside', fixarJob: '101724',
+      symptom: 'The ice machine was leaking water.',
+      finding: 'The technician found a broken seal between the ice machine and the ice bin, letting condensation run down the outside of the bin.',
+      work: 'A repair to restore the seal was quoted; the customer chose not to go ahead, so no repair was carried out.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Wall oven', brand: 'GE', model: 'CT9550SH1SS', area: 'Riverside', fixarJob: '101751',
+      symptom: 'The wall oven was not working; an F20 error and a fan that was not running were reported.',
+      finding: 'The technician found no specific fault during the visit and suspected the main control board was glitching.',
+      work: 'Diagnostic visit only; a control board replacement was suggested, but no repair was carried out.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Washer', brand: 'Whirlpool', model: 'WTW4815EW1', area: 'Riverside', fixarJob: '101753',
+      symptom: 'The washer was squeaking between steps and was not spinning completely, leaving clothes very wet.',
+      finding: '',
+      work: 'A shifter assembly replacement was quoted and approved.',
+      outcome: 'part-ordered' },
+    { date: '2026-11', appliance: 'Deep fryer', brand: 'Frymaster', model: '1ESG35T0ZN0ZZNG', commercial: true, area: 'Riverside', fixarJob: '101832',
+      symptom: 'The fryer\'s pilot would not stay lit.',
+      finding: 'The technician found the thermopile was worn out.',
+      work: 'The thermopile was replaced.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Built-in refrigerator', brand: 'Forte', area: 'Riverside', fixarJob: '100994',
       symptom: 'The fridge section stopped cooling while the freezer stayed cold; the fan was barely moving.',
       finding: 'The main control board was broken.',
@@ -518,6 +730,21 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'repaired' }
   ],
   'temecula': [
+    { date: '2026-10', appliance: 'Commercial meat slicer', brand: 'Globe', model: '3850', commercial: true, area: 'Temecula', fixarJob: '101506',
+      symptom: 'The slicer motor ran when the button was pressed, but the blade did not move.',
+      finding: 'The knife drive gear was worn and the blade did not turn; the power board was not supplying power to the carriage motor, so automatic mode did not work.',
+      work: 'The worn drive gear was replaced, the gearbox cleaned and lubricated, and the repaired power board reinstalled. The carriage drive slide was found badly worn and its replacement was left to the customer\'s decision.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Meat slicers', commercial: true, area: 'Temecula', fixarJob: '101526',
+      symptom: 'Two commercial meat slicers had been acting up for about a month and a half.',
+      finding: 'The feed carriages were dirty and moving poorly, the sharpener-stone pins were sticking, and on one slicer the thickness gauge plate was rubbing against the knife.',
+      work: 'Both slicers were cleaned and serviced: the feed carriages and sharpener heads were cleaned and lubricated, and the gauge plate was adjusted to clear the knife. Replacing a chute support knob was recommended.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Commercial grill', brand: 'Waring', model: 'WPG300', commercial: true, area: 'Temecula', fixarJob: '101601',
+      symptom: 'The grill was not working and needed maintenance.',
+      finding: 'The technician found that both on/off switches were broken.',
+      work: 'Both on/off switches were replaced with OEM parts, the wiring and connections in the control area were checked, and the grill plates, drip tray and housing were deep-cleaned and the plates re-seasoned.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Washer-extractor', brand: 'Girbau', commercial: true, area: 'Temecula', fixarJob: '101120',
       symptom: 'The washer stopped working.',
       finding: 'The door lock was broken.',
@@ -551,6 +778,31 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       outcome: 'diagnosed' }
   ],
   'thousand-oaks': [
+    { date: '2026-10', appliance: 'Refrigerator', brand: 'LG', model: 'LTCS20020S /01', area: 'Thousand Oaks', fixarJob: '101393', photo: '/images/repairs/101393.webp',
+      symptom: 'The fridge-freezer was not working.',
+      finding: 'The technician found the fan and condenser needed cleaning and servicing.',
+      work: 'The fan and condenser were cleaned and serviced.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Dishwasher', brand: 'KitchenAid', model: 'KDPS624SPS', area: 'Thousand Oaks', fixarJob: '101611',
+      symptom: 'The dishwasher was not working and no water was coming in.',
+      finding: 'The technician found a circulation pump problem.',
+      work: 'A circulation pump replacement was quoted; no repair was carried out on this visit.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Microwave', brand: 'Sharp', model: 'SMD2480CSD', area: 'Thousand Oaks', fixarJob: '101658', photo: '/images/repairs/101658.webp',
+      symptom: 'The microwave was noisy and not heating.',
+      finding: '',
+      work: 'The magnetron was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Refrigerator', brand: 'GE', model: 'PFE29PSDASS', area: 'Thousand Oaks', fixarJob: '101688', photo: '/images/repairs/101688.webp',
+      symptom: 'The upper compartment of the French-door refrigerator was not cold while the freezer worked and the compressor could be heard running.',
+      finding: '',
+      work: 'The evaporator coil was defrosted, the condenser coil was cleaned and the evaporator fan motor was replaced.',
+      outcome: 'repaired' },
+    { date: '2026-12', appliance: 'Refrigerator', brand: 'GE', model: 'GNE25JSKKFSS', area: 'Thousand Oaks', fixarJob: '101859',
+      symptom: 'The refrigerator section was not cooling although the freezer was working.',
+      finding: '',
+      work: 'The evaporator coil was defrosted.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Washer', brand: 'LG', area: 'Thousand Oaks', fixarJob: '101205',
       symptom: 'The washer was noisy on spin and left water inside.',
       finding: 'The technician tested it and found no fault.',
@@ -565,6 +817,11 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
 
   // ── Santa Barbara County ───────────────────────────────────────────
   'santa-barbara': [
+    { date: '2026-10', appliance: 'Commercial oven', brand: 'Baker\'s Pride', model: '452 P', commercial: true, area: 'Santa Barbara', fixarJob: '101392',
+      symptom: 'The oven had a pilot light problem.',
+      finding: 'The technician found the thermopile was not sensing the flame and the pilot assembly was burned.',
+      work: 'The pilot generator assembly was replaced and the oven was working afterwards.',
+      outcome: 'repaired' },
     { date: '2026-09', appliance: 'Range', brand: 'Wolf', area: 'Santa Barbara', fixarJob: '100795',
       symptom: 'The pilots on an older Wolf range would not light after the gas had been turned off and back on.',
       finding: 'The oven thermocouple and the four open-top pilot burners needed replacing; parts were hard to source for a unit that age.',
@@ -590,5 +847,147 @@ export const RECENT_REPAIRS: Record<string, RecentRepair[]> = {
       finding: '',
       work: 'A Miele door seal was ordered and replaced.',
       outcome: 'repaired' }
+  ],
+  'agoura-hills': [
+    { date: '2026-10', appliance: 'Washer', brand: 'Bosch', model: 'WFMCA8440_C/15', area: 'Agoura Hills', fixarJob: '101563',
+      symptom: 'The washer\'s door seal needed repair.',
+      finding: '',
+      work: 'The door gasket and both retaining clamps were replaced.',
+      outcome: 'repaired' }
+  ],
+  'burbank': [
+    { date: '2026-10', appliance: 'Dishwasher', area: 'Burbank', fixarJob: '101569',
+      symptom: 'The dishwasher was making a whirring noise and its digital front panel glitched for extended periods, though it still ran and cleaned.',
+      finding: 'The technician found the circulation pump making an unusually loud humming noise and in need of replacement.',
+      work: 'A pump replacement was quoted; no repair was carried out on this visit.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Coin-operated dryer', brand: 'Whirlpool', model: 'CAE2745F01', area: 'Burbank', fixarJob: '101801',
+      symptom: 'The coin slot on the coin-operated laundry machine was jammed.',
+      finding: '',
+      work: 'The coin acceptor was disassembled and the cycle price adjusted on both the washer and the dryer.',
+      outcome: 'repaired' }
+  ],
+  'dana-point': [
+    { date: '2026-11', appliance: 'Washer', area: 'Dana Point', fixarJob: '101684',
+      symptom: 'The spin cycle was not working and the washer was not extracting water.',
+      finding: 'The technician found worn tub bearings and a worn tub seal.',
+      work: 'The rear tub bearings, seal and drive shaft were replaced with a new bearing kit.',
+      outcome: 'repaired' },
+    { date: '2026-11', appliance: 'Refrigerator', brand: 'Samsung', area: 'Dana Point', fixarJob: '101698',
+      symptom: 'The ice maker inside the refrigerator had stopped working.',
+      finding: '',
+      work: 'The ice maker was replaced.',
+      outcome: 'repaired' }
+  ],
+  'encino': [
+    { date: '2026-10', appliance: 'Refrigerator', area: 'Encino', fixarJob: '101586',
+      symptom: 'The refrigerator was leaking.',
+      finding: 'The technician found no water leaks. The freezer was at 0°F and the fresh-food compartment at 36°F.',
+      work: 'Replacing the water filter and the air filter was recommended; no repair was carried out on this visit.',
+      outcome: 'diagnosed' }
+  ],
+  'hemet': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'LG', model: 'DLG1102W', area: 'Hemet', fixarJob: '101833',
+      symptom: 'The gas dryer was making a loud screeching and grinding noise and the drum was hard to turn.',
+      finding: 'The technician found the drum roller was worn out.',
+      work: 'The drum roller was replaced and the dryer was serviced.',
+      outcome: 'repaired' }
+  ],
+  'huntington-beach': [
+    { date: '2026-11', appliance: 'Washer', brand: 'LG', area: 'Huntington Beach', fixarJob: '101656',
+      symptom: 'The washer was not draining.',
+      finding: '',
+      work: 'The drain pump was replaced.',
+      outcome: 'repaired' }
+  ],
+  'koreatown': [
+    { date: '2026-11', appliance: 'Ice machine', brand: 'Hoshizaki', commercial: true, area: 'Koreatown', fixarJob: '101645', photo: '/images/repairs/101645.webp',
+      symptom: 'The ice machine had stopped making ice.',
+      finding: '',
+      work: 'The ice bin control system was repaired, including replacement of the required components.',
+      outcome: 'repaired' }
+  ],
+  'la-canada-flintridge': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'LG', model: 'DLGX6701B', area: 'La Cañada Flintridge', fixarJob: '101760',
+      symptom: 'The dryer was not heating.',
+      finding: '',
+      work: 'The thermostat was replaced.',
+      outcome: 'repaired' }
+  ],
+  'ojai': [
+    { date: '2026-10', appliance: 'Refrigerator', brand: 'Sub-Zero', area: 'Ojai', fixarJob: '101462',
+      symptom: 'The refrigerator had power but was not cooling, and the drawers were leaking water.',
+      finding: 'The technician found the user interface (control panel) had burned out.',
+      work: 'The user interface was replaced and the refrigerator was tested and running normally.',
+      outcome: 'repaired' },
+    { date: '2026-10', appliance: 'Refrigerator', brand: 'Sub-Zero', area: 'Ojai', fixarJob: '101504',
+      symptom: 'The refrigerator was not working.',
+      finding: '',
+      work: 'A main electronic control replacement was approved and the original-equipment control was ordered; the repair was to be completed once the part arrived.',
+      outcome: 'part-ordered' }
+  ],
+  'pasadena': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'LG', model: 'DLG3701V', area: 'Pasadena', fixarJob: '101677',
+      symptom: 'The dryer was not working.',
+      finding: '',
+      work: 'The dryer was repaired with a replacement parts kit.',
+      outcome: 'repaired' },
+    { date: '2026-12', appliance: 'Gas fireplace', area: 'Pasadena', fixarJob: '101853',
+      symptom: 'The gas fireplace would not light; it had not been used for two years.',
+      finding: 'The technician found no gas and no power supply reaching the pilot gas valve.',
+      work: 'Diagnostic visit only; no repair was carried out.',
+      outcome: 'diagnosed' }
+  ],
+  'sherman-oaks': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'Speed Queen', model: 'SDG109WF', area: 'Sherman Oaks', fixarJob: '101750', photo: '/images/repairs/101750.webp',
+      symptom: 'Laundry was coming out of the washer very wet and was not drying fully in the dryer.',
+      finding: 'The technician found the washer working normally and the dryer drive belt worn and damaged.',
+      work: 'The dryer was serviced and its drive belt was replaced.',
+      outcome: 'repaired' }
+  ],
+  'temple-city': [
+    { date: '2026-11', appliance: 'Dryer', brand: 'LG', area: 'Temple City', fixarJob: '101689',
+      symptom: 'The dryer was vibrating more than usual and making a rattling sound.',
+      finding: '',
+      work: 'The belt and rollers were replaced and the dryer was deep-cleaned.',
+      outcome: 'repaired' }
+  ],
+  'tustin': [
+    { date: '2026-11', appliance: 'Washer', brand: 'Samsung', area: 'Tustin', fixarJob: '101634',
+      symptom: 'The washer was not working.',
+      finding: '',
+      work: 'A drain pump assembly replacement was quoted; no repair was carried out on this visit.',
+      outcome: 'diagnosed' },
+    { date: '2026-11', appliance: 'Dishwasher', brand: 'KitchenAid', area: 'Tustin', fixarJob: '101648',
+      symptom: 'The dishwasher was not working and showed error codes E4 and F8.',
+      finding: 'The technician found loose door mounting bolts; the door was not sealing against the tub, so water leaked into the base pan and tripped the leak float switch.',
+      work: 'The dishwasher was repaired.',
+      outcome: 'repaired' }
+  ],
+  'west-los-angeles': [
+    { date: '2026-10', appliance: 'Washer/dryer combo', area: 'West Los Angeles', fixarJob: '101525',
+      symptom: 'The washer/dryer combo was not working.',
+      finding: 'The technician found that the washer timer needed replacing and the dryer needed maintenance.',
+      work: 'The washer timer was replaced and the dryer was maintained.',
+      outcome: 'repaired' }
+  ],
+  'woodland-hills': [
+    { date: '2026-10', appliance: 'Refrigerator', brand: 'Viking', model: 'VCBB5363ERSS', area: 'Woodland Hills', fixarJob: '101422',
+      symptom: 'The refrigerator was not cooling.',
+      finding: 'The technician found a communication fault and needed to identify the correct replacement part.',
+      work: 'A repair was quoted; it had not been approved at the time of writing.',
+      outcome: 'diagnosed' },
+    { date: '2026-10', appliance: 'Range', brand: 'Lacanche', model: 'DUS1402D01GD-2', area: 'Woodland Hills', fixarJob: '101509', photo: '/images/repairs/101509.webp',
+      symptom: 'The range was not working.',
+      finding: 'The technician found that the far-left burner and the outer center burner needed replacing, and the igniter on the first right burner also needed replacing.',
+      work: 'Replacement parts were to be requested from the manufacturer; no repair was carried out on this visit.',
+      outcome: 'diagnosed' }
+  ],
+  'yorba-linda': [
+    { date: '2026-10', appliance: 'Wine cooler', brand: 'Omcan', model: 'JCS-307A', area: 'Yorba Linda', fixarJob: '101415',
+      symptom: 'Water was accumulating at the bottom of the wine cooler.',
+      finding: 'The technician found the door gasket bent and in need of replacement.',
+      work: 'The replacement gasket could not be located for this model, so no repair was carried out.',
+      outcome: 'diagnosed' }
   ]
 };

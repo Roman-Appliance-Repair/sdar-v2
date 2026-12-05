@@ -50,6 +50,8 @@ const cards = repairs.map((r) => {
     body: `${r.finding} ${r.work}`.trim(),
     outcome: OUTCOME[r.outcome],
     repaired: r.outcome === 'repaired',
+    photo: r.photo ?? null,
+    photoAlt: `${r.model ? `${unit} ${r.model}` : unit} — job photo, ${r.area}`,
     cityLink: mode === 'nearby' ? { href: `/${r.citySlug}/`, name: nameOf(r.citySlug) } : null
   };
 });
@@ -67,6 +69,9 @@ const cards = repairs.map((r) => {
             <span class="v2-recent__badge">{c.badge}</span>
             <span class="v2-recent__loc">{c.when}</span>
           </header>
+          {c.photo && (
+            <img class="v2-recent__photo" src={c.photo} alt={c.photoAlt} loading="lazy" decoding="async" width="600" height="400" />
+          )}
           <h3 class="v2-recent__title">{c.title}</h3>
           <p class="v2-recent__symptom"><strong>Problem:</strong>{' '}{c.symptom}</p>
           <p class="v2-recent__body">{c.body}</p>
@@ -77,6 +82,7 @@ const cards = repairs.map((r) => {
         </article>
       ))}
     </div>
+    <p class="v2-recent__all"><a href="/recent-repairs/">See all recent repairs with job photos →</a></p>
   </div>
 </section>
 )}
@@ -126,5 +132,9 @@ const cards = repairs.map((r) => {
   .v2-recent__outcome--open { color: var(--v2-muted); }
   .v2-recent__city { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--v2-red); text-decoration: none; }
   .v2-recent__city:hover { text-decoration: underline; }
+  .v2-recent__photo { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin: 0 0 14px; background: var(--v2-border); }
+  .v2-recent__all { text-align: center; margin: 28px 0 0; font-family: var(--v2-font-body); }
+  .v2-recent__all a { color: var(--v2-red); font-weight: 600; text-decoration: none; }
+  .v2-recent__all a:hover { text-decoration: underline; }
   @media (max-width: 1024px) { .v2-recent__grid, .v2-recent__grid--3 { grid-template-columns: 1fr; } }
 </style>
