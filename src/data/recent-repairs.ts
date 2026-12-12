@@ -46,6 +46,8 @@ export interface RecentRepair {
    *  hand from the job's own media: the appliance or the part only — no people, no papers,
    *  no house numbers. EXIF (incl. GPS) stripped on export. */
   photo?: string;
+  /** YouTube video of THIS job, when we published one (live cards only). */
+  video?: string;
 }
 
 /** Keyed by the city hub slug the job belongs to. */

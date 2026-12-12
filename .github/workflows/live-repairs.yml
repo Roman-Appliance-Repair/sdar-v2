@@ -1,0 +1,39 @@
+# Nightly: pull the repair posts we published to social media from Fixar and put them on the
+# city and service pages (owner decision 2026-12-11). Commits only when something changed; the
+# push to main is what makes Cloudflare Pages rebuild the site. See scripts/fetch-live-repairs.mjs.
+name: live-repairs
+
+on:
+  schedule:
+    - cron: '20 10 * * *'   # 02:20 Los Angeles (PST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-repairs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch live repair cards
+        run: node scripts/fetch-live-repairs.mjs
+      - name: Commit if changed
+        run: |
+          git add src/data/live-repairs.json public/images/repairs/live
+          if git diff --cached --quiet; then
+            echo "no new repairs"
+            exit 0
+          fi
+          git config user.name "sdar-bot"
+          git config user.email "sdar-bot@users.noreply.github.com"
+          git commit -m "live repairs: refresh from published posts"
+          git push

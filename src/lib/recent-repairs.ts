@@ -12,8 +12,9 @@
 // A job is never presented as coming from the page's own city unless it does.
 
 import { RECENT_REPAIRS, type RecentRepair } from '../data/recent-repairs';
+import LIVE_REPAIRS from '../data/live-repairs.json';
 import { CITIES } from '../data/cities';
-import { getNearbyCities } from './nearby';
+import { cityDisplayName, getNearbyCities } from './nearby';
 
 export const RECENT_OWN_MAX = 4;
 export const RECENT_NEARBY_MAX = 3;
@@ -21,14 +22,60 @@ export const RECENT_NEARBY_MAX = 3;
 export type RepairMode = 'own' | 'nearby' | 'none';
 
 export interface PlacedRepair extends RecentRepair {
-  /** Slug of the city hub this job belongs to (its real city). */
+  /** Slug of the city hub this job belongs to (its real city); '' when the city has no page. */
   citySlug: string;
 }
 
-const byDateDesc = (a: RecentRepair, b: RecentRepair) => b.date.localeCompare(a.date);
+// ── Live cards (2026-12-11) ─────────────────────────────────────────────────
+// src/data/live-repairs.json is refreshed nightly from the posts we publish to social media
+// (scripts/fetch-live-repairs.mjs). A card lands on a city hub ONLY when its job's real city is
+// that hub: exact name match, or an LA neighborhood written as "... Los Angeles" → /los-angeles/.
+// A city without a page is never filed under a neighbour (same rule as the static list) — such a
+// card still shows on its service hub, labelled with its real city. The same job in both lists →
+// the live card wins (it has the photo and the newer text).
+
+interface LiveRepair extends RecentRepair { lat?: number; lng?: number; published?: string }
+
+const norm = (s: string) => s.toLowerCase().replace(/,?\s*(ca|california|la)$/i, '').replace(/[^a-z]+/g, ' ').trim();
+const CITY_BY_NAME = new Map<string, string>();
+for (const c of CITIES) {
+  CITY_BY_NAME.set(norm(c.name), c.slug);
+  CITY_BY_NAME.set(norm(cityDisplayName(c)), c.slug);
+}
+
+/** City hub of a real place name, or '' when we have no page for it. Pure — tested. */
+export function slugForArea(area: string): string {
+  const n = norm(area || '');
+  if (!n) return '';
+  const hit = CITY_BY_NAME.get(n);
+  if (hit) return hit;
+  if (/\blos angeles$/.test(n) && CITY_BY_NAME.has('los angeles')) return CITY_BY_NAME.get('los angeles')!;
+  return '';
+}
+
+const LIVE: LiveRepair[] = (LIVE_REPAIRS as LiveRepair[]).filter((r) => r.symptom && r.work && r.appliance);
+const liveJobs = new Set(LIVE.map((r) => r.fixarJob));
+
+const MERGED: Record<string, RecentRepair[]> = {};
+// A job already filed by hand (e.g. "North Hills, LA" under /los-angeles/) keeps that hub.
+const STATIC_SLUG = new Map<string, string>();
+for (const [slug, list] of Object.entries(RECENT_REPAIRS)) {
+  for (const r of list) STATIC_SLUG.set(r.fixarJob, slug);
+  MERGED[slug] = list.filter((r) => !liveJobs.has(r.fixarJob));
+}
+const UNPLACED: RecentRepair[] = [];
+for (const r of LIVE) {
+  const { lat: _lat, lng: _lng, published: _p, ...card } = r;
+  const slug = slugForArea(r.area) || STATIC_SLUG.get(r.fixarJob) || '';
+  if (slug) (MERGED[slug] ??= []).push(card);
+  else if (r.area) UNPLACED.push(card);
+}
+
+const byDateDesc = (a: RecentRepair, b: RecentRepair) =>
+  b.date.localeCompare(a.date) || Number(!!b.photo) - Number(!!a.photo);
 
 function jobsOf(slug: string): PlacedRepair[] {
-  return [...(RECENT_REPAIRS[slug] ?? [])].sort(byDateDesc).map((r) => ({ ...r, citySlug: slug }));
+  return [...(MERGED[slug] ?? [])].sort(byDateDesc).map((r) => ({ ...r, citySlug: slug }));
 }
 
 export function repairsForCity(slug: string): { mode: RepairMode; repairs: PlacedRepair[] } {
@@ -116,7 +163,10 @@ export const SERVICE_MATCH: Record<string, ServiceMatch> = {
 export function repairsForService(path: string): PlacedRepair[] {
   const m = SERVICE_MATCH[path];
   if (!m) return [];
-  const all: PlacedRepair[] = Object.keys(RECENT_REPAIRS).flatMap((slug) => jobsOf(slug));
+  const all: PlacedRepair[] = [
+    ...Object.keys(MERGED).flatMap((slug) => jobsOf(slug)),
+    ...UNPLACED.map((r) => ({ ...r, citySlug: '' })),
+  ];
   return all
     .filter((r) => !!r.commercial === m.commercial && m.include.test(r.appliance) && !(m.exclude?.test(r.appliance)))
     // Newest month first; inside a month, a card with a real job photo first.
