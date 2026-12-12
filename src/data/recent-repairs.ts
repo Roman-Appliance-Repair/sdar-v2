@@ -42,6 +42,11 @@ export interface RecentRepair {
   commercial?: boolean;
   /** Fixar job number — internal reference only, never rendered. */
   fixarJob: string;
+  /** Live cards only: short id of the Fixar post (not the job number), rendered as data-repair so
+   *  scripts/site-repairs-manifest.mjs can list the pages each card landed on. */
+  siteId?: string;
+  /** Live cards only: YYYY-MM-DD (Los Angeles), the day the card first went on the site. */
+  onSite?: string;
   /** Optional real photo from THIS job (public/images/repairs/<fixarJob>.webp). Picked by
    *  hand from the job's own media: the appliance or the part only — no people, no papers,
    *  no house numbers. EXIF (incl. GPS) stripped on export. */

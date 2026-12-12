@@ -121,10 +121,16 @@ async function main() {
       ...(it.links?.youtube ? { video: it.links.youtube } : {}),
       ...(typeof f.lat === 'number' && typeof f.lng === 'number' ? { lat: f.lat, lng: f.lng } : {}),
       published: it.date,
+      siteId: id,
     });
   }
-  const next = JSON.stringify(out, null, 2) + '\n';
   const prev = await readFile(OUT_JSON, 'utf8').catch(() => '');
+  // The day a card first went on the site (Los Angeles), kept by job across runs: Fixar's Social
+  // media tab reads it from /site-repairs.json (scripts/site-repairs-manifest.mjs).
+  const laToday = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const seen = new Map((prev ? JSON.parse(prev) : []).map((x) => [x.fixarJob, x.onSite]));
+  for (const x of out) x.onSite = seen.get(x.fixarJob) || laToday;
+  const next = JSON.stringify(out, null, 2) + '\n';
   if (prev === next) {
     console.log(`[live-repairs] no change (${out.length} cards)`);
     return;
