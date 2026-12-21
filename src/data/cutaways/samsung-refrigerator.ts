@@ -1,11 +1,11 @@
 // Samsung French-door refrigerator (RF28-class: two French doors, one freezer drawer,
 // Twin Cooling with separate fridge and freezer evaporators). Laid out after iFixit's Samsung
 // teardowns: ice room and ice maker in the upper left of the fresh-food section, fridge
-// evaporator and fan behind the rear panel, freezer evaporator with defrost heater, sensor and
-// fan behind the freezer back wall, compressor with the condensate pan on top in the lower rear,
-// control board behind an access panel on the back. Codes from our samsung-error-codes and
+// evaporator behind the tall Twin Cooling panel in the centre of the rear wall (fan above, coil
+// below), freezer evaporator across the top of the freezer back wall with the fan in its cover,
+// compressor, condenser and drain pan in the lower rear, control board behind a panel on the back. Codes from our samsung-error-codes and
 // samsung-not-cooling pages. The base picture is a generated studio cutaway with no brand marks;
-// coordinates are in its 848 × 1264 grid, served cropped to x 70–790, y 50–1210.
+// coordinates are in its 848 × 1264 grid, served cropped to x 86–770, y 76–1204.
 import type { CutawayData } from './types';
 
 const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
@@ -16,20 +16,20 @@ export const samsungRefrigerator: CutawayData = {
   scope: 'rf',
   imgPrefix: 'samsung-refrigerator',
   baseImage: '/images/guides/samsung-refrigerator/cutaway',
-  baseSize: [1080, 1740],
+  baseSize: [1026, 1692],
   figLabel: 'FIG. 01 · Samsung French-door refrigerator cutaway',
-  viewBox: [70, 50, 720, 1160],
+  viewBox: [86, 76, 684, 1128],
   svgDefs: '',
   hoses: [],
   hidden: [
-    { id: 'pHot', d: 'M232,1010 C205,975 170,950 145,905' },
-    { id: 'pCap', d: 'M140,885 C160,830 230,820 330,890' },
-    { id: 'pUp', d: 'M640,875 C700,790 700,650 682,560' },
-    { id: 'pIce', d: 'M585,215 C520,190 460,180 395,195' },
-    { id: 'pWater', d: 'M482,600 C420,520 330,430 300,310' },
-    { id: 'pFzAir', d: 'M495,830 C495,790 470,760 400,750' },
-    { id: 'pRfAir', d: 'M585,245 C540,260 480,300 430,360' },
-    { id: 'pDrain', d: 'M330,1090 C285,1085 245,1010 222,950' },
+    { id: 'pHot', d: 'M185,1000 C175,960 165,920 160,880' },
+    { id: 'pCap', d: 'M160,842 C200,800 230,800 262,820' },
+    { id: 'pUp', d: 'M612,790 C640,700 560,620 522,565' },
+    { id: 'pIce', d: 'M402,300 C375,262 362,242 350,230' },
+    { id: 'pWater', d: 'M475,640 C400,600 330,520 300,300' },
+    { id: 'pFzAir', d: 'M452,925 C452,980 420,1010 360,1020' },
+    { id: 'pRfAir', d: 'M440,350 C440,280 470,230 540,210' },
+    { id: 'pDrain', d: 'M262,900 C220,940 180,1000 145,1062' },
   ],
   flows: [
     { id: 'fHot', cls: 'hot hidden', href: 'pHot' },
@@ -43,20 +43,20 @@ export const samsungRefrigerator: CutawayData = {
   ],
   svgExtras: '',
   shapes: [
-    '<polygon data-part="control" points="100,138 182,138 182,288 100,288"/>',
-    '<polygon data-part="icemaker" points="195,152 380,152 395,170 395,272 300,276 205,276"/>',
-    '<polygon data-part="bucket" points="215,276 300,276 392,318 392,426 220,426"/>',
-    '<polygon data-part="rffan" points="578,202 638,202 638,282 578,282"/>',
-    '<polygon data-part="rfevap" points="550,312 682,312 682,556 550,556"/>',
-    '<polygon data-part="filter" points="462,588 502,588 502,694 462,694"/>',
-    '<polygon data-part="fzfan" points="442,766 548,766 548,872 442,872"/>',
-    '<polygon data-part="fzevap" points="315,872 640,862 640,1030 318,1045"/>',
-    '<polygon data-part="defrost" points="318,1040 640,1028 644,1052 320,1078"/>',
-    '<polygon data-part="sensor" points="476,900 504,900 504,952 476,952"/>',
-    '<polygon data-part="drain" points="320,1080 640,1062 680,1012 692,1040 662,1088 332,1102"/>',
-    '<polygon data-part="drainpan" points="168,918 270,924 272,975 178,972"/>',
-    '<polygon data-part="compressor" points="188,975 272,975 274,1122 200,1126 186,1062"/>',
-    '<polygon data-part="condenser" points="100,860 188,880 188,1112 104,1094"/>',
+    '<polygon data-part="control" points="136,198 200,198 200,336 136,336"/>',
+    '<polygon data-part="icemaker" points="235,125 348,125 348,290 250,290 238,280"/>',
+    '<polygon data-part="bucket" points="238,290 350,290 350,468 240,468"/>',
+    '<polygon data-part="rffan" points="398,346 482,346 482,437 398,437"/>',
+    '<polygon data-part="rfevap" points="364,454 522,454 522,572 364,572"/>',
+    '<polygon data-part="filter" points="450,608 502,608 502,722 450,722"/>',
+    '<polygon data-part="fzevap" points="258,778 618,778 618,852 258,852"/>',
+    '<polygon data-part="defrost" points="258,852 548,852 548,875 258,875"/>',
+    '<polygon data-part="sensor" points="550,850 586,850 586,890 550,890"/>',
+    '<polygon data-part="drain" points="255,877 548,877 590,890 662,888 662,910 255,906"/>',
+    '<polygon data-part="fzfan" points="414,888 490,888 490,966 414,966"/>',
+    '<polygon data-part="condenser" points="128,826 194,838 194,960 170,966 170,1050 120,1050 118,960"/>',
+    '<polygon data-part="compressor" points="170,964 204,964 204,1104 166,1102"/>',
+    '<polygon data-part="drainpan" points="114,1052 168,1052 168,1088 114,1088"/>',
   ].join('\n'),
   controls: { start: 'Run a cooling cycle', steam: 'Why the fridge side warms up', scale: 'A year of frost and dust', reset: 'Reset' },
   legend: [
@@ -106,13 +106,13 @@ export const samsungRefrigerator: CutawayData = {
     rffan: {
       c: 'Airflow · technician',
       n: 'Fridge evaporator fan',
-      b: 'A small fan above the fridge coil. It pulls air across the cold fins and blows it back into the fresh-food section.',
+      b: 'Sits in the tall Twin Cooling panel in the middle of the back wall, right above the fridge coil. It pulls air across the cold fins and blows it back into the fresh-food section.',
       w: 'Frost locks the blade or the motor fails, and the control shows 22E (22C on newer models). The fridge side warms while the freezer stays cold.',
     },
     rfevap: {
       c: 'Cooling · technician',
       n: 'Fridge evaporator coil',
-      b: 'Twin Cooling means the fridge has its own small coil behind the rear panel, separate from the freezer. Fridge air stays fridge air, which keeps humidity up and smells apart.',
+      b: 'Twin Cooling means the fridge has its own small coil, behind the lower part of the tall panel in the middle of the back wall, separate from the freezer. Fridge air stays fridge air, which keeps humidity up and smells apart.',
       w: 'This coil is where the famous Samsung ice ball forms, usually at the top tubing or when its drain freezes. The fix is a proper defrost plus the drain or heater kit for that model.',
     },
     filter: {
@@ -124,13 +124,13 @@ export const samsungRefrigerator: CutawayData = {
     fzfan: {
       c: 'Airflow · technician',
       n: 'Freezer evaporator fan',
-      b: 'The fan above the freezer coil. It moves freezer air through the fins and around the drawer.',
+      b: 'Mounted in the white cover in front of the freezer coil. It moves freezer air through the fins and around the drawer.',
       w: 'Same failure as the fridge fan: frost or a worn motor. The code is 21E. You may hear it tick against ice before it stops.',
     },
     fzevap: {
       c: 'Cooling · technician',
       n: 'Freezer evaporator coil',
-      b: 'The wide coil behind the freezer back wall. Refrigerant boils here and pulls heat out of the air the fan pushes through it.',
+      b: 'The wide coil across the top of the freezer back wall, behind the evaporator cover. Refrigerant boils here and pulls heat out of the air the fan pushes through it.',
       w: 'A thin, even frost is normal. A solid white block means the defrost system has stopped working. Sealed-system work on this coil is EPA 608 territory.',
     },
     defrost: {
@@ -154,7 +154,7 @@ export const samsungRefrigerator: CutawayData = {
     drainpan: {
       c: 'Defrost · owner check',
       n: 'Condensate pan',
-      b: 'A plastic pan sitting on top of the compressor. Defrost water lands here and the compressor heat evaporates it.',
+      b: 'A plastic pan down in the machine compartment, next to the compressor. Defrost water lands here and the warm air from the compressor and condenser evaporates it.',
       w: 'Gets slimy and smelly if neglected. A quick clean when you do the coils once a year; a teaspoon of bleach in the dry pan keeps the smell down.',
     },
     compressor: {
@@ -166,14 +166,14 @@ export const samsungRefrigerator: CutawayData = {
     condenser: {
       c: 'Cooling · owner check',
       n: 'Condenser and fan',
-      b: 'A finned coil and a small fan behind the lower rear cover. They dump the heat the fridge pulled out of your food into the kitchen.',
+      b: 'A coil and a small fan behind the lower rear cover, beside the compressor. They dump the heat the fridge pulled out of your food into the kitchen.',
       w: 'Dust and pet hair are the enemy. Vacuum it once a year with the fridge unplugged, more often with pets. A matted condenser makes both sides run warm and long.',
     },
   },
   anchor: {
-    control: [141, 213], icemaker: [295, 212], bucket: [305, 375], rffan: [608, 242], rfevap: [616, 434],
-    filter: [482, 641], fzfan: [495, 819], fzevap: [478, 955], defrost: [560, 1040], sensor: [490, 926],
-    drain: [420, 1086], drainpan: [220, 948], compressor: [230, 1050], condenser: [144, 990],
+    control: [168, 267], icemaker: [292, 210], bucket: [294, 380], rffan: [440, 392], rfevap: [443, 513],
+    filter: [476, 665], fzfan: [452, 927], fzevap: [438, 815], defrost: [400, 864], sensor: [568, 870],
+    drain: [460, 895], drainpan: [141, 1070], compressor: [186, 1035], condenser: [155, 900],
   },
   brew: [
     {
@@ -214,7 +214,7 @@ export const samsungRefrigerator: CutawayData = {
       s: 'Ice to the door.',
     },
     {
-      t: `A few times a day cooling pauses and the ${t('defrost', 'defrost heater')} melts the frost. The ${t('sensor', 'sensor')} ends it, and the water runs down the ${t('drain', 'drain')} to the ${t('drainpan', 'pan')} on the compressor.`,
+      t: `A few times a day cooling pauses and the ${t('defrost', 'defrost heater')} melts the frost. The ${t('sensor', 'sensor')} ends it, and the water runs down the ${t('drain', 'drain')} to the ${t('drainpan', 'pan')} by the compressor.`,
       sc: 'The heater, the sensor or the drain has given up. Frost wins every round, and the water that does melt refreezes in the trough.',
       glow: ['defrost', 'sensor'], cool: ['drain', 'drainpan'], flows: ['fDrain'],
       s: 'Defrost. This quiet cycle is what keeps the other six steps working.',
