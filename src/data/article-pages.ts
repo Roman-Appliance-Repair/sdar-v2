@@ -92,6 +92,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/washer-repair/ge-not-spinning/',
   '/services/washer-repair/how-long-do-washers-last/',
   '/services/washer-repair/lg-error-codes/',
+  '/services/washer-repair/lg-parts-diagram/',
   '/services/washer-repair/maytag-not-draining/',
   '/services/washer-repair/samsung-error-codes/',
   '/services/washer-repair/samsung-not-spinning/',

@@ -1,0 +1,331 @@
+---
+import { CSLB_CREDENTIALS } from '../../../data/credentials-schema';
+// src/pages/services/washer-repair/lg-parts-diagram.astro
+// Interactive guide: "lg washer parts diagram". Photo cutaway laid out after iFixit's LG WM3050CW
+// teardowns, a wash-cycle walk-through, the "OE then no spin" chain, a lint-and-scale mode and
+// symptom chips. Data in src/data/cutaways/lg-washer.ts. Codes from our LG washer codes page. $89.
+
+import Layout from '../../../layouts/Layout.astro';
+import ServiceHero from '../../../components/ServiceHero.astro';
+import CutawayDiagram from '../../../components/CutawayDiagram.astro';
+import { lgWasher } from '../../../data/cutaways/lg-washer';
+import { MAIN_PHONE, toE164 } from '../../../data/branches';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../../lib/build-location-array';
+
+const phone = MAIN_PHONE;
+const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
+const phoneHref = `tel:+1${phoneRaw}`;
+const canonical = "https://samedayappliance.repair/services/washer-repair/lg-parts-diagram/";
+
+const title = "LG Washer Parts Diagram: Interactive Cutaway";
+const description = "Tap any part of an LG front-load washer: direct-drive motor, rotor sensor, drain pump and filter, inlet valves, pressure sensor, dampers. See why it stops with OE.";
+
+const faqs = [
+  {
+    q: "Where is the drain pump filter on an LG front-load washer?",
+    a: "Behind the small door at the bottom left of the front panel. Put towels and a shallow pan down, pull out the short drain hose next to the filter and let the water out, then twist the filter cap counterclockwise and pull it out. Clear it, rinse it, and screw it back in tight: a loose cap is a common leak."
+  },
+  {
+    q: "What does OE mean on an LG washer?",
+    a: "A drain fault: the water did not leave the drum in time. Most of the time it is the pump filter, packed with lint, hair, coins or a sock. After that come a kinked drain hose, a hose pushed too far into the standpipe, and the pump itself. If the filter is clear and the pump only hums, or is silent, it is a technician job."
+  },
+  {
+    q: "Does an LG front-loader have a belt?",
+    a: "Not the direct-drive models. The motor bolts straight onto the back of the tub: a fixed stator with copper coils and a slotted steel rotor that turns the drum shaft directly. There is no belt or pulley to wear out, which is a big part of why these motors last."
+  },
+  {
+    q: "What causes LE on an LG washer?",
+    a: "LE means the board told the motor to turn and the drum did not, or not the way it expected. Common causes are the rotor position sensor clipped to the stator, a loose or damaged harness to the motor, a stator coil, or something jammed between the drum and the tub. Unplug for a few minutes and retry once; if it comes back, call. CL on the display is different: that is just child lock."
+  },
+  {
+    q: "Why does my LG washer shake or bang during spin?",
+    a: "First the easy ones: a lopsided load, shipping bolts left in on a new install, or feet that are not level. If those are fine, worn dampers under the tub or a stretched spring above it let the tub knock the cabinet. A roar that rises with speed is the drum bearing, and a clunk from the back on every turn is a loose rotor."
+  },
+  {
+    q: "Is an LG washer worth repairing?",
+    a: "Usually, for the common faults. Pumps, inlet valves, dampers, the rotor position sensor and dispenser parts are moderate repairs. The one we talk through carefully is a failed drum bearing on an older machine, because on a direct-drive LG it means taking the whole tub out. $89 residential diagnostic, waived when you go ahead with the repair."
+  }
+];
+
+const schemaJsons = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": canonical + "#business",
+    "name": "Same Day Appliance Repair",
+    "url": canonical,
+    "telephone": toE164(phone),
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
+    ],
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "legalName": "HVAC 777 LLC",
+    "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ],
+    "location": BRANCH_LOCATIONS_GEO_NEUTRAL
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": canonical + "#service",
+    "serviceType": "LG Washer Repair",
+    "name": "LG Washer Diagnosis and Repair",
+    "url": canonical,
+    "description": "Residential LG front-load washer diagnosis and repair across all seven Southern California counties: drain pumps and filters, inlet valves, pressure sensors, direct-drive motors and rotor position sensors, dampers and springs, drum bearings, heaters, dispensers and control boards. $89 residential diagnostic, applied toward repair.",
+    "provider": { "@id": canonical + "#business" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, applied toward repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://samedayappliance.repair/services/" },
+      { "@type": "ListItem", "position": 3, "name": "Washer Repair", "item": "https://samedayappliance.repair/services/washer-repair/" },
+      { "@type": "ListItem", "position": 4, "name": "LG Parts Diagram", "item": canonical }
+    ]
+  }
+];
+---
+
+
+<Layout title={title} description={description}>
+
+<Fragment slot="head-scripts">
+  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
+</Fragment>
+
+<ServiceHero
+  section="services"
+  slug="washer-repair/lg-parts-diagram"
+  eyebrow="LG Washer · Interactive Parts Diagram · Southern California"
+  title="LG Washer Parts Diagram"
+  subtitle="A photo cutaway you can click. Every part of an LG front-loader, what it does, what fails, and why it stops with water in the drum."
+  heroImageTitle="LG Washer Parts Diagram"
+  imageAlt="Technician kneeling at a white front-load washer, draining the pump filter into a pan through the bottom access door"
+  showBranches={true}
+/>
+
+<!-- 01 SHORT ANSWER -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">01 · The short version</p>
+    <h2 class="section-title">A motor on the back of the tub, a pump in the front corner, and a board that watches both.</h2>
+    <p><strong>An LG front-loader fills through valves at the top of the back and a dispenser at the top front left, reads its water level with a pressure sensor clipped to the board housing, and turns the drum with a direct-drive motor bolted to the back of the tub. The tub hangs on two springs and sits on two dampers. The drain pump lives in the front left corner at the bottom, behind the little door with the filter.</strong> When one of these washers stops mid-cycle, our techs start at the bottom front: most OE calls end at the pump filter, and a lot of "won't spin" calls turn out to be the same water that never left.</p>
+    <p>The picture below is that washer seen from the back, with the back, top and left side panels off. Tap any part to read about it. Press <em>Run a wash cycle</em> to follow the water, or <em>Why it won't drain or spin</em> to watch the chain behind the most common LG call.</p>
+  </div>
+</section>
+
+<!-- 02 CUTAWAY -->
+<section class="section section-cut">
+  <div class="container">
+    <p class="section-number">02 · The cutaway</p>
+    <h2 class="section-title">LG washer parts diagram, interactive.</h2>
+    <CutawayDiagram data={lgWasher} />
+    <p class="cut-note">The picture is a studio cutaway built for this guide, not a factory drawing. It is drawn after teardown photos of a current 27-inch LG direct-drive front-loader (the WM3050 family) and shown from the back, which is how our techs see the motor when the rear panel comes off. The door, the door boot and the latch are on the far side. Larger and steam models add parts; the layout stays the same.</p>
+  </div>
+</section>
+
+<!-- 03 HOW TO READ -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">03 · How to read the cutaway</p>
+    <h2 class="section-title">Three ways to use it.</h2>
+    <p><strong>Tap a part.</strong> The card next to the picture says what it does, how it fails, and whether it is a homeowner check or a technician job.</p>
+    <p><strong>Run a wash.</strong> The walk-through follows the water: in through the valves and the dispenser, level set by the pressure sensor, heat on models that have it, tumble, drain, spin. Red dots are water, copper is heat, blue is the air in the pressure tube. Hover a red word in a step and a line points to that part.</p>
+    <p><strong>Switch on a year of lint and scale.</strong> The steps change to describe a washer nobody has cleaned, and four parts get photos of clean next to a year later. Tap a photo to see it big.</p>
+  </div>
+</section>
+
+<!-- 04 WASH CYCLE -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">04 · One wash, in order</p>
+    <h2 class="section-title">Follow the water, and the codes make sense.</h2>
+    <p>Every LG code is the board noticing that one of these steps took too long or did not happen.</p>
+    <ol class="diag-list">
+      <li><strong>Fill.</strong> The door locks (dE if it cannot) and the inlet valves open. Water runs through the dispenser and down the bellows into the tub. Too slow is IE.</li>
+      <li><strong>Level.</strong> The pressure sensor reads the water level through a thin tube from the bottom of the tub. A sensor or tube problem is PE; a valve that will not close is FE.</li>
+      <li><strong>Heat.</strong> On steam, Sanitary and Allergiene models a heater in the bottom of the tub warms the water. A heater or temperature sensor fault is tE.</li>
+      <li><strong>Wash.</strong> The direct-drive motor rocks the drum back and forth. The rotor position sensor tells the board where the drum is. If the drum does not move as told, that is LE.</li>
+      <li><strong>Drain.</strong> The pump pulls the water through its filter and out the drain hose. Too slow is OE.</li>
+      <li><strong>Spin.</strong> The board checks balance, redistributes the load, then speeds up. If it cannot get balanced, or there is still water in the drum, you get UE and wet clothes.</li>
+    </ol>
+    <p>The full list, including the ones that are not faults at all (CL is child lock, tCL is the tub-clean reminder), is on <a href="/services/washer-repair/lg-error-codes/">LG washer error codes</a>.</p>
+  </div>
+</section>
+
+<!-- 05 WON'T DRAIN OR SPIN -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">05 · Why it won't drain or spin</p>
+    <h2 class="section-title">It is usually one chain, and it starts in the pump filter.</h2>
+    <div class="cause-block">
+      <h3>1. The filter fills up</h3>
+      <p>Lint, hair, coins, a hair tie, a baby sock. Water leaves a little slower every wash, and nobody notices until the clothes come out wetter than they used to.</p>
+    </div>
+    <div class="cause-block">
+      <h3>2. OE</h3>
+      <p>One day the drain takes longer than the board allows. It stops with water in the drum and the door locked. Unplugging and restarting just repeats it.</p>
+    </div>
+    <div class="cause-block">
+      <h3>3. No spin, or UE</h3>
+      <p>With water still in the tub the board will not spin fast. It tries to rebalance, then gives up with UE or ends the cycle with soaking clothes. People call this a spin problem. Most of the time it is still a drain problem.</p>
+    </div>
+    <div class="cause-block">
+      <h3>4. When it is not the filter</h3>
+      <p>A kinked drain hose behind the washer, a pump that hums without moving water, dampers so worn that every spin looks unbalanced, or, if the code is LE, the rotor position sensor or the motor harness. The code tells our tech where to start.</p>
+    </div>
+    <p class="callout"><strong>Before you open the filter:</strong> a full drum can put a lot of water on the floor. Towels down, a shallow pan, and drain the little hose next to the filter first. If the water is hot from a sanitary cycle, let it cool. More on drain problems in general on <a href="/services/washer-repair/not-draining/">washer not draining</a>, and on spin on <a href="/services/washer-repair/wont-spin/">washer won't spin</a>.</p>
+  </div>
+</section>
+
+<!-- 06 LINT AND SCALE -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">06 · What a year without cleaning looks like</p>
+    <h2 class="section-title">Four places trouble builds up out of sight.</h2>
+    <div class="cause-block">
+      <h3>The pump filter</h3>
+      <p>The single best thing you can do for an LG front-loader is open that little door every couple of months. It takes five minutes and heads off most OE calls.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The dispenser</h3>
+      <p>Gel detergent and softener build up in the drawer and behind it, and mold follows. Too much detergent also means suds, which the washer fights with extra rinses (SUd on the display). Pull the drawer and rinse it.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The inlet screens</h3>
+      <p>Small mesh screens where the fill hoses connect catch rust and scale from the house pipes. When they clog, the washer fills slowly and shows IE. Turn the taps off before you unscrew the hoses.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The heater</h3>
+      <p>On models that heat their own water, hard water coats the heater with scale. It heats slower, cycles run long, and eventually it fails with tE. Running the tub-clean cycle when tCL comes up helps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PARTS TABLE -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">07 · Code, part, who fixes it</p>
+    <h2 class="section-title">The LG washer cheat sheet.</h2>
+    <div class="table-wrap">
+      <table class="parts-table">
+        <thead><tr><th>Code</th><th>Usual part</th><th>Who</th></tr></thead>
+        <tbody>
+          <tr><td>CL, tCL</td><td>Child lock, tub-clean reminder: not faults</td><td>You</td></tr>
+          <tr><td>OE</td><td>Pump filter, drain hose, drain pump</td><td>Filter: you. Pump: us</td></tr>
+          <tr><td>IE</td><td>Supply taps, hoses, inlet screens, inlet valve</td><td>Taps and screens: you. Valve: us</td></tr>
+          <tr><td>UE</td><td>Load balance, slow drain, dampers</td><td>Load: you. Dampers: us</td></tr>
+          <tr><td>LE</td><td>Rotor position sensor, motor harness, stator</td><td>Us</td></tr>
+          <tr><td>PE, FE</td><td>Pressure sensor and tube, inlet valve stuck open</td><td>Us (FE: unplug now)</td></tr>
+          <tr><td>dE</td><td>Door latch, door not closing on clothing</td><td>Check the door: you. Latch: us</td></tr>
+          <tr><td>tE</td><td>Heater or temperature sensor</td><td>Us</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Leaks have their own page: <a href="/services/washer-repair/leaking/">washer leaking</a>. If you are weighing a repair on an older machine, <a href="/services/washer-repair/how-long-do-washers-last/">how long washers last</a> has the numbers.</p>
+  </div>
+</section>
+
+<!-- 08 TYPICAL CALL -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">08 · A typical call</p>
+    <h2 class="section-title">"It stopped with water in it and says OE."</h2>
+    <p>That is the call, most weeks. Often the owner has already found the little door at the bottom and given up when the first trickle hit the floor. Our tech puts towels down, drains it through the short hose, and twists the filter out. More often than not there is a sock or a wad of hair and coins in there, and the washer drains and spins normally on the next test cycle.</p>
+    <p>When the filter is clean, we listen to the pump. A hum with no water moving is a jammed or failed pump; silence is the pump, its wiring or the board output, and we meter it to find out which. The drain hose behind the washer gets checked for a kink while we are there.</p>
+    <p>The other call we get a lot is the washer that knocks and walks in spin, or stops with UE. That one starts with the load and the feet, then the dampers under the tub. A roar rather than a knock is a different conversation: that is the drum bearing.</p>
+  </div>
+</section>
+
+<!-- 09 WHEN TO CALL -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">09 · Where owner checks stop</p>
+    <h2 class="section-title">What you can do, and what to leave to us.</h2>
+    <p>Yours: clearing CL and tCL, draining and cleaning the pump filter, checking the drain hose and the supply taps, cleaning the inlet screens with the water off, rinsing the dispenser drawer, leveling the feet and splitting up a lopsided load. Stop when the next step is taking a panel off: the pump, valves, sensors, motor, dampers and anything electrical are on 120 volts and inside a machine full of water.</p>
+    <p>That is where our techs come in. <strong>$89 residential diagnostic, waived with the repair.</strong> Same-day across Southern California in most cases. Brand coverage is on <a href="/brands/lg-washer-repair/">LG washer repair</a>, and everything else on the <a href="/services/washer-repair/">washer repair</a> hub. <a href="/book/">Book online</a> or call {phone}.</p>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">10 · FAQ</p>
+    <h2 class="section-title">LG washer parts: common questions.</h2>
+    <div class="faq-list">
+      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+    </div>
+  </div>
+</section>
+
+<!-- 11 BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2>Found the part but not the fix? Call us.</h2>
+    <p>$89 diagnostic, waived with repair. Same-day across Southern California. Phones answered 24/7.</p>
+    <div class="cta-row">
+      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
+      <a href="/book/" class="btn-secondary">Book Online</a>
+    </div>
+  </div>
+</section>
+
+</Layout>
+
+<style>
+  .section { padding: 64px 24px; }
+  .section-gray { background: var(--gray); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .container.narrow { max-width: 820px; }
+  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  h2.section-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 16px; line-height: 1.2; color: var(--text); letter-spacing: -0.01em; }
+  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
+  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .section a:hover { text-decoration: underline; }
+  .cause-block { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+  .cause-block h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
+  .cause-block p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
+  .diag-list { padding-left: 22px; margin: 14px 0; }
+  .diag-list li { font-size: 0.98rem; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+  .diag-list strong { color: var(--text); font-weight: 700; }
+  .callout { background: #fff5f7; border: 1px solid #e8a0a0; border-radius: 8px; padding: 16px 20px; font-size: 0.96rem; }
+  .faq-list { margin-top: 24px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 16px 22px; margin-bottom: 10px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 0.98rem; color: var(--text); list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
+  .faq-item[open] summary::before { content: "− "; }
+  .faq-item p { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin: 12px 0 0; }
+  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
+  .bottom-cta h2 { color: #fff; margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .bottom-cta p { color: #aaa; margin: 0 0 28px; font-size: 1.02rem; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 5px; font-weight: 700; text-decoration: none; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 28px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.35); font-weight: 600; text-decoration: none; }
+  .section-cut { padding-left: 16px; padding-right: 16px; }
+  @media (max-width: 767.98px) { .section-cut .container { padding: 0; } }
+  .cut-note { font-size: 0.88rem !important; color: #6b6b6b !important; margin-top: 8px !important; }
+  .table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+  .parts-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; }
+  .parts-table th, .parts-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .parts-table th { background: var(--gray); font-weight: 800; }
+  .parts-table td:first-child { font-weight: 800; white-space: nowrap; color: var(--red); }
+</style>
