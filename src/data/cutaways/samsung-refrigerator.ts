@@ -1,0 +1,297 @@
+// Samsung French-door refrigerator (RF28-class: two French doors, one freezer drawer,
+// Twin Cooling with separate fridge and freezer evaporators). Laid out after iFixit's Samsung
+// teardowns: ice room and ice maker in the upper left of the fresh-food section, fridge
+// evaporator and fan behind the rear panel, freezer evaporator with defrost heater, sensor and
+// fan behind the freezer back wall, compressor with the condensate pan on top in the lower rear,
+// control board behind an access panel on the back. Codes from our samsung-error-codes and
+// samsung-not-cooling pages. The base picture is a generated studio cutaway with no brand marks;
+// coordinates are in its 848 × 1264 grid, served cropped to x 70–790, y 50–1210.
+import type { CutawayData } from './types';
+
+const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
+
+export const samsungRefrigerator: CutawayData = {
+  slug: 'samsung-refrigerator',
+  alt: 'Cutaway of a Samsung-style French-door refrigerator: ice maker and ice bucket, fridge evaporator and fan, water filter, freezer evaporator with defrost heater and fan, compressor, condenser and control board',
+  scope: 'rf',
+  imgPrefix: 'samsung-refrigerator',
+  baseImage: '/images/guides/samsung-refrigerator/cutaway',
+  baseSize: [1080, 1740],
+  figLabel: 'FIG. 01 · Samsung French-door refrigerator cutaway',
+  viewBox: [70, 50, 720, 1160],
+  svgDefs: '',
+  hoses: [],
+  hidden: [
+    { id: 'pHot', d: 'M232,1010 C205,975 170,950 145,905' },
+    { id: 'pCap', d: 'M140,885 C160,830 230,820 330,890' },
+    { id: 'pUp', d: 'M640,875 C700,790 700,650 682,560' },
+    { id: 'pIce', d: 'M585,215 C520,190 460,180 395,195' },
+    { id: 'pWater', d: 'M482,600 C420,520 330,430 300,310' },
+    { id: 'pFzAir', d: 'M495,830 C495,790 470,760 400,750' },
+    { id: 'pRfAir', d: 'M585,245 C540,260 480,300 430,360' },
+    { id: 'pDrain', d: 'M330,1090 C285,1085 245,1010 222,950' },
+  ],
+  flows: [
+    { id: 'fHot', cls: 'hot hidden', href: 'pHot' },
+    { id: 'fCap', cls: 'cold hidden', href: 'pCap' },
+    { id: 'fUp', cls: 'cold hidden', href: 'pUp' },
+    { id: 'fIce', cls: 'cold hidden', href: 'pIce' },
+    { id: 'fWater', cls: 'vent', href: 'pWater' },
+    { id: 'fFzAir', cls: 'cold', href: 'pFzAir' },
+    { id: 'fRfAir', cls: 'cold', href: 'pRfAir' },
+    { id: 'fDrain', cls: 'vent', href: 'pDrain' },
+  ],
+  svgExtras: '',
+  shapes: [
+    '<polygon data-part="control" points="100,138 182,138 182,288 100,288"/>',
+    '<polygon data-part="icemaker" points="195,152 380,152 395,170 395,272 300,276 205,276"/>',
+    '<polygon data-part="bucket" points="215,276 300,276 392,318 392,426 220,426"/>',
+    '<polygon data-part="rffan" points="578,202 638,202 638,282 578,282"/>',
+    '<polygon data-part="rfevap" points="550,312 682,312 682,556 550,556"/>',
+    '<polygon data-part="filter" points="462,588 502,588 502,694 462,694"/>',
+    '<polygon data-part="fzfan" points="442,766 548,766 548,872 442,872"/>',
+    '<polygon data-part="fzevap" points="315,872 640,862 640,1030 318,1045"/>',
+    '<polygon data-part="defrost" points="318,1040 640,1028 644,1052 320,1078"/>',
+    '<polygon data-part="sensor" points="476,900 504,900 504,952 476,952"/>',
+    '<polygon data-part="drain" points="320,1080 640,1062 680,1012 692,1040 662,1088 332,1102"/>',
+    '<polygon data-part="drainpan" points="168,918 270,924 272,975 178,972"/>',
+    '<polygon data-part="compressor" points="188,975 272,975 274,1122 200,1126 186,1062"/>',
+    '<polygon data-part="condenser" points="100,860 188,880 188,1112 104,1094"/>',
+  ].join('\n'),
+  controls: { start: 'Run a cooling cycle', steam: 'Why the fridge side warms up', scale: 'A year of frost and dust', reset: 'Reset' },
+  legend: [
+    { cls: 'c', text: 'Cold refrigerant and air' },
+    { cls: 'h', text: 'Hot refrigerant' },
+    { cls: 'v', text: 'Water' },
+  ],
+  idle: 'Tap any part on the picture, or run a cycle and follow the cold.',
+  lead: 'Two walk-throughs: how a Twin Cooling Samsung makes cold and ice, and the chain of events behind the most common call we get on these fridges: the freezer is fine but the fridge is warm.',
+  card: {
+    cap: 'How to read it',
+    title: 'Every part you can see is clickable',
+    body: 'Hover or tap a part for what it does, how it fails, and whether it is a homeowner check or a technician job. Turn on the frost-and-dust mode to see four parts after a year of trouble.',
+  },
+  scale: {
+    part: 'fzevap',
+    on: 'Frost-and-dust mode: tap the freezer coil, the fridge coil, the condenser or the ice maker to see clean next to a year of trouble.',
+    off: 'Back to a healthy fridge.',
+  },
+  negParts: ['fzevap', 'rfevap', 'condenser', 'icemaker'],
+  negLbl: { a: 'Healthy', b: 'A year of trouble' },
+  negCap: {
+    fzevap: 'A freezer coil buried in frost. The defrost heater, its sensor or the defrost fuse stopped doing their job, and air can no longer pass through the fins.',
+    rfevap: 'The fridge-side coil iced over, with an ice ball at the top tubing. This is the classic "freezer cold, fridge warm" Samsung, often with a 22E fan code.',
+    condenser: 'Dust and pet hair on the condenser and its fan. The compressor runs longer and hotter for the same cold.',
+    icemaker: 'Frost and fused ice in the ice room. The ice maker cannot finish a harvest, and the bucket fills with one solid block.',
+  },
+  parts: {
+    control: {
+      c: 'Control · technician',
+      n: 'Main control board',
+      b: 'Sits behind an access panel on the back of the cabinet. It runs the compressor, the fans, the defrost cycle and the ice maker, and reads every temperature sensor.',
+      w: 'Boards fail less often than the parts they control. We rule out fans, sensors and defrost first. A panel that is lit with OF OF on it is not a board fault at all: that is the store demo mode.',
+    },
+    icemaker: {
+      c: 'Ice · technician',
+      n: 'Ice maker',
+      b: 'Lives in the ice room in the upper left of the fresh-food section. Water fills the tray, the cubes freeze, and the module twists them out into the bucket. On many recent models a refrigerant line loops right through it.',
+      w: 'Frost in the ice room is a well-documented Samsung pattern: the tray jams, harvest fails (39E) or the ice-room fan stops (40E). A defrost clears it for a while; the cause still needs fixing.',
+    },
+    bucket: {
+      c: 'Ice · owner check',
+      n: 'Ice bucket and auger',
+      b: 'Catches the cubes. A twisted metal auger turns to push ice to the dispenser chute in the door.',
+      w: 'Ice that sits for weeks fuses into a block and the auger stalls. Empty it, break up clumps, and check the rubber gasket on the bucket: a torn one lets warm air into the ice room.',
+    },
+    rffan: {
+      c: 'Airflow · technician',
+      n: 'Fridge evaporator fan',
+      b: 'A small fan above the fridge coil. It pulls air across the cold fins and blows it back into the fresh-food section.',
+      w: 'Frost locks the blade or the motor fails, and the control shows 22E (22C on newer models). The fridge side warms while the freezer stays cold.',
+    },
+    rfevap: {
+      c: 'Cooling · technician',
+      n: 'Fridge evaporator coil',
+      b: 'Twin Cooling means the fridge has its own small coil behind the rear panel, separate from the freezer. Fridge air stays fridge air, which keeps humidity up and smells apart.',
+      w: 'This coil is where the famous Samsung ice ball forms, usually at the top tubing or when its drain freezes. The fix is a proper defrost plus the drain or heater kit for that model.',
+    },
+    filter: {
+      c: 'Water · owner check',
+      n: 'Water filter',
+      b: 'A twist-out cartridge in the fresh-food section. On this layout it sits between the crisper drawers. Every drop going to the ice maker and the dispenser passes through it.',
+      w: 'A clogged filter means slow dispenser flow and small, hollow cubes. Samsung schedules a change about every six months. Use a filter that seats properly: a bad fit can leak.',
+    },
+    fzfan: {
+      c: 'Airflow · technician',
+      n: 'Freezer evaporator fan',
+      b: 'The fan above the freezer coil. It moves freezer air through the fins and around the drawer.',
+      w: 'Same failure as the fridge fan: frost or a worn motor. The code is 21E. You may hear it tick against ice before it stops.',
+    },
+    fzevap: {
+      c: 'Cooling · technician',
+      n: 'Freezer evaporator coil',
+      b: 'The wide coil behind the freezer back wall. Refrigerant boils here and pulls heat out of the air the fan pushes through it.',
+      w: 'A thin, even frost is normal. A solid white block means the defrost system has stopped working. Sealed-system work on this coil is EPA 608 territory.',
+    },
+    defrost: {
+      c: 'Defrost · technician',
+      n: 'Defrost heater',
+      b: 'A heater rod along the bottom of the freezer coil. A few times a day the control switches cooling off and the heater on, melting the frost off the fins.',
+      w: 'An open heater means frost builds until the coil chokes. A defrost thermal fuse on the coil protects it; if that opens, the heater never runs either.',
+    },
+    sensor: {
+      c: 'Defrost · technician',
+      n: 'Defrost sensor',
+      b: 'A thermistor clipped to the coil tubing. It tells the control when the coil is clear so the heater can shut off.',
+      w: 'A failed or disconnected sensor shows as 5E on the fridge side, and as a defrost that never starts or never ends.',
+    },
+    drain: {
+      c: 'Defrost · technician',
+      n: 'Drain trough and drain',
+      b: 'Melted frost runs into the trough under the coil and down a drain to the pan in the machine compartment.',
+      w: 'If the drain freezes, the water refreezes in the trough, then on the coil. You see ice on the freezer floor or water under the crispers. Samsung drain kits and heater clips exist for exactly this.',
+    },
+    drainpan: {
+      c: 'Defrost · owner check',
+      n: 'Condensate pan',
+      b: 'A plastic pan sitting on top of the compressor. Defrost water lands here and the compressor heat evaporates it.',
+      w: 'Gets slimy and smelly if neglected. A quick clean when you do the coils once a year; a teaspoon of bleach in the dry pan keeps the smell down.',
+    },
+    compressor: {
+      c: 'Cooling · technician',
+      n: 'Inverter compressor',
+      b: 'The pump of the whole system, in the lower rear. Samsung uses a variable-speed inverter compressor that slows down instead of cycling hard on and off.',
+      w: 'Compressor failures are much rarer than fan and defrost failures. When both sides are warm and the fans run, we check the condenser, the board and the compressor in that order.',
+    },
+    condenser: {
+      c: 'Cooling · owner check',
+      n: 'Condenser and fan',
+      b: 'A finned coil and a small fan behind the lower rear cover. They dump the heat the fridge pulled out of your food into the kitchen.',
+      w: 'Dust and pet hair are the enemy. Vacuum it once a year with the fridge unplugged, more often with pets. A matted condenser makes both sides run warm and long.',
+    },
+  },
+  anchor: {
+    control: [141, 213], icemaker: [295, 212], bucket: [305, 375], rffan: [608, 242], rfevap: [616, 434],
+    filter: [482, 641], fzfan: [495, 819], fzevap: [478, 955], defrost: [560, 1040], sensor: [490, 926],
+    drain: [420, 1086], drainpan: [220, 948], compressor: [230, 1050], condenser: [144, 990],
+  },
+  brew: [
+    {
+      t: `The ${t('compressor', 'compressor')} starts and pushes hot refrigerant into the ${t('condenser', 'condenser')}. The condenser fan blows that heat out under the fridge.`,
+      sc: 'The condenser is matted with dust. It sheds heat slowly, so the compressor runs longer for the same result.',
+      glow: ['compressor', 'condenser'], flows: ['fHot'],
+      s: 'Heat out. A fridge does not make cold, it moves heat from inside to outside.',
+    },
+    {
+      t: `Cooled refrigerant reaches the ${t('fzevap', 'freezer coil')} and boils inside it. The fins go well below freezing.`,
+      sc: 'The freezer coil is wrapped in frost. Most of the fins cannot touch the air any more.',
+      cool: ['fzevap'], flows: ['fCap'],
+      s: 'Cold in the freezer coil.',
+    },
+    {
+      t: `The ${t('fzfan', 'freezer fan')} pulls freezer air through the coil and back out around the drawer.`,
+      sc: 'Air has to squeeze past the ice. The freezer is still cold, but it takes longer to get there.',
+      cool: ['fzfan', 'fzevap'], flows: ['fCap', 'fFzAir'],
+      s: 'Freezer air loop.',
+    },
+    {
+      t: `Twin Cooling: refrigerant also feeds the ${t('rfevap', 'fridge coil')}, and the ${t('rffan', 'fridge fan')} runs a separate air loop for the fresh-food section.`,
+      sc: 'An ice ball is growing on the top of the fridge coil. The fridge fan is starting to tick against frost.',
+      cool: ['rfevap', 'rffan'], flows: ['fUp', 'fRfAir'],
+      s: 'Fridge air loop. Fridge and freezer air never mix on these models.',
+      ssc: 'This is where "freezer cold, fridge warm" starts.',
+    },
+    {
+      t: `Water passes the ${t('filter', 'filter')} and fills the ${t('icemaker', 'ice maker')} tray. A cold line and the ice-room fan freeze it.`,
+      sc: 'Frost is creeping over the ice room walls and the tray.',
+      cool: ['filter', 'icemaker'], flows: ['fWater', 'fIce'],
+      s: 'Making ice.',
+    },
+    {
+      t: `The ice maker twists the cubes out into the ${t('bucket', 'bucket')}. The auger pushes them to the dispenser when you press the paddle.`,
+      sc: 'Cubes are fusing in the bucket. The harvest stalls and 39E is close.',
+      cool: ['icemaker', 'bucket'], flows: ['fIce'],
+      s: 'Ice to the door.',
+    },
+    {
+      t: `A few times a day cooling pauses and the ${t('defrost', 'defrost heater')} melts the frost. The ${t('sensor', 'sensor')} ends it, and the water runs down the ${t('drain', 'drain')} to the ${t('drainpan', 'pan')} on the compressor.`,
+      sc: 'The heater, the sensor or the drain has given up. Frost wins every round, and the water that does melt refreezes in the trough.',
+      glow: ['defrost', 'sensor'], cool: ['drain', 'drainpan'], flows: ['fDrain'],
+      s: 'Defrost. This quiet cycle is what keeps the other six steps working.',
+      ssc: 'A failed defrost is behind most Samsung no-cool calls we run.',
+    },
+  ],
+  steam: [
+    {
+      t: `It starts with water that should have drained: the ${t('drain', 'drain')} freezes, or warm humid air keeps reaching the ${t('rfevap', 'fridge coil')}.`,
+      cool: ['drain', 'rfevap'],
+      s: 'Ice starts to build. The fridge still feels cold.',
+    },
+    {
+      t: `The ice grows into the ${t('rffan', 'fridge fan')}. It ticks, then stalls, and the control logs 22E.`,
+      glow: ['rffan'], cool: ['rfevap'],
+      s: 'No air across the fridge coil. The freezer is fine, the fridge climbs toward room temperature.',
+    },
+    {
+      t: `If the ${t('defrost', 'defrost heater')} or its ${t('sensor', 'sensor')} has failed, the same happens on the freezer side: frost, 21E, a soft freezer.`,
+      glow: ['defrost', 'sensor'], cool: ['fzevap', 'fzfan'],
+      s: 'Now both coils are fighting ice.',
+    },
+    {
+      t: `A dusty ${t('condenser', 'condenser')} makes it all worse: the ${t('compressor', 'compressor')} runs longer and hotter to keep up.`,
+      glow: ['condenser', 'compressor'], flows: ['fHot'],
+      s: 'Long run times, warm sides of the cabinet, higher bills.',
+    },
+    {
+      t: `The fix: a full defrost to see the damage, then the cause. A drain or heater kit for the ${t('rfevap', 'fridge coil')}, a new ${t('rffan', 'fan')} if the motor is gone, the ${t('sensor', 'sensor')} or ${t('defrost', 'heater')} if they test open, and clean ${t('condenser', 'coils')}.`,
+      cool: ['rfevap', 'rffan', 'fzevap', 'condenser'], flows: ['fCap', 'fUp', 'fRfAir', 'fFzAir'],
+      s: 'A defrost alone buys a few weeks. Fixing why the ice formed buys years.',
+    },
+  ],
+  done: {
+    brew: 'Cycle done. Tap any part, or see why the fridge side warms up.',
+    brewsc: 'That is a year of frost and dust. Turn the mode off to compare.',
+    steam: 'Drain, ice, fan, warm fridge. Tap a symptom below to see which parts we check first.',
+  },
+  symptoms: {
+    label: 'FIG. 02 · Pick what your Samsung is doing. Red is what we check first, blue is next.',
+    items: {
+      split: {
+        t: 'Freezer cold, fridge warm',
+        s: ['rffan', 'rfevap', 'drain', 'sensor'],
+        u: 'Almost always the fridge-side fan or an iced fridge coil.',
+        c: 'Look for 22E or 22C. Power off and let it defrost about 24 hours with the doors open and towels down, then restart. If it comes back within weeks, the drain, fan or sensor needs a technician.',
+      },
+      ofof: {
+        t: 'Panel lit, OF OF, nothing cold',
+        s: ['control'],
+        u: 'Demo mode. The store setting that lights the panel but turns cooling off.',
+        c: 'Hold the model\'s button pair for about 8 seconds to exit. Our Samsung not cooling page has the combinations. Not a fault, no visit needed.',
+      },
+      noice: {
+        t: 'No ice, or the ice maker is frozen',
+        s: ['icemaker', 'bucket', 'filter'],
+        u: 'Frost in the ice room, a fused bucket or a clogged filter.',
+        c: 'Empty the bucket, check the filter date and the bucket gasket, then a defrost. 39E, 40E or a repeat freeze-up means a technician.',
+      },
+      leak: {
+        t: 'Ice on the freezer floor or water under the crispers',
+        s: ['drain', 'fzevap', 'rfevap'],
+        u: 'A frozen defrost drain.',
+        c: 'A defrost clears it once. The lasting fix is the drain kit or heater clip for your model, fitted with the coil cover off: technician job.',
+      },
+      bothwarm: {
+        t: 'Both sides warm',
+        s: ['condenser', 'compressor', 'control'],
+        u: 'Dirty condenser first, then the board or the compressor.',
+        c: 'Check the outlet and clean the condenser coils. If the fans run but nothing cools, we test the board and the compressor.',
+      },
+      noise: {
+        t: 'Clicking, buzzing or a ticking fan',
+        s: ['rffan', 'fzfan', 'condenser'],
+        u: 'A fan blade hitting frost, or a dusty condenser fan.',
+        c: 'A ticking that comes and goes with the fan is ice on the blade: defrost first. A steady rattle from the bottom back is usually the condenser fan.',
+      },
+    },
+  },
+};
