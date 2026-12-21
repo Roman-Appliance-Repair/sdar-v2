@@ -445,7 +445,9 @@ for (const file of SHEET_SOURCES) {
   // → 1017 city stage 1 (2026-10-08): 188 dead city × service combos retired (301 to their city hub, -188).
   // → 1025 city stage 2 (2026-10-08): 8 new city hubs — whittier, pico-rivera, norwalk,
   // lakewood, santa-clarita, rialto, garden-grove, cypress (+8).
-  check('dist contains the expected 1025 rendered pages', real.length === 1025, `found ${real.length}`);
+  // → 1026 /recent-repairs/ live repair log (2026-12-01, fbb67dac; gate was not bumped then).
+  // → 1027 /services/dishwasher-repair/bosch-parts-diagram/ interactive cutaway guide (2026-12-21).
+  check('dist contains the expected 1027 rendered pages', real.length === 1027, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
