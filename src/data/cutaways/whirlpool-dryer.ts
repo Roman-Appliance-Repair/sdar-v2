@@ -3,8 +3,10 @@
 // not-heating, not-tumbling, squeaking, error-codes, takes-too-long; Whirlpool producthelp for
 // AF (restricted airflow) and PF (power failure). Gas models swap the element box for a burner
 // (igniter, gas-valve coils, flame sensor); that is covered in the text, not on the picture.
-// The base picture is a generated studio cutaway with no brand marks; coordinates are in its
-// 1024 × 1024 grid, served cropped to x 120–900, y 60–960 (hence the viewBox offset).
+// The base picture is a generated studio cutaway with no brand marks, laid out after iFixit's
+// Whirlpool teardown photos (motor and idler on the floor, blower housing on the motor shaft with
+// the thermal fuse on it, exhaust duct to the rear, heater box on the rear wall); coordinates are in its
+// 1024 × 1024 grid, served cropped to x 130–910, y 25–985 (hence the viewBox offset).
 import type { CutawayData } from './types';
 
 const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
@@ -15,17 +17,17 @@ export const whirlpoolDryer: CutawayData = {
   scope: 'dr',
   imgPrefix: 'whirlpool-dryer',
   baseImage: '/images/guides/whirlpool-dryer/cutaway',
-  baseSize: [1170, 1350],
+  baseSize: [1170, 1440],
   figLabel: 'FIG. 01 · Whirlpool electric dryer cutaway',
-  viewBox: [120, 60, 780, 900],
+  viewBox: [130, 25, 780, 960],
   svgDefs: '<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>',
   hoses: [],
   hidden: [
-    { id: 'pIn', d: 'M790,900 C790,820 770,760 742,700' },
-    { id: 'pHeat', d: 'M742,690 L742,320 C720,300 690,300 660,330' },
-    { id: 'pDrum', d: 'M650,340 C560,380 470,420 420,380 C400,330 430,270 480,236' },
-    { id: 'pLint', d: 'M470,236 C380,280 320,520 380,700 C400,760 450,800 500,815' },
-    { id: 'pExh', d: 'M560,880 C620,905 700,900 760,860 C800,820 840,790 880,790' },
+    { id: 'pIn', d: 'M805,770 C805,730 795,705 792,680' },
+    { id: 'pHeat', d: 'M792,680 L792,340 C775,325 745,345 722,385' },
+    { id: 'pDrum', d: 'M712,392 C620,435 500,465 468,420 C448,360 520,290 640,250 C680,235 700,215 708,195' },
+    { id: 'pLint', d: 'M708,190 C765,225 798,290 762,345 C722,425 700,560 668,690 C658,725 650,745 648,765' },
+    { id: 'pExh', d: 'M655,770 C705,762 765,762 830,760 C862,756 885,750 902,748' },
   ],
   flows: [
     { id: 'fIn', cls: 'cold hidden', href: 'pIn' },
@@ -36,22 +38,22 @@ export const whirlpoolDryer: CutawayData = {
   ],
   svgExtras: '',
   shapes: [
-    '<polygon data-part="drum" points="415,262 640,262 690,300 700,420 690,560 650,680 560,700 470,690 430,560 420,420"/>',
-    '<polygon data-part="control" points="502,88 842,88 852,195 494,195"/>',
-    '<polygon data-part="lint" points="393,203 637,203 622,252 424,252"/>',
-    '<polygon data-part="doorswitch" points="308,264 344,264 344,290 308,290"/>',
-    '<polygon data-part="element" points="690,282 790,282 790,688 690,688"/>',
-    '<polygon data-part="belt" points="494,258 512,258 562,420 578,505 692,858 676,866 560,520 545,425"/>',
-    '<polygon data-part="sensor" points="244,584 256,578 290,630 280,640"/>',
-    '<polygon data-part="sensor" points="378,646 416,608 428,616 390,656"/>',
-    '<polygon data-part="rollers" points="436,662 486,662 488,702 436,702"/>',
-    '<polygon data-part="rollers" points="642,628 700,628 702,684 644,684"/>',
-    '<polygon data-part="blower" points="400,760 430,725 520,712 600,722 640,770 642,850 610,905 520,918 440,905 405,860"/>',
-    '<polygon data-part="motor" points="640,758 752,758 754,850 640,856"/>',
-    '<polygon data-part="idler" points="666,846 742,786 758,798 702,882 666,882"/>',
-    '<polygon data-part="exhaust" points="758,742 884,742 884,832 758,832"/>',
-    '<polygon data-part="fuse" points="528,704 576,704 576,730 528,730"/>',
-    '<polygon data-part="thermostat" points="582,702 624,702 624,752 582,752"/>',
+    '<polygon data-part="drum" points="420,232 560,222 690,250 745,330 752,480 735,600 690,670 560,690 440,660 415,560 410,400"/>',
+    '<polygon data-part="control" points="470,42 830,38 880,88 885,165 470,160"/>',
+    '<polygon data-part="lint" points="618,72 705,72 712,165 772,200 805,300 770,318 735,255 672,200 622,170"/>',
+    '<polygon data-part="doorswitch" points="374,268 408,268 408,298 374,298"/>',
+    '<polygon data-part="element" points="735,312 850,312 850,680 735,680"/>',
+    '<polygon data-part="belt" points="536,228 556,228 582,640 576,822 558,822 560,640"/>',
+    '<polygon data-part="belt" points="350,680 372,676 470,730 462,748"/>',
+    '<polygon data-part="sensor" points="238,596 252,592 278,642 266,650"/>',
+    '<polygon data-part="sensor" points="336,664 382,630 394,640 350,676"/>',
+    '<polygon data-part="rollers" points="645,620 699,620 699,677 645,677"/>',
+    '<polygon data-part="blower" points="578,700 610,672 680,670 700,690 700,760 690,830 655,870 600,876 574,842 572,760"/>',
+    '<polygon data-part="motor" points="432,778 530,770 548,790 566,860 552,900 440,898 430,840"/>',
+    '<polygon data-part="idler" points="390,692 470,722 520,736 520,786 468,786 392,744"/>',
+    '<polygon data-part="exhaust" points="722,750 830,722 870,700 902,704 902,792 862,800 836,816 722,816"/>',
+    '<polygon data-part="fuse" points="640,694 684,694 684,724 640,724"/>',
+    '<polygon data-part="thermostat" points="698,716 726,716 726,752 698,752"/>',
   ].join('\n'),
   controls: { start: 'Run a dry cycle', steam: 'Why it stops heating', scale: '6 months without cleaning', reset: 'Reset' },
   legend: [
@@ -89,13 +91,13 @@ export const whirlpoolDryer: CutawayData = {
     lint: {
       c: 'Airflow · owner check',
       n: 'Lint screen',
-      b: 'Every bit of air that leaves the drum passes through this screen before it reaches the blower. On this cabinet it slides into the top, behind the console.',
+      b: 'Every bit of air that leaves the drum passes through this screen before it reaches the blower. On this cabinet it slides into the top, just in front of the console, and a chute takes the air down to the blower.',
       w: 'Empty it every load. Wash it with warm soapy water every few months: dryer-sheet film blinds the mesh even when it looks clean. A blocked screen is the cheapest no-heat fix there is.',
     },
     doorswitch: {
       c: 'Start',
       n: 'Door switch',
-      b: 'Tells the dryer the door is shut. No signal, no start.',
+      b: 'Tells the dryer the door is shut. It sits behind the front panel, at the top of the door opening. No signal, no start.',
       w: 'Fails as: the drum light works but the dryer will not start, or it starts only when you push on the door. Technician part, a short repair.',
     },
     drum: {
@@ -113,7 +115,7 @@ export const whirlpoolDryer: CutawayData = {
     rollers: {
       c: 'Drive · technician',
       n: 'Drum support rollers',
-      b: 'Two rubber-tired wheels at the back that carry the weight of the drum and the wet load.',
+      b: 'Rubber-tired wheels under the back of the drum that carry the weight of the drum and the wet load.',
       w: 'Wear flat with age, typically year 7 to 12. The sound is a rhythmic thump or a squeal every turn. We replace them as a pair, usually with the belt and idler.',
     },
     idler: {
@@ -131,7 +133,7 @@ export const whirlpoolDryer: CutawayData = {
     blower: {
       c: 'Airflow',
       n: 'Blower wheel and housing',
-      b: 'A plastic wheel on the front of the motor shaft. It pulls air through the heater, the drum and the lint screen, then pushes it out the exhaust.',
+      b: 'A plastic wheel on the other end of the motor shaft, inside a round sheet-metal housing. It pulls air through the heater, the drum and the lint screen, then pushes it out the exhaust.',
       w: 'Lint that slips past the screen packs the wheel, and socks occasionally end up here. Less air means a hotter dryer and longer cycles.',
     },
     fuse: {
@@ -166,9 +168,9 @@ export const whirlpoolDryer: CutawayData = {
     },
   },
   anchor: {
-    control: [680, 150], lint: [515, 228], doorswitch: [326, 277], drum: [560, 420], belt: [560, 470],
-    rollers: [670, 656], idler: [700, 845], motor: [695, 805], blower: [520, 815], fuse: [552, 717],
-    thermostat: [603, 727], element: [740, 450], sensor: [267, 610], exhaust: [820, 787],
+    control: [540, 110], lint: [665, 120], doorswitch: [391, 283], drum: [600, 420], belt: [566, 520],
+    rollers: [672, 648], idler: [490, 752], motor: [490, 840], blower: [630, 790], fuse: [662, 709],
+    thermostat: [712, 734], element: [792, 470], sensor: [258, 620], exhaust: [800, 775],
   },
   brew: [
     {
@@ -178,7 +180,7 @@ export const whirlpoolDryer: CutawayData = {
       s: 'Tumbling. One motor, one belt, a spring-loaded idler to keep it tight.',
     },
     {
-      t: `The other end of the motor spins the ${t('blower', 'blower wheel')}. Room air is pulled in at the bottom back of the cabinet.`,
+      t: `The other end of the motor spins the ${t('blower', 'blower wheel')}. Room air is pulled in at the back of the cabinet, under the heater box.`,
       sc: 'The blower wheel has lint on it. It moves less air than it did.',
       cool: ['blower', 'motor'], flows: ['fIn'],
       s: 'Air in. The blower is the engine of the whole dryer, not the heater.',
