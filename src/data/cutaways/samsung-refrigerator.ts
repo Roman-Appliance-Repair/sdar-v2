@@ -5,7 +5,7 @@
 // below), freezer evaporator across the top of the freezer back wall with the fan in its cover,
 // compressor, condenser and drain pan in the lower rear, control board behind a panel on the back. Codes from our samsung-error-codes and
 // samsung-not-cooling pages. The base picture is a generated studio cutaway with no brand marks;
-// coordinates are in its 848 × 1264 grid, served cropped to x 86–770, y 76–1204.
+// coordinates are in its 848 × 1264 grid, served cropped to x 70–790, y 100–1210.
 import type { CutawayData } from './types';
 
 const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
@@ -16,20 +16,20 @@ export const samsungRefrigerator: CutawayData = {
   scope: 'rf',
   imgPrefix: 'samsung-refrigerator',
   baseImage: '/images/guides/samsung-refrigerator/cutaway',
-  baseSize: [1026, 1692],
+  baseSize: [1080, 1665],
   figLabel: 'FIG. 01 · Samsung French-door refrigerator cutaway',
-  viewBox: [86, 76, 684, 1128],
+  viewBox: [70, 100, 720, 1110],
   svgDefs: '',
   hoses: [],
   hidden: [
-    { id: 'pHot', d: 'M185,1000 C175,960 165,920 160,880' },
-    { id: 'pCap', d: 'M160,842 C200,800 230,800 262,820' },
-    { id: 'pUp', d: 'M612,790 C640,700 560,620 522,565' },
-    { id: 'pIce', d: 'M402,300 C375,262 362,242 350,230' },
-    { id: 'pWater', d: 'M475,640 C400,600 330,520 300,300' },
-    { id: 'pFzAir', d: 'M452,925 C452,980 420,1010 360,1020' },
-    { id: 'pRfAir', d: 'M440,350 C440,280 470,230 540,210' },
-    { id: 'pDrain', d: 'M262,900 C220,940 180,1000 145,1062' },
+    { id: 'pHot', d: 'M190,1060 C175,1020 160,980 150,930' },
+    { id: 'pCap', d: 'M160,905 C220,860 260,860 305,880' },
+    { id: 'pUp', d: 'M640,850 C690,760 600,680 525,610' },
+    { id: 'pIce', d: 'M430,455 C405,400 392,350 380,300' },
+    { id: 'pWater', d: 'M512,668 C440,640 400,520 330,322' },
+    { id: 'pFzAir', d: 'M470,1035 C470,1100 430,1130 370,1140' },
+    { id: 'pRfAir', d: 'M468,365 C468,300 500,250 570,235' },
+    { id: 'pDrain', d: 'M300,965 C250,1010 190,1060 135,1112' },
   ],
   flows: [
     { id: 'fHot', cls: 'hot hidden', href: 'pHot' },
@@ -43,20 +43,22 @@ export const samsungRefrigerator: CutawayData = {
   ],
   svgExtras: '',
   shapes: [
-    '<polygon data-part="control" points="136,198 200,198 200,336 136,336"/>',
-    '<polygon data-part="icemaker" points="235,125 348,125 348,290 250,290 238,280"/>',
-    '<polygon data-part="bucket" points="238,290 350,290 350,468 240,468"/>',
-    '<polygon data-part="rffan" points="398,346 482,346 482,437 398,437"/>',
-    '<polygon data-part="rfevap" points="364,454 522,454 522,572 364,572"/>',
-    '<polygon data-part="filter" points="450,608 502,608 502,722 450,722"/>',
-    '<polygon data-part="fzevap" points="258,778 618,778 618,852 258,852"/>',
-    '<polygon data-part="defrost" points="258,852 548,852 548,875 258,875"/>',
-    '<polygon data-part="sensor" points="550,850 586,850 586,890 550,890"/>',
-    '<polygon data-part="drain" points="255,877 548,877 590,890 662,888 662,910 255,906"/>',
-    '<polygon data-part="fzfan" points="414,888 490,888 490,966 414,966"/>',
-    '<polygon data-part="condenser" points="128,826 194,838 194,960 170,966 170,1050 120,1050 118,960"/>',
-    '<polygon data-part="compressor" points="170,964 204,964 204,1104 166,1102"/>',
-    '<polygon data-part="drainpan" points="114,1052 168,1052 168,1088 114,1088"/>',
+    '<polygon data-part="control" points="94,208 152,208 152,334 94,334"/>',
+    '<polygon data-part="icemaker" points="215,198 386,198 386,322 358,322 358,360 258,360 258,322 215,322"/>',
+    '<polygon data-part="bucket" points="172,358 388,358 388,540 318,540 318,592 276,592 276,540 172,540"/>',
+    '<polygon data-part="rffan" points="425,358 512,358 512,452 425,452"/>',
+    '<polygon data-part="rfevap" points="390,478 534,478 534,628 390,628"/>',
+    '<polygon data-part="filter" points="498,658 532,658 532,732 498,732"/>',
+    '<polygon data-part="fzevap" points="300,806 455,806 455,915 482,915 482,936 300,936"/>',
+    '<polygon data-part="sensor" points="456,912 482,912 482,964 456,964"/>',
+    '<polygon data-part="fzevap" points="482,806 645,806 645,936 482,936"/>',
+    '<polygon data-part="defrost" points="300,936 456,936 456,956 300,956"/>',
+    '<polygon data-part="defrost" points="482,936 645,936 645,956 482,956"/>',
+    '<polygon data-part="drain" points="296,956 650,956 650,974 296,974"/>',
+    '<polygon data-part="fzfan" points="425,988 515,988 515,1082 425,1082"/>',
+    '<polygon data-part="condenser" points="100,905 205,905 205,988 152,996 148,1068 100,1068"/>',
+    '<polygon data-part="compressor" points="152,996 236,986 236,1154 162,1154 162,1092"/>',
+    '<polygon data-part="drainpan" points="104,1070 160,1070 160,1108 104,1108"/>',
   ].join('\n'),
   controls: { start: 'Run a cooling cycle', steam: 'Why the fridge side warms up', scale: 'A year of frost and dust', reset: 'Reset' },
   legend: [
@@ -94,13 +96,13 @@ export const samsungRefrigerator: CutawayData = {
     icemaker: {
       c: 'Ice · technician',
       n: 'Ice maker',
-      b: 'Lives in the ice room in the upper left of the fresh-food section. Water fills the tray, the cubes freeze, and the module twists them out into the bucket. On many recent models a refrigerant line loops right through it.',
+      b: 'Lies flat at the top of the ice room in the upper left of the fresh-food section: a motor housing at the front, a twisting tray running back behind it, and a refrigerant loop right under the tray. Water fills the tray, the cubes freeze, and the module twists them out into the bucket below.',
       w: 'Frost in the ice room is a well-documented Samsung pattern: the tray jams, harvest fails (39E) or the ice-room fan stops (40E). A defrost clears it for a while; the cause still needs fixing.',
     },
     bucket: {
       c: 'Ice · owner check',
       n: 'Ice bucket and auger',
-      b: 'Catches the cubes. A twisted metal auger turns to push ice to the dispenser chute in the door.',
+      b: 'The long bin under the ice maker that slides out of the ice room. A metal auger lies along its bottom, driven by a motor at the back wall, and pushes ice forward to the chute that drops it into the door dispenser.',
       w: 'Ice that sits for weeks fuses into a block and the auger stalls. Empty it, break up clumps, and check the rubber gasket on the bucket: a torn one lets warm air into the ice room.',
     },
     rffan: {
@@ -171,9 +173,9 @@ export const samsungRefrigerator: CutawayData = {
     },
   },
   anchor: {
-    control: [168, 267], icemaker: [292, 210], bucket: [294, 380], rffan: [440, 392], rfevap: [443, 513],
-    filter: [476, 665], fzfan: [452, 927], fzevap: [438, 815], defrost: [400, 864], sensor: [568, 870],
-    drain: [460, 895], drainpan: [141, 1070], compressor: [186, 1035], condenser: [155, 900],
+    control: [123, 271], icemaker: [300, 260], bucket: [280, 450], rffan: [468, 405], rfevap: [462, 553],
+    filter: [515, 695], fzfan: [470, 1035], fzevap: [400, 880], defrost: [380, 946], sensor: [469, 938],
+    drain: [560, 965], drainpan: [132, 1089], compressor: [195, 1070], condenser: [125, 960],
   },
   brew: [
     {
