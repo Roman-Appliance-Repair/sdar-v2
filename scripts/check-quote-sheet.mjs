@@ -447,7 +447,8 @@ for (const file of SHEET_SOURCES) {
   // lakewood, santa-clarita, rialto, garden-grove, cypress (+8).
   // → 1026 /recent-repairs/ live repair log (2026-12-01, fbb67dac; gate was not bumped then).
   // → 1027 /services/dishwasher-repair/bosch-parts-diagram/ interactive cutaway guide (2026-12-21).
-  check('dist contains the expected 1027 rendered pages', real.length === 1027, `found ${real.length}`);
+  // → 1028 /services/dryer-repair/whirlpool-parts-diagram/ interactive cutaway guide (2026-12-21).
+  check('dist contains the expected 1028 rendered pages', real.length === 1028, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
