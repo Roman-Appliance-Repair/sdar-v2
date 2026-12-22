@@ -18,7 +18,7 @@ export const whirlpoolDryer: CutawayData = {
   imgPrefix: 'whirlpool-dryer',
   baseImage: '/images/guides/whirlpool-dryer/cutaway',
   baseSize: [1260, 1440],
-  figLabel: 'FIG. 01 · Whirlpool electric dryer cutaway',
+  figLabel: 'FIG. 01 · Whirlpool and Maytag electric dryer cutaway',
   viewBox: [110, 40, 840, 960],
   svgDefs: '<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>',
   hoses: [],

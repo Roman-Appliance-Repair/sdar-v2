@@ -14,7 +14,7 @@ export const maytagWasher: CutawayData = {
   slug: 'maytag-washer',
   scope: 'mt',
   imgPrefix: 'maytag-washer',
-  figLabel: 'FIG. 01 · Maytag top-load washer cutaway and the drive from underneath',
+  figLabel: 'FIG. 01 · Maytag and Whirlpool top-load washer cutaway and the drive from underneath',
   views: [
     {
       key: 'washer', label: 'Whole washer · cutaway',

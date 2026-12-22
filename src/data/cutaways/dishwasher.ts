@@ -14,7 +14,7 @@ export const dishwasher: CutawayData = {
   slug: 'dishwasher',
   scope: 'dw',
   imgPrefix: 'dishwasher',
-  figLabel: 'FIG. 01 · Dishwasher cutaway, tub and door',
+  figLabel: 'FIG. 01 · Whirlpool and KitchenAid dishwasher cutaway, tub and door',
   views: [
     {
       key: 'tub', label: 'Tub · toe kick off',
