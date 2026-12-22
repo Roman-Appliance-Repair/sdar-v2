@@ -24,6 +24,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/ice-machines/scotsman-not-making-ice/',
   '/commercial/refrigeration/walk-in-cooler-parts-diagram/',
   '/commercial/mixer-repair/hobart-parts-diagram/',
+  '/outdoor/grill-repair/gas-grill-parts-diagram/',
   '/commercial/refrigeration/hoshizaki-refrigerator-not-cooling/',
   '/commercial/refrigeration/walk-in-freezer-troubleshooting/',
   '/outdoor/grill-repair/burner-not-igniting/',
