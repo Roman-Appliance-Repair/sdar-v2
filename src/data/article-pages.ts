@@ -26,6 +26,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/mixer-repair/hobart-parts-diagram/',
   '/outdoor/grill-repair/gas-grill-parts-diagram/',
   '/outdoor/fireplace-repair/gas-fireplace-parts-diagram/',
+  '/outdoor/patio-heater-repair/patio-heater-parts-diagram/',
   '/commercial/refrigeration/hoshizaki-refrigerator-not-cooling/',
   '/commercial/refrigeration/walk-in-freezer-troubleshooting/',
   '/outdoor/grill-repair/burner-not-igniting/',
