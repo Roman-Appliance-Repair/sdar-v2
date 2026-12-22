@@ -66,6 +66,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dryer-repair/whirlpool-not-heating/',
   '/services/dryer-repair/samsung-parts-diagram/',
   '/services/range-repair/wolf-parts-diagram/',
+  '/services/range-repair/viking-parts-diagram/',
   '/services/dryer-repair/whirlpool-parts-diagram/',
   '/services/freezer-repair/frigidaire-not-freezing/',
   '/services/freezer-repair/ice-buildup/',
