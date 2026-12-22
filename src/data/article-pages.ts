@@ -97,6 +97,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/samsung-not-cooling/',
   '/services/refrigerator-repair/frigidaire-parts-diagram/',
   '/services/refrigerator-repair/samsung-parts-diagram/',
+  '/services/refrigerator-repair/sub-zero-parts-diagram/',
   '/services/refrigerator-repair/whirlpool-parts-diagram/',
   '/services/refrigerator-repair/sub-zero-problems-by-series/',
   '/services/refrigerator-repair/whirlpool-ice-maker-not-working/',
