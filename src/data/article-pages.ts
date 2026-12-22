@@ -16,6 +16,7 @@
 export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/ice-machines/follett-not-making-ice/',
   '/commercial/ice-machines/manitowoc-parts-diagram/',
+  '/commercial/ice-machines/hoshizaki-parts-diagram/',
   '/commercial/ice-machines/hoshizaki-error-codes/',
   '/commercial/ice-machines/hoshizaki-not-making-ice/',
   '/commercial/ice-machines/manitowoc-error-codes/',
