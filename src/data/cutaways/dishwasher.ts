@@ -1,0 +1,375 @@
+// Standard American built-in dishwasher, drawn after the Whirlpool Corporation platform that
+// Whirlpool, KitchenAid, Maytag, JennAir and many Kenmore dishwashers share (24-inch plastic or
+// steel tub, removable cylinder filter, front-left inlet valve, wash motor under the sump).
+// Sources: iFixit door and control-board teardowns of Maytag / KitchenAid / Whirlpool dishwashers,
+// the inlet-valve and float-switch service guides, and our own whirlpool-error-codes page for
+// every F#E# meaning and price below. Two generated studio pictures with no brand marks:
+// the tub with the toe kick off (848 × 1264 grid, served x 90–800, y 80–1050) and the door with
+// its outer panel off (848 × 1264 grid, served x 55–790, y 145–1150).
+import type { CutawayData } from './types';
+
+const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
+
+export const dishwasher: CutawayData = {
+  slug: 'dishwasher',
+  scope: 'dw',
+  imgPrefix: 'dishwasher',
+  figLabel: 'FIG. 01 · Dishwasher cutaway, tub and door',
+  views: [
+    {
+      key: 'tub', label: 'Tub · toe kick off',
+      alt: 'Cutaway of a standard built-in dishwasher, racks out and toe kick off: top, middle and lower spray arms, the back-wall conduit, the cylinder filter, heating element, float, inlet valve and fill hose, sump, wash motor, drain pump and drain hose',
+      baseImage: '/images/guides/dishwasher/cutaway-tub',
+      baseSize: [1065, 1455],
+      viewBox: [90, 80, 710, 970],
+      svgDefs: '<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>',
+      hidden: [
+        { id: 'pFill', d: 'M215,945 C175,935 165,900 165,850 L165,480 C166,465 172,458 180,460' },
+        { id: 'pLow', d: 'M425,880 C425,830 424,790 424,760 C380,720 320,690 260,670' },
+        { id: 'pUp', d: 'M424,760 L424,380 L424,170' },
+        { id: 'pDrain', d: 'M430,800 C470,860 510,920 540,935 C590,955 640,930 670,880 C690,850 700,820 705,800' },
+      ],
+      flows: [
+        { id: 'fFill', cls: 'cold hidden', href: 'pFill' },
+        { id: 'fLow', cls: 'hot hidden', href: 'pLow' },
+        { id: 'fUp', cls: 'hot hidden', href: 'pUp' },
+        { id: 'fDrain', cls: 'vent', href: 'pDrain' },
+      ],
+      shapes: [
+        '<polygon data-part="toparm" points="268,152 575,152 575,182 268,182"/>',
+        '<polygon data-part="conduit" points="404,185 442,185 442,345 404,345"/>',
+        '<polygon data-part="conduit" points="404,410 442,410 442,655 404,655"/>',
+        '<polygon data-part="midarm" points="286,393 550,343 556,362 292,410"/>',
+        '<polygon data-part="lowerarm" points="245,657 470,680 618,703 614,722 470,700 245,676"/>',
+        '<polygon data-part="filter" points="296,742 370,706 470,706 546,744 540,800 300,800"/>',
+        '<polygon data-part="heater" points="198,688 292,688 292,782 198,782"/>',
+        '<polygon data-part="float" points="577,733 660,733 660,790 577,790"/>',
+        '<polygon data-part="floatsw" points="590,806 645,806 645,842 590,842"/>',
+        '<polygon data-part="fillhose" points="143,445 182,448 184,880 176,935 150,935 146,880"/>',
+        '<polygon data-part="valve" points="150,885 262,885 262,995 150,995"/>',
+        '<polygon data-part="sump" points="312,808 548,808 548,830 500,850 385,858 380,960 345,962 315,900"/>',
+        '<polygon data-part="motor" points="385,862 502,862 502,962 385,962"/>',
+        '<polygon data-part="drainpump" points="502,882 566,882 566,985 502,985"/>',
+        '<polygon data-part="drainhose" points="556,945 616,938 660,890 684,820 712,820 708,900 655,978 558,988"/>',
+      ].join('\n'),
+      anchor: {
+        toparm: [420, 167], conduit: [423, 520], midarm: [420, 375], lowerarm: [560, 700], filter: [420, 750],
+        heater: [245, 735], float: [618, 762], floatsw: [617, 824], fillhose: [163, 640], valve: [205, 940],
+        sump: [345, 830], motor: [443, 912], drainpump: [534, 935], drainhose: [690, 860],
+      },
+    },
+    {
+      key: 'door', label: 'Door · outer panel off',
+      alt: 'Dishwasher door with the outer panel off: control panel tilted up with the control board in its box, door latch at the top, vent behind the inner door, the back of the detergent dispenser, the wire harness and the door springs',
+      baseImage: '/images/guides/dishwasher/cutaway-door',
+      baseSize: [1103, 1508],
+      viewBox: [55, 145, 735, 1005],
+      shapes: [
+        '<polygon data-part="panel" points="182,150 785,150 785,212 182,212"/>',
+        '<polygon data-part="board" points="398,215 582,215 582,322 398,322"/>',
+        '<polygon data-part="latch" points="426,368 534,368 534,462 426,462"/>',
+        '<polygon data-part="vent" points="258,372 332,372 332,462 258,462"/>',
+        '<polygon data-part="dispenser" points="388,605 578,605 578,772 388,772"/>',
+        '<polygon data-part="harness" points="228,498 262,498 252,900 300,982 286,998 224,935"/>',
+        '<polygon data-part="springs" points="206,800 240,800 240,1022 206,1022"/>',
+        '<polygon data-part="springs" points="688,758 724,758 724,992 688,992"/>',
+      ].join('\n'),
+      anchor: {
+        panel: [640, 180], board: [490, 268], latch: [480, 415], vent: [295, 418], dispenser: [483, 690],
+        harness: [242, 700], springs: [223, 900],
+      },
+    },
+  ],
+  controls: { start: 'Run a wash cycle', steam: 'Why it won\'t drain', scale: 'A year without cleaning', reset: 'Reset' },
+  legend: [
+    { cls: 'c', text: 'Fresh water in' },
+    { cls: 'h', text: 'Heated wash water' },
+    { cls: 'v', text: 'Drain water out' },
+  ],
+  idle: 'Tap any part on either picture, or run a cycle and watch where the water goes.',
+  lead: 'Two walk-throughs: a normal cycle, and the chain behind the call we get most, water sitting in the bottom.',
+  card: {
+    cap: 'How to read it',
+    title: 'Every part you can see is clickable',
+    body: 'Hover or tap a part for what it does, what wears out, and whether it is a homeowner check or a technician job. Turn on the one-year mode to see five parts after a year without cleaning.',
+  },
+  scale: {
+    part: 'filter',
+    on: 'One-year mode: tap the filter, the lower spray arm, the inlet valve, the heater or the dispenser to see clean next to a year of trouble.',
+    off: 'Back to a clean machine.',
+  },
+  negParts: ['filter', 'lowerarm', 'valve', 'heater', 'dispenser'],
+  negLbl: { a: 'Clean', b: 'A year later' },
+  negCap: {
+    filter: 'Grease, seeds, a twist tie and a glass chip. This is the filter on most of our "water in the bottom" calls.',
+    lowerarm: 'Hard-water scale and food plugging the jets. On Southern California water the bottom rack starts coming out spotty.',
+    valve: 'Grit and scale on the inlet screen. The machine fills slowly, or not at all.',
+    heater: 'Scale on the element and a burn mark where a plastic lid fell through the rack and melted on.',
+    dispenser: 'Caked powder and a half-dissolved pod. The lid sticks and the detergent never reaches the wash.',
+  },
+  parts: {
+    toparm: {
+      c: 'Wash',
+      n: 'Top spray arm',
+      b: 'On the ceiling of the tub, fed by the same back-wall conduit as the middle arm. It washes down onto the third rack and the top of the upper rack. Not every model has one.',
+      w: 'Check: spin it by hand and clear the jets with a toothpick. Homeowner job.',
+    },
+    midarm: {
+      c: 'Wash',
+      n: 'Middle spray arm',
+      b: 'Hangs under the upper rack and spins from water pressure. It docks onto the conduit when the rack is pushed in, so a rack that is not all the way in means no water to it.',
+      w: 'Top rack dirty, bottom fine: check this arm spins and the rack is fully in. A tall pan on the bottom rack can stop it.',
+    },
+    conduit: {
+      c: 'Wash',
+      n: 'Back-wall conduit',
+      b: 'The pipe up the back of the tub that carries wash water from the sump to the middle and top arms.',
+      w: 'Rarely fails. A cracked conduit or a lost seal at the rack dock shows up as a weak top-rack wash. Technician check.',
+    },
+    lowerarm: {
+      c: 'Wash',
+      n: 'Lower spray arm',
+      b: 'The main wash arm, sitting right over the sump and the filter. It does most of the cleaning and clogs first.',
+      w: 'Pull it off, rinse it, and poke scale out of the jets. Homeowner job.',
+    },
+    filter: {
+      c: 'Filter · owner check',
+      n: 'Cylinder filter and fine filter',
+      b: 'Most current Whirlpool-family dishwashers have no grinder: a removable cylinder filter twists out of the floor, with a flat fine-mesh filter around it. Everything off the dishes stops here. Older machines had a grinder and a self-cleaning filter, so many people were never told to clean it.',
+      w: 'Clogged filter: gritty dishes, water left in the bottom, a slow drain (F8E1). Twist it a quarter turn, lift it out, rinse it under the tap. Our techs say once a month.',
+    },
+    heater: {
+      c: 'Heat · technician',
+      n: 'Heating element',
+      b: 'Heats the wash water on some cycles and the air for heated dry. On many newer models it sits under the tub floor out of sight; on others you see the loop on the floor like this.',
+      w: 'F7E1 means it does not heat, F7E2 means it will not shut off. Dishes come out wet and the water under-heated. Replacement usually runs $180 to $460.',
+    },
+    float: {
+      c: 'Fill · owner check',
+      n: 'Float',
+      b: 'A plastic dome in the corner of the tub floor. As the water rises it lifts the float, which presses the switch under the tub. It is the backup that stops an overfill.',
+      w: 'It must move freely: lift it and listen for the click. Food or a utensil jammed under it can stop the fill or trigger F6E4.',
+    },
+    floatsw: {
+      c: 'Fill · technician',
+      n: 'Float switch',
+      b: 'A small switch under the tub that the float presses. When it opens, the board stops the water.',
+      w: 'F6E4: the float switch is open. If the float moves freely and the code stays, the switch or its wiring is next.',
+    },
+    fillhose: {
+      c: 'Fill',
+      n: 'Fill hose and tub inlet',
+      b: 'Takes water from the inlet valve up the left side to the fill inlet in the tub wall. On many models the water passes a small vent on the way, so it cannot siphon back into your water line.',
+      w: 'A kinked or cracked fill hose means a slow fill or a leak on the left side. Technician fix.',
+    },
+    valve: {
+      c: 'Fill · technician',
+      n: 'Water inlet valve',
+      b: 'An electric valve at the front left corner, behind the toe kick, where the hot water line connects. It has a fine screen in the inlet.',
+      w: 'F6E1: no water detected (first check the shutoff under the sink). F6E2: the valve itself failed. A valve that sticks open can overfill. Replacement usually runs $200 to $340.',
+    },
+    sump: {
+      c: 'Wash · technician',
+      n: 'Sump and diverter',
+      b: 'The basin under the filter where the water collects. Inside it a diverter disc sends the water either to the lower arm or up the conduit, so each arm gets full pressure in turn. It also holds the water sensor that judges how dirty the water is.',
+      w: 'F9 codes are the diverter (disc position or motor). F3 codes are the water sensor. Both are technician repairs.',
+    },
+    motor: {
+      c: 'Wash · technician',
+      n: 'Wash motor and pump',
+      b: 'Under the sump. It pushes the water through the arms the whole cycle. On these machines it talks to the board, which is why it has its own code.',
+      w: 'Hums but no wash, or a grinding noise from glass in the pump. F4E3 is a communication fault between the board and the pump.',
+    },
+    drainpump: {
+      c: 'Drain · technician',
+      n: 'Drain pump',
+      b: 'A small separate pump on the side of the sump that empties the tub into the drain hose.',
+      w: 'F8E2 or F8E3 are drain-pump faults. A pump that hums but moves nothing usually has glass or a bone chip in it. Clean the filter first; then it is our job.',
+    },
+    drainhose: {
+      c: 'Drain · owner check',
+      n: 'Drain hose',
+      b: 'Runs from the drain pump to the sink drain or garbage disposal, with a high loop under the counter or through an air gap on the sink, which California code calls for.',
+      w: 'Kinked behind the machine, blocked at the air gap, or a new disposal with the knockout plug still in: water stays in the bottom and you get F8E1.',
+    },
+    panel: {
+      c: 'Controls · owner check',
+      n: 'Control panel',
+      b: 'The buttons and lights across the top of the door. On top-control models it sits on the top edge of the door, hidden when it is closed.',
+      w: 'Dead buttons are often control lock, not a fault: hold the lock button for a few seconds. F2E1 is a stuck button, F2E2 a communication fault (not a leak).',
+    },
+    board: {
+      c: 'Controls · technician',
+      n: 'Control board',
+      b: 'In a plastic box behind the control panel. It runs the whole cycle: valve, motor, diverter, heater, drain pump, dispenser.',
+      w: 'F1 codes are the board itself (a stuck relay or a failed board). A dead machine gets an outlet and breaker check first, then the board and its thermal fuse.',
+    },
+    latch: {
+      c: 'Door',
+      n: 'Door latch and switch',
+      b: 'At the top of the door. The switch inside tells the board the door is closed; nothing runs without it.',
+      w: 'Door closes but nothing starts, or F5 codes: the latch, its switch, or a rack that sticks out and keeps the door from closing all the way.',
+    },
+    vent: {
+      c: 'Dry',
+      n: 'Vent and drying fan',
+      b: 'Behind the inner door near the top. It lets steam out at the end of the cycle; some models add a small fan.',
+      w: 'FAE2 and FAE3 are the vent wax motor and the drying fan. Wet dishes with no code are usually rinse aid first.',
+    },
+    dispenser: {
+      c: 'Wash',
+      n: 'Detergent dispenser',
+      b: 'On the inside of the door. A small wax motor or solenoid behind it pops the lid at the right moment in the wash. Rinse aid sits in the cup next to it.',
+      w: 'Detergent still in the cup after the cycle: a lid blocked by a tall dish, caked powder, or the actuator. FAE1 is a dispenser fault.',
+    },
+    harness: {
+      c: 'Door · technician',
+      n: 'Door wire harness',
+      b: 'Carries power and signals from the base up to the board. It bends at the bottom hinge every time the door opens.',
+      w: 'After years the wires crack at that bend. The machine goes dead, or works only with the door at a certain angle. Technician repair.',
+    },
+    springs: {
+      c: 'Door',
+      n: 'Door springs and cables',
+      b: 'One spring on each side, connected to the hinge by a short cable. They balance the door so it stays where you put it.',
+      w: 'Door slams down, or will not stay open: a broken spring or cable. Replace them as a pair.',
+    },
+  },
+  brew: [
+    {
+      t: `The ${t('latch', 'door latch')} tells the board the door is shut. The ${t('valve', 'inlet valve')} opens and hot water runs up the ${t('fillhose', 'fill hose')} into the tub.`,
+      sc: 'Grit on the inlet screen. The fill takes longer than it should.',
+      cool: ['latch', 'valve', 'fillhose'], flows: ['fFill'], view: 'tub',
+      s: 'Fill. Hot water from the sink line comes in at the front left corner.',
+      ssc: 'A partly blocked screen means a short fill and a weaker wash.',
+    },
+    {
+      t: `Water collects in the ${t('sump', 'sump')}. The ${t('float', 'float')} rises with it and is there to stop an overfill.`,
+      sc: 'Food under the float can stop it rising. The machine thinks it is full, or never fills.',
+      cool: ['sump', 'float', 'floatsw'], view: 'tub',
+      s: 'The sump fills. A modern dishwasher uses only a few gallons for the whole cycle.',
+    },
+    {
+      t: `The ${t('motor', 'wash motor')} starts. The ${t('heater', 'heater')} warms the water on the heavier cycles.`,
+      sc: 'Scale on the element. It heats slower and the cycle runs long.',
+      glow: ['motor', 'heater'], flows: ['fLow'], view: 'tub',
+      s: 'Washing starts. Most of the heat comes from your water heater, the element tops it up.',
+    },
+    {
+      t: `The ${t('dispenser', 'dispenser')} pops open and the detergent drops into the wash.`,
+      sc: 'Caked detergent. The lid sticks and the soap stays in the cup.',
+      glow: ['dispenser'], view: 'door',
+      s: 'Detergent in. A wax motor behind the door opens the lid on cue.',
+      ssc: 'Detergent still in the cup at the end is one of the first signs of a neglected machine.',
+    },
+    {
+      t: `The diverter in the ${t('sump', 'sump')} sends water to the ${t('lowerarm', 'lower arm')}, then up the ${t('conduit', 'conduit')} to the ${t('midarm', 'middle')} and ${t('toparm', 'top arms')}.`,
+      sc: 'Scale is plugging the lower arm. It spins slower and misses the corners.',
+      glow: ['sump', 'lowerarm', 'conduit', 'midarm', 'toparm'], flows: ['fLow', 'fUp'], view: 'tub',
+      s: 'Washing. Each arm gets full pressure in turn, which is how it gets by on so little water.',
+    },
+    {
+      t: `Every pass goes back down through the ${t('filter', 'filter')}. Food stays there, the water goes round again.`,
+      sc: 'The filter is packed. Grit comes back onto the glasses.',
+      cool: ['filter'], flows: ['fLow'], view: 'tub',
+      s: 'Filtering. No grinder on these machines, so the filter catches everything.',
+    },
+    {
+      t: `The ${t('drainpump', 'drain pump')} empties the tub through the ${t('drainhose', 'drain hose')}. Fresh water comes in to rinse.`,
+      sc: 'Slow drain through a dirty filter. This is where F8E1 comes from.',
+      cool: ['drainpump', 'drainhose'], flows: ['fDrain'], view: 'tub',
+      s: 'Drain, then rinse. The fill and wash steps repeat with clean water.',
+    },
+    {
+      t: `Last rinse is hot. Then the ${t('heater', 'heater')} (on heated dry) and the ${t('vent', 'vent')} dry the dishes.`,
+      sc: 'Rinse aid empty: wet dishes and spots, plastics worst.',
+      glow: ['heater', 'vent'], view: 'door',
+      s: 'Dry. Rinse aid does more for dry dishes than most people think.',
+    },
+  ],
+  steam: [
+    {
+      t: `It starts at the ${t('filter', 'filter')}: grease, seeds and labels build up over months until water goes through slowly.`,
+      cool: ['filter'], flows: ['fLow'], view: 'tub',
+      s: 'Nobody cleans it because the old machine had a grinder.',
+    },
+    {
+      t: `The ${t('drainpump', 'drain pump')} runs, but it is pulling through a blocked filter. Water still sits in the ${t('sump', 'sump')} when time runs out.`,
+      cool: ['drainpump', 'sump'], flows: ['fDrain'], view: 'tub',
+      s: 'F8E1, slow drain. Often the machine still finishes, with water in the bottom.',
+    },
+    {
+      t: `If the filter is clean, look past the pump: the ${t('drainhose', 'drain hose')}, the air gap on the sink, and the disposal.`,
+      cool: ['drainhose'], flows: ['fDrain'], view: 'tub',
+      s: 'A kink behind the machine, a packed air gap, or a new disposal with its knockout plug still in.',
+    },
+    {
+      t: `If it hums and nothing moves, glass or a bone chip has jammed the ${t('drainpump', 'drain pump')}.`,
+      glow: ['drainpump'], view: 'tub',
+      s: 'F8E2 or F8E3. Clearing the pump means pulling the toe kick and working under the tub: our job.',
+    },
+    {
+      t: `Our fix: clean the ${t('filter', 'filter')}, clear the ${t('drainhose', 'hose')} and air gap, then check the ${t('drainpump', 'pump')} under the machine.`,
+      cool: ['filter', 'drainhose', 'drainpump'], flows: ['fDrain'], view: 'tub',
+      s: 'Most of these calls end at the filter or the air gap. The pump is the minority.',
+    },
+  ],
+  done: {
+    brew: 'Cycle done. Tap any part, or try the drain walk-through.',
+    brewsc: 'That is a year without cleaning. Turn the mode off to compare.',
+    steam: 'Filter, hose and air gap first, pump last. Tap a symptom below to see which parts we check first.',
+  },
+  symptoms: {
+    label: 'FIG. 02 · Pick what your dishwasher is doing. Red is what we check first, blue is next.',
+    items: {
+      standing: {
+        t: 'Water left in the bottom',
+        s: ['filter', 'drainhose', 'drainpump'],
+        u: 'Start with the filter, then the drain hose and the air gap, then the pump.',
+        c: 'Usually F8E1. Filter, hose and air gap are owner checks. A pump that hums and does nothing is our job.',
+      },
+      nofill: {
+        t: 'Won\'t fill, or fills slowly',
+        s: ['valve', 'float', 'floatsw', 'fillhose'],
+        u: 'Shutoff under the sink, the inlet screen, the valve, or a float that is stuck.',
+        c: 'Open the shutoff fully and lift the float to check it moves. F6E1 is no water, F6E2 the valve, F6E4 the float switch.',
+      },
+      dirty: {
+        t: 'Dishes still dirty or gritty',
+        s: ['filter', 'lowerarm', 'midarm', 'dispenser'],
+        u: 'A full filter, plugged arms, or detergent that never got out of the cup.',
+        c: 'Clean the filter, pull and rinse the arms, and check the dispenser opens. Hard water is a big factor across Southern California.',
+      },
+      toprack: {
+        t: 'Top rack not getting clean',
+        s: ['midarm', 'conduit', 'toparm', 'sump'],
+        u: 'The middle arm is blocked, not docked, or the diverter is not sending water up.',
+        c: 'Push the upper rack all the way in and spin the middle arm by hand. F9 codes point at the diverter.',
+      },
+      wet: {
+        t: 'Dishes wet at the end',
+        s: ['heater', 'vent', 'dispenser'],
+        u: 'Rinse aid empty, heated dry off, or the heater or vent not working.',
+        c: 'Top up rinse aid and turn on heated dry. F7E1 is the heater, FAE2 and FAE3 the vent and fan.',
+      },
+      dead: {
+        t: 'Won\'t start, no lights',
+        s: ['latch', 'board', 'harness', 'panel'],
+        u: 'Power, the door latch, the control lock, the board, or a cracked wire at the hinge.',
+        c: 'Check the breaker and that the door latches. Try the control lock. If it is still dead, the board, its fuse and the door harness are next.',
+      },
+      door: {
+        t: 'Door drops or won\'t stay put',
+        s: ['springs'],
+        u: 'A broken door spring or cable on one side.',
+        c: 'Replace both springs and cables as a pair. Technician job, about half an hour.',
+      },
+      leak: {
+        t: 'Water on the floor',
+        s: ['valve', 'fillhose', 'drainhose', 'float'],
+        u: 'The inlet valve, the fill or drain hose connections, or an overfill.',
+        c: 'Hand soap or laundry detergent in the dispenser also foams out the door. If it is clean water at the front left, the valve and its fitting are first.',
+      },
+    },
+  },
+};

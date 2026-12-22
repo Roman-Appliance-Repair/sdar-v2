@@ -31,6 +31,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dishwasher-repair/bosch-error-codes/',
   '/services/dishwasher-repair/bosch-not-draining/',
   '/services/dishwasher-repair/bosch-parts-diagram/',
+  '/services/dishwasher-repair/parts-diagram/',
   '/services/dishwasher-repair/frigidaire-not-draining/',
   '/services/dishwasher-repair/ge-not-draining/',
   '/services/dishwasher-repair/how-long-do-dishwashers-last/',
