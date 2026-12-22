@@ -46,6 +46,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dishwasher-repair/whirlpool-not-drying/',
   '/services/dryer-repair/amana-not-heating/',
   '/services/dryer-repair/error-codes/',
+  '/services/dryer-repair/gas-dryer-parts-diagram/',
   '/services/dryer-repair/ge-not-heating/',
   '/services/dryer-repair/how-long-do-dryers-last/',
   '/services/dryer-repair/kenmore-not-heating/',
