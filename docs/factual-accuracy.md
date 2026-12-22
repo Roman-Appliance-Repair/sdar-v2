@@ -230,7 +230,7 @@ Sunday questions отвечаем «closed for in-person, but phones 24/7». Н�
 | West Hollywood | (323) 870-4790 | support@samedayappliance.repair | Live (SAB с 2026-09-23; GBP заблокирован, адрес скрыт) |
 | Beverly Hills | (424) 248-1199 | beverlyhills@samedayappliance.repair | Live (service_area, GBP unverified) |
 | Los Angeles | (424) 325-0520 | info@samedayappliance.repair | Live (service_area, GBP verified SAB) |
-| Pasadena | (626) 376-4458 | pasadena@samedayappliance.repair | Live |
+| Pasadena | (626) 376-4458 | pasadena-info@samedayappliance.repair | Live |
 | Thousand Oaks | (424) 208-0228 | thousandoaks@samedayappliance.repair | Live (GBP verified SAB) |
 | Irvine | (213) 401-9019 | irvine@samedayappliance.repair | Live |
 | Rancho Cucamonga | (909) 457-1030 | ranchocucamonga@samedayappliance.repair | Live (real DID, GBP pending) |
