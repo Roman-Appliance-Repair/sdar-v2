@@ -6,48 +6,69 @@
  * Ported from the socalcoffee.repair cutaway component (same behaviour), restyled for SDAR.
  * Pictures are plain files under public/images/guides/<imgPrefix>/.
  */
-import type { CutawayData } from '../data/cutaways/types';
+import type { CutawayData, CutawayView } from '../data/cutaways/types';
 
 interface Props { data: CutawayData }
 const { data: D } = Astro.props;
 const dir = `/images/guides/${D.imgPrefix}`;
 const neg: Record<string, { a: string; b: string }> = {};
 for (const k of D.negParts) neg[k] = { a: `${dir}/${k}-clean.webp`, b: `${dir}/${k}-neglected.webp` };
+// One picture or several. Single-view data keeps its picture fields at the top level.
+const views: CutawayView[] = D.views ?? [{
+  key: 'main', label: '', alt: D.alt ?? '', baseImage: D.baseImage ?? '', baseSize: D.baseSize ?? [1, 1],
+  viewBox: D.viewBox ?? [0, 0, 1, 1], svgDefs: D.svgDefs, hoses: D.hoses, hidden: D.hidden, flows: D.flows,
+  svgExtras: D.svgExtras, shapes: D.shapes ?? '', anchor: D.anchor ?? {},
+}];
+const multi = views.length > 1;
 const cfg = {
-  negCap: D.negCap, negLbl: D.negLbl, parts: D.parts, anchor: D.anchor, viewBox: D.viewBox,
+  negCap: D.negCap, negLbl: D.negLbl, parts: D.parts,
+  views: views.map((v) => ({ key: v.key, anchor: v.anchor, viewBox: v.viewBox })),
   brew: D.brew, steam: D.steam ?? [], done: D.done, symptoms: D.symptoms?.items ?? {},
   scale: D.scale, idle: D.idle, lead: D.lead,
 };
-const uses = D.hoses.map((h) => `<use href="#${h.id}"/>`).join('');
-const hoseDefs = D.hoses.concat(D.hidden).map((h) => `<path id="${h.id}" d="${h.d}"/>`).join('\n');
-const flowUses = D.flows.map((f) => `<use id="${f.id}" class="flow ${f.cls}" href="#${f.href}"/>`).join('\n');
-const hiddenUses = D.hidden.map((h) => `<use href="#${h.id}"/>`).join('');
+const svgOf = (v: CutawayView) => {
+  const hoses = v.hoses ?? [], hidden = v.hidden ?? [];
+  const uses = hoses.map((h) => `<use href="#${h.id}"/>`).join('');
+  return {
+    defs: (v.svgDefs ?? '') + hoses.concat(hidden).map((h) => `<path id="${h.id}" d="${h.d}"/>`).join('\n'),
+    uses,
+    hiddenUses: hidden.map((h) => `<use href="#${h.id}"/>`).join(''),
+    flowUses: (v.flows ?? []).map((fl) => `<use id="${fl.id}" class="flow ${fl.cls}" href="#${fl.href}"/>`).join('\n'),
+  };
+};
 let fig = 1;
 const nextFig = () => String(++fig).padStart(2, '0');
 ---
-<div class:list={['figbox', 'cut', D.scope]} data-neg={JSON.stringify(neg)}>
+<div class:list={['figbox', 'cut', D.scope, multi && 'multi']} data-neg={JSON.stringify(neg)}>
     <script type="application/json" class="cut-cfg" set:html={JSON.stringify(cfg).replace(/<\//g, '<\/')} />
     <div class="figlabel">{D.figLabel}</div>
     <div class="stage">
-      <div class="left"><div class="scene" id="scene">
-        <picture>
-          <source type="image/webp" srcset={`${D.baseImage}-960.webp ${Math.round(D.baseSize[0] / 1.5)}w, ${D.baseImage}.webp ${D.baseSize[0]}w`} sizes="(max-width: 1000px) 100vw, 800px" />
-          <img src={`${D.baseImage}.jpg`} alt={D.alt} width={D.baseSize[0]} height={D.baseSize[1]} loading="eager" decoding="async" />
-        </picture>
-        <svg viewBox={D.viewBox.join(' ')} preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <Fragment set:html={D.svgDefs} />
-            <Fragment set:html={hoseDefs} />
-          </defs>
-          <g class="hose-sh"><Fragment set:html={uses} /></g>
-          <g class="hose"><Fragment set:html={uses} /></g>
-          <g class="hose-hi"><Fragment set:html={uses} /></g>
-          <g class="hose-hidden"><Fragment set:html={hiddenUses} /></g>
-          <Fragment set:html={flowUses} />
-          <Fragment set:html={D.svgExtras} />
-          <g id="shapes">
-            <Fragment set:html={D.shapes} />
-          </g></svg>
+      <div class="left">
+      {multi && (
+        <div class="vtabs" role="tablist">
+          {views.map((v, i) => <button type="button" role="tab" class:list={['vt', 'sec', i === 0 && 'on']} data-view={v.key}>{v.label}</button>)}
+        </div>
+      )}
+      <div class="scenes">
+      {views.map((v, i) => { const g = svgOf(v); return (
+        <div class:list={['scene', i === 0 && 'act']} data-view={v.key}>
+          {multi && <div class="vlabel">{v.label}</div>}
+          <picture>
+            <source type="image/webp" srcset={`${v.baseImage}-960.webp ${Math.round(v.baseSize[0] / 1.5)}w, ${v.baseImage}.webp ${v.baseSize[0]}w`} sizes={multi ? '(max-width: 760px) 100vw, 560px' : '(max-width: 1000px) 100vw, 800px'} />
+            <img src={`${v.baseImage}.jpg`} alt={v.alt} width={v.baseSize[0]} height={v.baseSize[1]} loading="eager" decoding="async" />
+          </picture>
+          <svg viewBox={v.viewBox.join(' ')} preserveAspectRatio="none" aria-hidden="true">
+            <defs><Fragment set:html={g.defs} /></defs>
+            <g class="hose-sh"><Fragment set:html={g.uses} /></g>
+            <g class="hose"><Fragment set:html={g.uses} /></g>
+            <g class="hose-hi"><Fragment set:html={g.uses} /></g>
+            <g class="hose-hidden"><Fragment set:html={g.hiddenUses} /></g>
+            <Fragment set:html={g.flowUses} />
+            <Fragment set:html={v.svgExtras ?? ''} />
+            <g class="shapes"><Fragment set:html={v.shapes} /></g>
+          </svg>
+        </div>
+      ); })}
       </div>
       <div class="under">
         <div class="ctrl">
@@ -113,6 +134,20 @@ const nextFig = () => String(++fig).padStart(2, '0');
 .cut.figbox::before{left:-1px;bottom:-1px;border-width:0 0 1px 1px}
 .cut.figbox::after{right:-1px;top:-1px;border-width:1px 1px 0 0}
 .cut .scene{position:relative;background:#e6e6e3;overflow:hidden}
+.cut .scenes{position:relative}
+.cut.multi .scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cut .vlabel{position:absolute;top:8px;left:8px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--ink);padding:3px 7px;border-radius:3px;pointer-events:none}
+.cut .vtabs{display:none;gap:6px;margin:0 0 8px}
+.cut .vtabs .vt{flex:1;font-size:13px;padding:8px 10px}
+.cut.multi .stage{grid-template-columns:1fr}
+.cut.multi .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.cut.multi .panel .card{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:760px){.cut.multi .scenes{grid-template-columns:1fr}
+.cut.multi .scene:not(.act){display:none}
+.cut.multi .vtabs{display:flex}
+.cut.multi .vlabel{display:none}
+.cut.multi .panel{grid-template-columns:1fr}
+.cut.multi .panel .card{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}}
 .cut .scene img{display:block;width:100%;height:auto}
 .cut .scene svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .cut .scene picture{display:block}
@@ -301,13 +336,27 @@ const NEG_LBL=CFG.negLbl||{a:'Clean',b:'Neglected'};
 const ZT={close:'Close'};
 const PARTS=CFG.parts||{};
 const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
-const shapes=$('#shapes');
-[...shapes.children].forEach(el=>{
+$$('.shapes').forEach(shapes=>[...shapes.children].forEach(el=>{
   const part=el.dataset.part;
   const halo=el.cloneNode(); halo.removeAttribute('data-part'); halo.setAttribute('class','halo'); halo.dataset.halo=part;
   el.setAttribute('class',el.classList.contains('hp')?'hs hp':'hs');
   shapes.insertBefore(halo, el);
-});
+}));
+// Views: one picture, or several side by side (desktop) / behind tabs (phones).
+const VIEWS=CFG.views||[]; const MULTI=VIEWS.length>1; let activeView=VIEWS[0]&&VIEWS[0].key; let stepView=null;
+const tabsOn=()=>MULTI&&getComputedStyle($('.vtabs')).display!=='none';
+function setView(k){ if(!MULTI||!k||k===activeView)return; activeView=k;
+  $$('.scene').forEach(e=>e.classList.toggle('act',e.dataset.view===k)); $$('.vt').forEach(b=>b.classList.toggle('on',b.dataset.view===k));
+  track('cutaway_view',{view:k}); requestAnimationFrame(relink); }
+$$('.vt').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+const hasPart=(k,part)=>{const v=VIEWS.find(x=>x.key===k);return !!(v&&v.anchor&&v.anchor[part]);};
+// Which picture a part is pointed at: on phones the visible one (switching if it is not there);
+// side by side, the view the current step names, else the first view that shows the part.
+function viewFor(part){
+  if(tabsOn())return hasPart(activeView,part)?activeView:null; // phones: never jump views just to draw a line
+  if(stepView&&hasPart(stepView,part))return stepView;
+  const o=VIEWS.find(v=>v.anchor[part]); return o?o.key:null;
+}
 const status=$('#status');
 function select(id){
   track('cutaway_part',{part:id});
@@ -319,7 +368,7 @@ function select(id){
   const g=NEG_IMG[id]; const pair=$('#ppair'); pair.classList.toggle('has',!!g);
   if(g){const one=!g.a; $('#ppair .pp').classList.toggle('one',one); $('#ppair figure.a').style.display=one?'none':'';
     if(g.a){$('#pa').src=g.a;$('#pla').textContent=NEG_LBL.a;} $('#pb').src=g.b;$('#plb').textContent=NEG_LBL.b;$('#ppc').textContent=NEG_CAP[id]||'';}
-  if(zoomId&&zoomId!==id)closeZoom(); curPart=id;
+  if(zoomId&&zoomId!==id)closeZoom(); curPart=id; if(tabsOn()&&!hasPart(activeView,id)){const o=VIEWS.find(v=>v.anchor[id]); if(o)setView(o.key);}
 }
 let curPart=null, symCur=null;
 // Large card over the picture: same two images, big. Renders with the same camera get a drag-to-compare slider.
@@ -327,7 +376,7 @@ let zoomEl=null, zoomId=null, zoomSide='b';
 function zoomInit(){
   if(zoomEl)return; zoomEl=document.createElement('div'); zoomEl.id='zoom';
   zoomEl.innerHTML='<div class="zh"><span class="zc" id="zcap"></span><div class="zt"><button id="zta" type="button"></button><button id="ztb" type="button"></button></div><button class="zx" id="zx" type="button" title="'+ZT.close+'">\u2715</button></div><div class="zb"><img id="zimg" alt=""></div>';
-  $('#scene').appendChild(zoomEl); $('#zx').onclick=closeZoom;
+  $('.scenes').appendChild(zoomEl); $('#zx').onclick=closeZoom;
   $('#zta').onclick=()=>openZoom(zoomId,'a'); $('#ztb').onclick=()=>openZoom(zoomId,'b');
 }
 function openZoom(id,side){
@@ -344,11 +393,12 @@ $('#pa').addEventListener('click',()=>{if(curPart)openZoom(curPart,'a');}); $('#
 // A click locks the part: hovering other parts changes nothing until the next click. Before any click, hover previews.
 let locked=false;
 $$('.hs').forEach(e=>{e.addEventListener('click',ev=>{ev.stopPropagation();select(e.dataset.part);locked=true;});e.addEventListener('mouseenter',()=>{if(!locked)select(e.dataset.part);});});
-$('#scene').addEventListener('click',ev=>{if(!ev.target.closest('#zoom'))locked=false;});
-// anchor points of the parts, in the picture's viewBox coordinates (190..990 × 60..820)
-const ANCHOR=CFG.anchor||{}; const VB=CFG.viewBox||[0,0,100,100];
+$('.scenes').addEventListener('click',ev=>{if(!ev.target.closest('#zoom'))locked=false;});
+// anchor points of the parts, in each picture's viewBox coordinates
 function anchorPx(part){
-  const img=$('#scene img'), fb=$('.figbox'); const r=img.getBoundingClientRect(), f=fb.getBoundingClientRect(); const [vx,vy]=ANCHOR[part];
+  const k=viewFor(part); const v=VIEWS.find(x=>x.key===k); if(!v)return null;
+  const img=$('.scene[data-view="'+k+'"] img'), fb=$('.figbox'); const r=img.getBoundingClientRect(), f=fb.getBoundingClientRect();
+  const [vx,vy]=v.anchor[part]; const VB=v.viewBox;
   return [r.left-f.left+(vx-VB[0])/VB[2]*r.width, r.top-f.top+(vy-VB[1])/VB[3]*r.height];
 }
 const LEADER=['#c0392b','#2f6f9f','#b87333','#1f6f3f','#6b3fa0'];
@@ -360,9 +410,9 @@ function drawLinks(terms){
   const svg=$('#links'); const fb=$('.figbox').getBoundingClientRect(); svg.setAttribute('viewBox','0 0 '+fb.width+' '+fb.height);
   let html='';
   terms.forEach((t,i)=>{
-    const part=t.dataset.part; if(!ANCHOR[part])return;
+    const part=t.dataset.part; const ap=anchorPx(part); if(!ap)return;
     const col=LEADER[i%LEADER.length]; t.style.background=col;
-    const b=t.getBoundingClientRect(); const [ax,ay]=anchorPx(part);
+    const b=t.getBoundingClientRect(); const [ax,ay]=ap;
     const down=ay>=b.top-fb.top+b.height/2;
     const sx=b.left-fb.left+2, sy=down?(b.bottom-fb.top+1):(b.top-fb.top-1);
     const dy=Math.abs(ay-sy); let run=Math.max(dy,14+i*8);     // 45° diagonal; at least a short visible run
@@ -408,7 +458,7 @@ function go(i){
     say(seq===BREW?(scale?DONE.brewsc:DONE.brew):DONE.steam);
     $('#bNext').disabled=true; $('#bNext').classList.remove('run'); clearTimeout(autoT); return;
   }
-  cur=i; const st=seq[i];
+  cur=i; const st=seq[i]; stepView=st.view||null; if(st.view&&tabsOn())setView(st.view);
   clearPicture();
   (st.cool||[]).forEach(p=>glow(p,'cool')); (st.glow||[]).forEach(p=>glow(p,'glow'));
   (st.flows||[]).forEach(id=>$('#'+id).classList.add('on'));
@@ -425,7 +475,7 @@ function start(list){
   seq=list; paused=false; $('#bPause').classList.remove('on'); ROOT.classList.add('playing'); showSteps(list); go(0);
 }
 function stopAll(){
-  seq=null; cur=-1; clearTimeout(autoT); ROOT.classList.remove('playing'); clearPicture();
+  seq=null; cur=-1; stepView=null; clearTimeout(autoT); ROOT.classList.remove('playing'); clearPicture();
   curTerms=[]; $('#links').innerHTML=''; $('#bNext').classList.remove('run');
   $('#steps').innerHTML='<li class="lead"></li>'; $('#steps .lead').textContent=CFG.lead||'';
   say(CFG.idle||'');
