@@ -1,0 +1,396 @@
+// Freestanding range / oven (GE, Whirlpool, Frigidaire, Samsung, LG class). Three generated pictures with
+// no brand marks: the front of an electric range with the oven door open (served x 140–880, y 35–995),
+// the back with the rear panel off (served x 185–845, y 85–965; labels on the thermal fuse and fan motor
+// blurred) and the floor of a gas range with the drawer and oven bottom out (served x 30–1000,
+// y 190–870). Facts and prices from oven-repair and its not-heating, temperature-off, door-issues,
+// self-clean-problems and error-codes pages.
+import type { CutawayData } from './types';
+
+const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
+
+export const oven: CutawayData = {
+  slug: 'oven',
+  scope: 'ovn',
+  imgPrefix: 'oven',
+  figLabel: 'FIG. 01 · Freestanding range: the oven with the door open, the back with the panel off, and the burner under a gas oven floor',
+  views: [
+    {
+      key: 'front', label: 'Front · door open',
+      alt: 'A stainless freestanding electric range with the oven door lowered: the broil element at the oven ceiling, a thin temperature sensor probe on the back wall at the upper left, a round convection fan cover in the middle of the back wall, two racks, the bake element on the oven floor, the door hinges at the bottom corners, the lock slot at the top of the frame, a glass cooktop and a control panel with knobs and a blank display, and a storage drawer at the bottom.',
+      baseImage: '/images/guides/oven/cutaway-front',
+      baseSize: [1110, 1440],
+      viewBox: [140, 35, 740, 960],
+      hidden: [
+        { id: 'pBake', d: 'M515,660 C515,600 512,540 512,480' },
+        { id: 'pBroil', d: 'M510,372 C510,410 512,440 512,470' },
+      ],
+      flows: [
+        { id: 'fBake', cls: 'hot', href: 'pBake' },
+        { id: 'fBroil', cls: 'hot', href: 'pBroil' },
+      ],
+      shapes: [
+        '<polygon data-part="cavity" points="250,350 776,350 776,700 250,700"/>',
+        '<path data-part="gasket" fill-rule="evenodd" d="M246,346 H780 V704 H246 Z M266,366 V686 H760 V366 Z"/>',
+        '<polygon data-part="console" points="255,45 770,45 770,160 255,160"/>',
+        '<polygon data-part="cooktop" points="205,222 820,222 820,300 205,300"/>',
+        '<polygon data-part="latch" points="480,305 528,305 528,335 480,335"/>',
+        '<polygon data-part="broil" points="345,352 672,352 672,384 345,384"/>',
+        '<polygon data-part="sensor" points="348,386 376,386 376,492 348,492"/>',
+        '<polygon data-part="fan" points="428,400 597,400 597,465 428,465"/>',
+        '<polygon data-part="racks" points="268,470 757,470 757,642 268,642"/>',
+        '<polygon data-part="bake" points="328,638 704,638 704,692 328,692"/>',
+        '<polygon data-part="hinges" points="224,672 250,672 250,734 224,734"/>',
+        '<polygon data-part="hinges" points="776,672 802,672 802,734 776,734"/>',
+        '<polygon data-part="door" points="158,736 868,736 868,852 158,852"/>',
+        '<polygon data-part="drawer" points="205,858 820,858 820,988 205,988"/>',
+      ].join('\n'),
+      anchor: {
+        cavity: [700, 420], gasket: [256, 560], console: [512, 102], cooktop: [380, 262], latch: [504, 320], broil: [600, 368], sensor: [362, 440], fan: [512, 432], racks: [650, 590], bake: [515, 665], hinges: [237, 703], door: [700, 800], drawer: [512, 920],
+      },
+    },
+    {
+      key: 'back', label: 'Back · panel off',
+      alt: 'The back of a freestanding range with the rear panel removed: the electronic control board at the upper left, a motorized door lock assembly at the top center, a relay board at the upper right, a small round thermal fuse on the oven back, a black convection fan motor in the middle surrounded by gray insulation, and a terminal block with the power cord at the lower right.',
+      baseImage: '/images/guides/oven/cutaway-back',
+      baseSize: [990, 1320],
+      viewBox: [185, 85, 660, 880],
+      hidden: [
+        { id: 'pPower', d: 'M700,900 C710,820 790,700 790,500 C790,330 760,280 600,270 C480,265 400,255 380,240' },
+      ],
+      flows: [
+        { id: 'fPower', cls: 'cold', href: 'pPower' },
+      ],
+      shapes: [
+        '<polygon data-part="insul" points="255,310 785,310 785,845 255,845"/>',
+        '<polygon data-part="board" points="260,150 424,150 424,250 260,250"/>',
+        '<polygon data-part="lock" points="466,118 588,118 588,248 466,248"/>',
+        '<polygon data-part="relays" points="632,148 768,148 768,238 632,238"/>',
+        '<polygon data-part="tfuse" points="468,332 552,332 552,392 468,392"/>',
+        '<circle data-part="fanmotor" cx="510" cy="600" r="135"/>',
+        '<polygon data-part="terminal" points="620,728 788,728 788,965 620,965"/>',
+      ].join('\n'),
+      anchor: {
+        insul: [320, 500], board: [342, 200], lock: [527, 183], relays: [700, 193], tfuse: [510, 362], fanmotor: [510, 600], terminal: [704, 800],
+      },
+    },
+    {
+      key: 'gas', label: 'Gas models · under the floor',
+      alt: 'The floor of a gas range with the storage drawer and the oven bottom removed: a long tubular bake burner with rows of small flame ports running front to back, a gray glow-bar igniter in a bracket beside it, a brass oven gas safety valve on the left connected to the igniter by wires, an aluminum gas tube from the pressure regulator at the back around to the valve and the burner.',
+      baseImage: '/images/guides/oven/cutaway-gas',
+      baseSize: [1455, 1020],
+      viewBox: [30, 190, 970, 680],
+      hidden: [
+        { id: 'pGas', d: 'M455,290 C330,290 250,300 245,350 C240,420 230,480 220,520 C200,600 190,660 250,665 C350,670 420,668 470,665' },
+      ],
+      flows: [
+        { id: 'fGas', cls: 'vent', href: 'pGas' },
+      ],
+      shapes: [
+        '<polygon data-part="floor" points="60,210 990,210 990,850 60,850"/>',
+        '<polygon data-part="regulator" points="452,212 608,212 608,335 452,335"/>',
+        '<polygon data-part="gastube" points="170,280 455,280 455,312 250,312 210,560 210,650 470,650 470,690 180,690 175,560"/>',
+        '<polygon data-part="valve" points="145,455 305,455 305,575 145,575"/>',
+        '<polygon data-part="burner" points="458,335 556,335 556,770 458,770"/>',
+        '<polygon data-part="igniter" points="572,365 645,365 645,705 572,705"/>',
+      ].join('\n'),
+      anchor: {
+        floor: [800, 600], regulator: [530, 270], gastube: [200, 600], valve: [225, 515], burner: [507, 560], igniter: [608, 535],
+      },
+    },
+  ],
+  controls: { start: 'Bake at 350°', steam: 'Won\'t heat', scale: 'Years later', reset: 'Reset' },
+  legend: [
+    { cls: 'c', text: 'Power' },
+    { cls: 'h', text: 'Heat' },
+    { cls: 'v', text: 'Gas' },
+  ],
+  idle: 'Tap any part on any of the three pictures, or bake at 350° and follow it from the control board to the element or the burner, and the sensor that tells the board when to stop.',
+  lead: 'Two walk-throughs: how an oven reaches and holds temperature, and the order our techs check one that won\'t heat.',
+  card: {
+    cap: 'How to read it',
+    title: 'Every part you can see is clickable',
+    body: 'Hover or tap a part for what it does, how it fails, and whether you can check it yourself or it needs a technician. Turn on the years-later mode to see four parts after years of cooking.',
+  },
+  scale: {
+    part: 'bake',
+    on: 'Years-later mode: tap the bake element, the igniter, the door gasket or the oven cavity to see good next to years of use.',
+    off: 'Back to a well-kept oven.',
+  },
+  negParts: ['bake', 'igniter', 'gasket', 'cavity'],
+  negLbl: { a: 'Good', b: 'Years later' },
+  negCap: {
+    bake: 'A burnt-through blister where the sheath split. No bake, and sometimes a flash when it went.',
+    igniter: 'Glows, but too weak to open the gas valve. About half of our gas no-heat calls.',
+    gasket: 'Flattened and torn. Heat escapes, the oven runs long and cooks unevenly.',
+    cavity: 'Baked-on grease. Self-clean on a cavity like this is when fuses and locks give out.',
+  },
+  parts: {
+    console: {
+      c: 'Controls · you can check',
+      n: 'Control panel',
+      b: 'Knobs for the cooktop, keys and display for the oven.',
+      w: 'An F-code on the display points at a circuit, not always a part. Write it down before you call.',
+    },
+    cooktop: {
+      c: 'Cooktop',
+      n: 'Cooktop',
+      b: 'Separate heating from the oven below.',
+      w: 'Cooktop works, oven doesn\'t: the problem is in the oven circuit.',
+    },
+    latch: {
+      c: 'Self-clean · you can check',
+      n: 'Door lock slot',
+      b: 'The lock hook comes out here during self-clean.',
+      w: 'Locked after self-clean: let it cool completely. Never force it.',
+    },
+    cavity: {
+      c: 'Oven · you can check',
+      n: 'Oven cavity',
+      b: 'Enamel box the elements heat.',
+      w: 'Wipe spills before self-clean: heavy grease makes the cycle run hotter and longer.',
+    },
+    broil: {
+      c: 'Heat · technician',
+      n: 'Broil element',
+      b: 'Top heat for broiling and part of preheat.',
+      w: 'Doesn\'t glow red on broil: the element or its relay.',
+    },
+    sensor: {
+      c: 'Heat · technician',
+      n: 'Temperature sensor',
+      b: 'Tells the board how hot the oven is; reads about 1,080 ohms at room temperature.',
+      w: 'Runs hot or cold: try the calibration menu first. Sensor $200 to $340.',
+    },
+    fan: {
+      c: 'Heat · technician',
+      n: 'Convection fan',
+      b: 'Moves the hot air around on convection settings.',
+      w: 'Noisy or still on convection: the fan motor. Convection element $260 to $440.',
+    },
+    racks: {
+      c: 'Oven · you can check',
+      n: 'Racks',
+      b: 'Take them out for self-clean unless the manual says they can stay.',
+      w: 'Center rack for the oven thermometer test.',
+    },
+    bake: {
+      c: 'Heat · technician',
+      n: 'Bake element',
+      b: 'Bottom heat; does most of the baking.',
+      w: 'No glow, or a visible blister: replace it, $200 to $360.',
+    },
+    hinges: {
+      c: 'Door · technician',
+      n: 'Door hinges',
+      b: 'Spring hinges that hold the door tight to the gasket.',
+      w: 'Door won\'t stay shut or sags: hinges, $200 to $380 a pair on mid-market ranges.',
+    },
+    door: {
+      c: 'Door',
+      n: 'Oven door',
+      b: 'Layers of glass with the gasket behind.',
+      w: 'Cracked inner glass: stop using the oven. Mid-market doors $300 to $560.',
+    },
+    gasket: {
+      c: 'Door · you can check',
+      n: 'Door gasket',
+      b: 'The woven seal around the opening.',
+      w: 'Torn or flattened: heat escapes. Replacement $180 to $340.',
+    },
+    drawer: {
+      c: 'Storage',
+      n: 'Storage drawer',
+      b: 'Under the oven; on gas ranges the burner sits above it.',
+      w: 'Pull it out to see the burner flame on a gas range.',
+    },
+    insul: {
+      c: 'Oven',
+      n: 'Insulation',
+      b: 'Keeps the heat in the oven box.',
+      w: 'Displaced insulation leaves hot spots on the cabinet.',
+    },
+    board: {
+      c: 'Controls · technician',
+      n: 'Control board',
+      b: 'Reads the sensor and switches the elements, the lock and the fan.',
+      w: 'The repair after elements and sensors are ruled out: $440 to $720 mid-market.',
+    },
+    lock: {
+      c: 'Self-clean · technician',
+      n: 'Door lock motor',
+      b: 'Drives the hook that locks the door for self-clean.',
+      w: 'Door-lock codes (Whirlpool F5, GE F9, Frigidaire F90 to F94, LG F10) often clear once it cools. A failed motor: $440 to $640.',
+    },
+    relays: {
+      c: 'Controls · technician',
+      n: 'Relay board',
+      b: 'Relays that carry the heavy current to the elements.',
+      w: 'A stuck relay can keep an element on: cut the breaker if the oven heats with the control off.',
+    },
+    tfuse: {
+      c: 'Safety · technician',
+      n: 'Thermal fuse',
+      b: 'Cuts power if the oven body overheats.',
+      w: 'Blows most often after self-clean on year-7-plus GE and Whirlpool: $200 to $360, plus finding why.',
+    },
+    fanmotor: {
+      c: 'Heat · technician',
+      n: 'Convection fan motor',
+      b: 'Turns the fan blade inside the oven.',
+      w: 'Hums but won\'t spin, or grinds: the motor.',
+    },
+    terminal: {
+      c: 'Power · technician',
+      n: 'Terminal block and cord',
+      b: 'Where the 240-volt cord connects.',
+      w: 'Scorched terminals: dead oven or half the elements out. Technician only.',
+    },
+    floor: {
+      c: 'Gas',
+      n: 'Burner compartment',
+      b: 'Under the oven floor on a gas range.',
+      w: 'Smell gas: stop, open a window, call the gas company.',
+    },
+    regulator: {
+      c: 'Gas · technician',
+      n: 'Pressure regulator',
+      b: 'Sets the gas pressure for the whole range.',
+      w: 'Weak flames everywhere: regulator or supply.',
+    },
+    gastube: {
+      c: 'Gas · technician',
+      n: 'Gas line',
+      b: 'Runs from the regulator to the oven valve and the burner.',
+      w: 'Never loosen a fitting yourself.',
+    },
+    valve: {
+      c: 'Gas · technician',
+      n: 'Oven gas valve',
+      b: 'Opens only when the igniter draws enough current.',
+      w: 'Rarely the culprit: $440 to $680 when it is.',
+    },
+    burner: {
+      c: 'Gas · technician',
+      n: 'Bake burner',
+      b: 'Burns the gas under the oven floor.',
+      w: 'Yellow or lifting flames: ports or air adjustment.',
+    },
+    igniter: {
+      c: 'Gas · technician',
+      n: 'Glow-bar igniter',
+      b: 'Glows and, once hot enough, lets the valve open.',
+      w: 'Glows but no flame: a weak igniter, about half of gas no-heat calls. $200 to $340.',
+    },
+  },
+  brew: [
+    {
+      t: `Set 350° on the ${t('console', 'panel')}: the ${t('board', 'board')} and ${t('relays', 'relays')} switch the heat on.`,
+      cool: ['console', 'board', 'relays', 'terminal'], flows: ['fPower'], view: 'back',
+      s: '240 volts from the terminal block.',
+    },
+    {
+      t: `Electric: the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements glow.`,
+      sc: 'A blistered element stays dark.',
+      cool: ['bake', 'broil', 'cavity'], flows: ['fBake', 'fBroil'], view: 'front',
+      s: 'Bake does most of the work.',
+    },
+    {
+      t: `Gas: the ${t('igniter', 'igniter')} heats until the ${t('valve', 'valve')} opens and the ${t('burner', 'burner')} lights.`,
+      sc: 'A weak igniter glows, no flame.',
+      cool: ['igniter', 'valve', 'burner', 'regulator', 'gastube'], flows: ['fGas'], view: 'gas',
+      s: 'It takes about a minute.',
+    },
+    {
+      t: `The ${t('sensor', 'sensor')} tells the board when it reaches 350°; the ${t('fan', 'fan')} evens it out.`,
+      sc: 'A drifted sensor: off by 25° or more.',
+      cool: ['sensor', 'fan', 'racks'], view: 'front',
+      s: 'Then the heat cycles on and off.',
+    },
+    {
+      t: `The ${t('gasket', 'gasket')} and ${t('hinges', 'hinges')} keep the heat in.`,
+      sc: 'A torn gasket: long preheats.',
+      cool: ['gasket', 'hinges', 'door'], view: 'front',
+      s: 'Door shut tight.',
+    },
+  ],
+  steam: [
+    {
+      t: `Electric: does the ${t('bake', 'bake element')} glow?`,
+      glow: ['bake'], view: 'front',
+      s: 'No glow or a blister: $200 to $360.',
+    },
+    {
+      t: `Gas: watch the ${t('igniter', 'igniter')} through the drawer.`,
+      glow: ['igniter', 'burner'], view: 'gas',
+      s: 'Glows but no flame: $200 to $340.',
+    },
+    {
+      t: `Heats but wrong: test the ${t('sensor', 'sensor')}.`,
+      glow: ['sensor'], view: 'front',
+      s: 'Calibration first; sensor $200 to $340.',
+    },
+    {
+      t: `Nothing heats after self-clean: the ${t('tfuse', 'thermal fuse')}, then the ${t('board', 'board')}.`,
+      glow: ['tfuse', 'board', 'relays'], view: 'back',
+      s: 'Fuse $200 to $360; board $440 to $720.',
+    },
+  ],
+  done: {
+    brew: 'Panel, relays, element or burner, sensor, door. Tap any part, or see the order we check an oven that won\'t heat.',
+    brewsc: 'That is an oven after years of spills, self-clean cycles and a door that got leaned on. Turn the mode off to compare.',
+    steam: 'Element or igniter, sensor, then the fuse and the board: cheapest and most likely first. Tap a symptom below.',
+  },
+  symptoms: {
+    label: 'FIG. 02 · Pick what your oven is doing. Red is what we check first, blue is next.',
+    items: {
+      cold: {
+        t: 'Won\'t heat (electric)',
+        s: ['bake', 'broil', 'relays'],
+        u: 'Bake element, then relays and board.',
+        c: 'Check both breakers; look at the element.',
+      },
+      gas: {
+        t: 'Won\'t heat (gas)',
+        s: ['igniter', 'valve'],
+        u: 'Weak igniter, then the valve.',
+        c: 'Look through the drawer: glow but no flame?',
+      },
+      temp: {
+        t: 'Wrong temperature',
+        s: ['sensor', 'gasket', 'bake'],
+        u: 'Sensor drift, gasket, weak element.',
+        c: 'Oven thermometer at 350°, then calibrate.',
+      },
+      locked: {
+        t: 'Locked after self-clean',
+        s: ['lock', 'latch'],
+        u: 'The lock motor or a hot latch.',
+        c: 'Let it cool fully. Never force the door.',
+      },
+      dead: {
+        t: 'Dead after self-clean',
+        s: ['tfuse', 'board'],
+        u: 'Thermal fuse, then the board.',
+        c: 'Reset the breaker once.',
+      },
+      runaway: {
+        t: 'Keeps heating when off',
+        s: ['relays', 'board'],
+        u: 'A stuck relay or the board.',
+        c: 'Cut the breaker now.',
+      },
+      door: {
+        t: 'Door won\'t close tight',
+        s: ['hinges', 'gasket'],
+        u: 'Hinges, then the gasket.',
+        c: 'Don\'t lean on the open door.',
+      },
+      conv: {
+        t: 'Convection not working',
+        s: ['fan', 'fanmotor'],
+        u: 'Fan motor or the convection element.',
+        c: 'Listen for the fan on convection.',
+      },
+    },
+  },
+};
