@@ -156,7 +156,7 @@ export const whirlpoolDishwasher: CutawayData = {
       c: 'Heat · technician',
       n: 'Heating element',
       b: 'Heats the water and dries the load on heated-dry cycles.',
-      w: 'F7E1 is an element that doesn\'t work, F7E2 one that won\'t shut off. Element or its thermostat $180 to $460.',
+      w: 'Current models show heating faults as F4E2 or F4E3; older ones as F7E1. Element or its thermostat $180 to $460.',
     },
     dispenser: {
       c: 'Door · you can check',
@@ -180,31 +180,31 @@ export const whirlpoolDishwasher: CutawayData = {
       c: 'Door · technician',
       n: 'Door latch and switch',
       b: 'Tells the control the door is shut.',
-      w: 'F5 codes, or a cycle that won\'t start: the latch and switch, $260 to $440.',
+      w: 'A cycle that won\'t start with the door shut: the latch and switch, $260 to $440.',
     },
     washpump: {
       c: 'Wash · technician',
       n: 'Circulation pump and motor',
       b: 'Gives the spray its pressure.',
-      w: 'Weak spray across both racks with the filter and arms clear: the pump, or a chopper jammed with glass or a pit. Pump work $260 to $520.',
+      w: 'Weak spray across both racks with the filter and arms clear: the pump, or a chopper jammed with glass or a pit. On current models a wash motor fault shows as F7E2. Pump work $260 to $520.',
     },
     drainpump: {
       c: 'Drain · technician',
       n: 'Drain pump',
       b: 'Pumps the water out through the drain hose, past a check valve.',
-      w: 'Water standing with the filter, hose and air gap clear: the pump or a stuck check valve. F8E2 and F8E3 are pump electrical faults. $260 to $440.',
+      w: 'Water standing with the filter, hose and air gap clear: the pump or a stuck check valve. On current models F9E2 is a drain motor error. $260 to $440.',
     },
     diverter: {
       c: 'Wash · technician',
       n: 'Diverter motor',
       b: 'Switches the water between the lower and upper spray arms.',
-      w: 'F9 codes, or one rack consistently dirty: the diverter. $300 to $560.',
+      w: 'One rack consistently dirty, or FAE4 on current models: the diverter. $300 to $560.',
     },
     inlet: {
       c: 'Fill · technician',
       n: 'Water inlet valve',
       b: 'Opens to let water in.',
-      w: 'F6 codes are the fill side. Check the supply valve is open first; then the valve, $200 to $340.',
+      w: 'On current models F8E2 and F8E5 are fill valve faults. Check the supply valve is open first; then the valve, $200 to $340.',
     },
     drainhose: {
       c: 'Drain · you can check',
@@ -216,7 +216,7 @@ export const whirlpoolDishwasher: CutawayData = {
       c: 'Controls · technician',
       n: 'Wiring and control',
       b: 'Connects the pumps, valve and sensors to the control in the door.',
-      w: 'F1 is a control fault, $480 to $820, and the last thing we reach for.',
+      w: 'F1E1 and F6E1 point at the control; $480 to $820, and the last thing we reach for.',
     },
     dwhose: {
       c: 'Drain · you can check',
@@ -246,14 +246,14 @@ export const whirlpoolDishwasher: CutawayData = {
       c: 'Fill · you can check',
       n: 'Shut-off valve',
       b: 'Turns the water to the dishwasher on and off.',
-      w: 'F6E1 is often just this valve turned off after other plumbing work.',
+      w: 'H2O on the display is often just this valve turned off after other plumbing work.',
     },
   },
   brew: [
     {
       t: `The door ${t('latch', 'latch')} confirms closed; the ${t('inlet', 'inlet valve')} lets water in from the ${t('shutoff', 'supply')}.`,
       cool: ['latch', 'inlet', 'shutoff'], flows: ['fIn', 'fSup'], view: 'base',
-      s: 'F6 codes live here.',
+      s: 'H2O means no water reached the tub.',
     },
     {
       t: `The ${t('washpump', 'circulation pump')} pushes water to the ${t('lowarm', 'lower arm')} and up the ${t('feed', 'feed tube')}; the ${t('diverter', 'diverter')} switches racks.`,
@@ -271,7 +271,7 @@ export const whirlpoolDishwasher: CutawayData = {
       t: `The ${t('element', 'element')} heats the water and, with Heated Dry on, dries the load; ${t('rinseaid', 'rinse aid')} helps.`,
       sc: 'A burned-out element: wet dishes, cooler wash.',
       glow: ['element'], cool: ['rinseaid'], flows: ['fHeat'], view: 'tub',
-      s: 'F7E1: the element doesn\'t heat.',
+      s: 'Heating codes: F4E2 / F4E3 on current models.',
     },
     {
       t: `The ${t('drainpump', 'drain pump')} sends the water up the ${t('dwhose', 'high loop')}, through the ${t('airgap', 'air gap')} and into the ${t('knockout', 'disposal')}.`,
@@ -299,7 +299,7 @@ export const whirlpoolDishwasher: CutawayData = {
     {
       t: `Everything clear and water still stands: the ${t('drainpump', 'drain pump')} or its check valve.`,
       glow: ['drainpump'], view: 'base',
-      s: 'F8E2 and F8E3 are pump electrical faults. $260 to $440.',
+      s: 'F9E1 is a long drain; F9E2 a drain motor error. $260 to $440.',
     },
     {
       t: `Drains but the dishes are dirty: the ${t('lowarm', 'spray arms')}, then the ${t('washpump', 'circulation pump')}.`,
@@ -330,23 +330,23 @@ export const whirlpoolDishwasher: CutawayData = {
       onerack: {
         t: 'One rack dirty',
         s: ['midarm', 'lowarm', 'diverter'],
-        u: 'A blocked arm on that rack, then the diverter (F9).',
+        u: 'A blocked arm on that rack, then the diverter.',
         c: 'Spin each arm by hand; nothing on the rack should hit it.',
       },
       wet: {
         t: 'Dishes wet',
         s: ['rinseaid', 'element'],
-        u: 'Heated Dry off or rinse aid empty, then the element or its thermostat (F7E1).',
+        u: 'Heated Dry off or rinse aid empty, then the element or its thermostat.',
         c: 'Turn on Heated Dry and fill the rinse aid.',
       },
       nofill: {
-        t: 'Won\'t fill (F6)',
+        t: 'Won\'t fill (H2O)',
         s: ['shutoff', 'supply', 'inlet'],
         u: 'The supply valve off or a kinked line, then the inlet valve.',
         c: 'Open the valve under the sink.',
       },
       nostart: {
-        t: 'Won\'t start (F5)',
+        t: 'Won\'t start',
         s: ['latch'],
         u: 'The door latch and switch.',
         c: 'Make sure nothing keeps the door from closing fully.',
