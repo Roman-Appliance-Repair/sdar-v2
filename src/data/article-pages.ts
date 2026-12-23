@@ -63,6 +63,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/maytag-parts-diagram/',
   '/services/dishwasher-repair/maytag-parts-diagram/',
   '/services/refrigerator-repair/whirlpool-ice-maker-parts-diagram/',
+  '/services/microwave-repair/ge-parts-diagram/',
   '/services/dishwasher-repair/parts-diagram/',
   '/services/dishwasher-repair/frigidaire-not-draining/',
   '/services/dishwasher-repair/ge-not-draining/',
