@@ -70,6 +70,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/range-repair/whirlpool-parts-diagram/',
   '/services/washer-repair/kenmore-parts-diagram/',
   '/services/dishwasher-repair/kenmore-parts-diagram/',
+  '/services/refrigerator-repair/amana-parts-diagram/',
   '/services/dishwasher-repair/parts-diagram/',
   '/services/dishwasher-repair/frigidaire-not-draining/',
   '/services/dishwasher-repair/ge-not-draining/',
