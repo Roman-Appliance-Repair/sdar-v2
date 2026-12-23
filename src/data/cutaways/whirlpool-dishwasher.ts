@@ -204,7 +204,7 @@ export const whirlpoolDishwasher: CutawayData = {
       c: 'Fill · technician',
       n: 'Water inlet valve',
       b: 'Opens to let water in.',
-      w: 'On current models F8E2 and F8E5 are fill valve faults. Check the supply valve is open first; then the valve, $200 to $340.',
+      w: 'On current models F8E2 and F8E5 are fill valve faults. Check the supply valve is open first; then the valve, $240 to $380.',
     },
     drainhose: {
       c: 'Drain · you can check',

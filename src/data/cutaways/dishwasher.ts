@@ -166,7 +166,7 @@ export const dishwasher: CutawayData = {
       c: 'Fill · technician',
       n: 'Water inlet valve',
       b: 'An electric valve at the front left corner, behind the toe kick, where the hot water line connects. It has a fine screen in the inlet.',
-      w: 'F6E1: no water detected (first check the shutoff under the sink). F6E2: the valve itself failed. A valve that sticks open can overfill. Replacement usually runs $200 to $340.',
+      w: 'F6E1: no water detected (first check the shutoff under the sink). F6E2: the valve itself failed. A valve that sticks open can overfill. Replacement usually runs $240 to $380.',
     },
     sump: {
       c: 'Wash · technician',
