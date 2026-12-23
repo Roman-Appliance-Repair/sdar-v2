@@ -52,6 +52,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dishwasher-repair/frigidaire-parts-diagram/',
   '/services/dryer-repair/maytag-parts-diagram/',
   '/services/washer-repair/whirlpool-parts-diagram/',
+  '/services/washer-repair/electrolux-parts-diagram/',
   '/services/refrigerator-repair/ge-parts-diagram/',
   '/services/washer-repair/samsung-parts-diagram/',
   '/services/washer-repair/speed-queen-parts-diagram/',
