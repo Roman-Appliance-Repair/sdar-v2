@@ -69,6 +69,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/washer-repair/ge-parts-diagram/',
   '/services/range-repair/ge-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
+  '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
   '/services/washer-repair/kenmore-parts-diagram/',
   '/services/dishwasher-repair/kenmore-parts-diagram/',
