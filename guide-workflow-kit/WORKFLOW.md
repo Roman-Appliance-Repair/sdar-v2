@@ -96,7 +96,7 @@ Photorealistic wide photo, 21:9, eye level, shot from five meters back. A bright
 
 Потом:
 ```bash
-SHARP=/home/user/sdar-v2/node_modules/sharp node scripts/sheet.js a1 a2 a3 b1 b2 b3 c1 c2 c3 gc gn ... h1
+SHARP=/home/user/sdar-v2/node_modules/sharp node scripts/sheet.cjs a1 a2 a3 b1 b2 b3 c1 c2 c3 gc gn ... h1
 ```
 Посмотри `sheet.jpg` (инструментом Read) и выбери лучшие. Плохие перегенерируй с уточнённым промптом. Типичные проблемы:
 - уплотнитель посудомойки выходит круглым, как у стиралки;
@@ -108,7 +108,7 @@ SHARP=/home/user/sdar-v2/node_modules/sharp node scripts/sheet.js a1 a2 a3 b1 b2
 ## 4. Координаты
 
 ```bash
-SHARP=.../sharp node scripts/grid.js a3 b3 c3   # -> a3g.png с сеткой: красные линии через 100 px, синие через 50
+SHARP=.../sharp node scripts/grid.cjs a3 b3 c3   # -> a3g.png с сеткой: красные линии через 100 px, синие через 50
 ```
 Открой `*g.png` и для каждого вида запиши:
 - **viewBox** `[x,y,w,h]` — рамка обрезки в координатах исходника 1024×1024;
@@ -121,7 +121,7 @@ SHARP=.../sharp node scripts/grid.js a3 b3 c3   # -> a3g.png с сеткой: к
 
 ## 5. Обработка картинок
 
-Отредактируй `CONFIG` в `scripts/process.js` (prefix, heroDir, views с viewBox и блюром, pairs, hero) и запусти. Получится:
+Отредактируй `CONFIG` в `scripts/process.cjs` (prefix, heroDir, views с viewBox и блюром, pairs, hero) и запусти. Получится:
 - `public/images/guides/<prefix>/cutaway-<вид>.webp` (×1.5), `-960.webp` (×1), `.jpg`;
 - `public/images/guides/<prefix>/<деталь>-clean.webp` / `-neglected.webp` (760×570);
 - `public/images/<heroDir>/hero.{webp,jpg}` 1920×840, плюс `hero-960`, `hero-640`.
@@ -177,9 +177,9 @@ node scripts/check-quote-sheet.mjs      # "2 FAILED, 200 passed" — эти 2 и
 grep -ciE "aggregateRating|BBB|1138898|CSLB C-20|peace of mind|hassle-free|look no further|top-of-the-line|second to none|certified technicians" dist/<путь>/index.html  # 0
 ```
 - На каждой странице со ссылкой ровно 1 ссылка на гайд.
-- **Playwright** (`scripts/test-diagram.js`; поменяй URL, деталь для клика на компьютере и вид + деталь для клика на телефоне):
+- **Playwright** (`scripts/test-diagram.cjs`; поменяй URL, деталь для клика на компьютере и вид + деталь для клика на телефоне):
   ```bash
-  (cd dist && python3 -m http.server 4321 &) ; node test-diagram.js ; pkill -f "http.server 4321"
+  (cd dist && python3 -m http.server 4321 &) ; node test-diagram.cjs ; pkill -f "http.server 4321"
   ```
   Ожидаем: число полигонов = число деталей, карточка открывается и на компьютере, и на телефоне, ошибок 0. Посмотри скриншот `d-all.png`: рамки должны лежать на своих деталях.
 - Если на телефоне клик «не сработал», проверь две вещи: деталь должна быть на том виде, на который переключили, и её не должна закрывать кнопка чата.

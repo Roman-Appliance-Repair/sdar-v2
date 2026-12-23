@@ -1,5 +1,5 @@
 // Нарезка и выкладка картинок гайда. Отредактируйте CONFIG и запустите из папки с *.jpg:
-//   SHARP=/path/to/sdar-v2/node_modules/sharp node process.js
+//   SHARP=/path/to/sdar-v2/node_modules/sharp node process.cjs
 const s=require(process.env.SHARP||'sharp');
 const REPO='/home/user/sdar-v2';
 const CONFIG={
