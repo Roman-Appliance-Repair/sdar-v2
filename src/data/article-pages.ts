@@ -102,6 +102,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/thermador-parts-diagram/',
   '/services/dishwasher-repair/thermador-parts-diagram/',
   '/services/refrigerator-repair/viking-parts-diagram/',
+  '/services/dishwasher-repair/fisher-paykel-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
