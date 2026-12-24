@@ -75,6 +75,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/wall-oven-repair/whirlpool-parts-diagram/',
   '/services/wall-oven-repair/kitchenaid-parts-diagram/',
   '/services/range-repair/frigidaire-parts-diagram/',
+  '/services/trash-compactor-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
