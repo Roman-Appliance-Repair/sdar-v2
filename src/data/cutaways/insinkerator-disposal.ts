@@ -218,13 +218,13 @@ export const insinkeratorDisposal: CutawayData = {
       c: 'Controls · you can check',
       n: 'Reset button',
       b: 'A small red button on the bottom. A thermal overload that cuts power when the motor strains.',
-      w: 'Dead disposal: press it first. About 40% of our not-working calls end here. If it keeps tripping, stop resetting and call.',
+      w: 'Dead disposal: press it first. A lot of not-working calls end here. If it keeps tripping, stop resetting and call.',
     },
     hex: {
       c: 'Controls · you can check',
       n: 'Hex socket',
       b: 'Dead center on the bottom. It turns the flywheel by hand.',
-      w: 'Power off, 1/4-inch hex wrench in, work it back and forth. Clears about 90% of jams.',
+      w: 'Power off, 1/4-inch hex wrench in, work it back and forth. Clears most jams.',
     },
     elec: {
       c: 'Power · technician',
@@ -278,7 +278,7 @@ export const insinkeratorDisposal: CutawayData = {
     {
       t: `Power off. Put the ${t('wrench', 'hex wrench')} in the ${t('hex', 'socket')} and work it back and forth.`,
       cool: ['wrench', 'hex'], flows: ['fTurn'], view: 'bottom',
-      s: 'About 90% of jams free up here. Fish out loose objects with tongs.',
+      s: 'Most jams free up here. Fish out loose objects with tongs.',
     },
     {
       t: `Press the ${t('reset', 'reset button')}, power back on, run cold water.`,

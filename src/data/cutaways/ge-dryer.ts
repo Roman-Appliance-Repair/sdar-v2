@@ -146,7 +146,7 @@ export const geDryer: CutawayData = {
       c: 'Controls · technician',
       n: 'Door switch',
       b: 'Tells the board the door is shut.',
-      w: 'About 40% of our won\'t-start GE calls trace here. Switch or latch $145 to $215.',
+      w: 'A common reason a GE won\'t start. Switch or latch $145 to $215.',
     },
     drum: {
       c: 'Drum',
@@ -236,7 +236,7 @@ export const geDryer: CutawayData = {
       c: 'Air · you can check',
       n: 'Vent duct',
       b: 'Carries the exhaust to the wall and out of the house.',
-      w: 'The number-one cause of no heat and of long dry times. About 40% of our running-but-not-drying calls end at vent cleaning alone.',
+      w: 'The number-one cause of no heat and of long dry times. Many running-but-not-drying calls end at vent cleaning alone.',
     },
     walljoint: {
       c: 'Air · you can check',

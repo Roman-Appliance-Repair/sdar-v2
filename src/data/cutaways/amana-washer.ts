@@ -147,7 +147,7 @@ export const amanaWasher: CutawayData = {
       c: 'Safety · technician',
       n: 'Lid switch',
       b: 'Tells the control the lid is shut.',
-      w: 'About 70% of our "won\'t agitate or spin" Amana calls. F26. $145 to $245.',
+      w: 'The usual cause of "won\'t agitate or spin" on an Amana. F26. $145 to $245.',
     },
     bleach: {
       c: 'Tub · you can check',
@@ -258,7 +258,7 @@ export const amanaWasher: CutawayData = {
     {
       t: `First the ${t('lidswitch', 'lid switch')}: F26, or no motion with the lid shut.`,
       glow: ['lidswitch', 'lid'], view: 'top',
-      s: 'About 70% of these calls. $145 to $245.',
+      s: 'The usual part here. $145 to $245.',
     },
     {
       t: `Water still in the tub: the ${t('pump', 'drain pump')} and ${t('drainhose', 'hose')}.`,

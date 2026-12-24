@@ -173,7 +173,7 @@ export const lgDryer: CutawayData = {
       c: 'Drive · technician',
       n: 'Idler pulley',
       b: 'A spring-loaded pulley that keeps tension on the belt.',
-      w: 'About 70% of our squeaking-LG calls trace here, typically at 5 to 9 years. Belt and idler $195 to $295.',
+      w: 'The usual source of a squeaking LG, often at 5 to 9 years. Belt and idler $195 to $295.',
     },
     motor: {
       c: 'Drive · technician',
