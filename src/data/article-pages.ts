@@ -90,6 +90,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dryer-repair/speed-queen-parts-diagram/',
   '/services/garbage-disposal-repair/insinkerator-parts-diagram/',
   '/services/wall-oven-repair/maytag-parts-diagram/',
+  '/services/range-repair/amana-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
