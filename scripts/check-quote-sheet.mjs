@@ -532,7 +532,8 @@ for (const file of SHEET_SOURCES) {
   // → 1110 /services/dishwasher-repair/amana-parts-diagram/ interactive cutaway guide (2026-12-24).
   // → 1111 /services/refrigerator-repair/kitchenaid-ice-maker-parts-diagram/ interactive cutaway guide (2026-12-24).
   // → 1112 /services/range-repair/lg-parts-diagram/ interactive cutaway guide (2026-12-24).
-  check('dist contains the expected 1112 rendered pages', real.length === 1112, `found ${real.length}`);
+  // → 1113 /services/range-hood-repair/broan-parts-diagram/ interactive cutaway guide (2026-12-24).
+  check('dist contains the expected 1113 rendered pages', real.length === 1113, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
