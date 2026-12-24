@@ -272,7 +272,7 @@ export const whirlpoolRange: CutawayData = {
       c: 'Gas oven · technician',
       n: 'Oven igniter',
       b: 'Under the oven floor; glows to open the valve.',
-      w: 'About 80% of "oven won\'t heat" calls: $240 to $340.',
+      w: 'The usual gas no-heat part: $240 to $340.',
     },
     regulator: {
       c: 'Gas · technician',
