@@ -1,0 +1,420 @@
+// Frigidaire freestanding range: a Gallery-style induction range with the oven door open, a gas cooktop with
+// the grates off, and the back of a gas range with the rear panel removed. Three generated pictures with no
+// brand marks (small print blurred): induction (served x 50–980, y 30–990), gas (x 0–1010, y 50–970), back
+// (x 170–890, y 40–990). Facts from brands/frigidaire-range-repair and oven-repair/error-codes (F30/F31
+// sensor, F90–F94 lock); prices at the higher of our range pages (owner ruling 2026-12-23).
+import type { CutawayData } from './types';
+
+const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;
+
+export const frigidaireRange: CutawayData = {
+  slug: 'frigidaire-range',
+  scope: 'frg',
+  imgPrefix: 'frigidaire-range',
+  figLabel: 'FIG. 01 · Frigidaire range: an induction range with the oven open, a gas cooktop with the grates off, and the back of a gas range with the rear panel removed',
+  views: [
+    {
+      key: 'induction', label: 'Induction · oven open',
+      alt: 'A stainless freestanding induction range with the oven door folded down: a black glass cooktop with four printed zone circles and a touch strip along the front, a small display on the back guard, and inside the oven a broil element across the top, a thin temperature sensor rod, a round convection fan cover, two racks, a smooth floor over the hidden bake element, a woven gasket and hinge arms.',
+      baseImage: '/images/guides/frigidaire-range/cutaway-induction',
+      baseSize: [1395, 1440],
+      viewBox: [50, 30, 930, 960],
+      hidden: [
+        { id: 'pBake', d: 'M260,700 C400,680 620,680 780,700' },
+        { id: 'pConv', d: 'M512,450 C420,470 320,540 320,600 C450,640 620,630 720,560' },
+      ],
+      flows: [
+        { id: 'fBake', cls: 'hot', href: 'pBake' },
+        { id: 'fConv', cls: 'hot', href: 'pConv' },
+      ],
+      shapes: [
+        '<polygon data-part="console" points="205,38 815,38 815,118 205,118"/>',
+        '<polygon data-part="glass" points="135,118 890,118 890,184 135,184"/>',
+        '<polygon data-part="zone" points="250,146 442,146 442,183 250,183"/>',
+        '<polygon data-part="touch" points="140,186 885,186 885,208 140,208"/>',
+        '<polygon data-part="latch" points="488,270 536,270 536,292 488,292"/>',
+        '<polygon data-part="broil" points="285,314 740,314 740,346 285,346"/>',
+        '<polygon data-part="sensor" points="335,340 356,350 270,486 250,476"/>',
+        '<polygon data-part="convfan" points="420,355 605,355 605,540 420,540"/>',
+        '<polygon data-part="bake" points="225,665 805,665 805,736 225,736"/>',
+        '<polygon data-part="gasket" points="180,300 206,300 206,745 180,745"/>',
+        '<polygon data-part="gasket" points="820,300 846,300 846,745 820,745"/>',
+        '<polygon data-part="hinge" points="156,724 182,724 182,778 156,778"/>',
+        '<polygon data-part="hinge" points="843,724 869,724 869,778 843,778"/>',
+        '<polygon data-part="door" points="55,762 975,762 975,955 55,955"/>',
+      ].join('\n'),
+      anchor: {
+        console: [512, 70], glass: [660, 150], zone: [346, 165], touch: [600, 197], latch: [512, 281], broil: [620, 330],
+        sensor: [300, 415], convfan: [512, 448], bake: [512, 700], gasket: [193, 520], hinge: [169, 751], door: [512, 860],
+      },
+    },
+    {
+      key: 'gas', label: 'Gas cooktop · grates off',
+      alt: 'A stainless gas range from above with the cast-iron grates set aside on the counter: two round burners on the left, a smaller one at the back right, a large high-output burner at the front right and an oval center burner, all with black caps and a white spark igniter, five knobs along the front and a small display on the back guard.',
+      baseImage: '/images/guides/frigidaire-range/cutaway-gas',
+      baseSize: [1515, 1380],
+      viewBox: [0, 50, 1010, 920],
+      hidden: [
+        { id: 'pGas', d: 'M800,900 C800,840 800,790 800,700' },
+      ],
+      flows: [
+        { id: 'fGas', cls: 'hot', href: 'pGas' },
+      ],
+      shapes: [
+        '<polygon data-part="grates" points="0,220 100,220 100,770 0,770"/>',
+        '<polygon data-part="display" points="462,115 635,115 635,168 462,168"/>',
+        '<polygon data-part="burner" points="220,576 368,576 368,700 220,700"/>',
+        '<polygon data-part="igniter" points="278,700 302,700 302,752 278,752"/>',
+        '<polygon data-part="cap" points="728,322 862,322 862,446 728,446"/>',
+        '<polygon data-part="oval" points="485,398 612,398 612,640 485,640"/>',
+        '<polygon data-part="power" points="698,548 898,548 898,745 698,745"/>',
+        '<polygon data-part="knobs" points="155,872 940,872 940,960 155,960"/>',
+      ].join('\n'),
+      anchor: {
+        grates: [50, 495], display: [548, 142], burner: [294, 638], igniter: [290, 726], cap: [795, 384], oval: [548, 519],
+        power: [798, 646], knobs: [548, 916],
+      },
+    },
+    {
+      key: 'back', label: 'Back · panel off',
+      alt: 'The back of a freestanding gas range with the rear panel removed: a green control board near the top, a black spark module box, bundled wiring, a brass oven gas valve with a copper tube running down to an opening at the oven floor where the round oven burner shows, a gas hose with a pressure regulator along the bottom and a coiled power cord.',
+      baseImage: '/images/guides/frigidaire-range/cutaway-back',
+      baseSize: [1080, 1425],
+      viewBox: [170, 40, 720, 950],
+      hidden: [
+        { id: 'pLine', d: 'M380,860 C480,880 560,895 640,890 C720,880 760,860 760,840' },
+        { id: 'pValve', d: 'M605,520 C605,580 600,640 600,700 C598,760 590,800 580,820' },
+      ],
+      flows: [
+        { id: 'fLine', cls: 'hot', href: 'pLine' },
+        { id: 'fValve', cls: 'hot', href: 'pValve' },
+      ],
+      shapes: [
+        '<polygon data-part="board" points="428,130 630,130 630,268 428,268"/>',
+        '<polygon data-part="harness" points="640,190 780,190 780,330 640,330"/>',
+        '<polygon data-part="spark" points="340,360 460,360 460,492 340,492"/>',
+        '<polygon data-part="valve" points="565,428 645,428 645,522 565,522"/>',
+        '<polygon data-part="glowbar" points="530,560 566,560 566,630 530,630"/>',
+        '<polygon data-part="ovburner" points="395,632 662,632 662,726 395,726"/>',
+        '<polygon data-part="regulator" points="620,836 722,836 722,930 620,930"/>',
+        '<polygon data-part="gasline" points="365,832 615,872 615,922 365,884"/>',
+        '<polygon data-part="cord" points="215,770 362,770 362,990 215,990"/>',
+      ].join('\n'),
+      anchor: {
+        board: [529, 199], harness: [710, 260], spark: [400, 426], valve: [605, 475], glowbar: [548, 595], ovburner: [528, 679],
+        regulator: [671, 883], gasline: [490, 878], cord: [288, 880],
+      },
+    },
+  ],
+  controls: { start: 'Heat it', steam: 'Won\'t heat', scale: 'Years later', reset: 'Reset' },
+  legend: [
+    { cls: 'h', text: 'Gas, flame and heat' },
+  ],
+  idle: 'Tap any part on any of the three pictures, or press Heat it and follow the heat through an induction and a gas Frigidaire.',
+  lead: 'Two walk-throughs: how a Frigidaire range heats, induction and gas, and the order our techs check an oven that won\'t heat.',
+  card: {
+    cap: 'How to read it',
+    title: 'Every part you can see is clickable',
+    body: 'Hover or tap a part for what it does, how it fails, and whether you can check it yourself or it needs a technician. Turn on the years-later mode to see four parts after years of daily cooking.',
+  },
+  scale: {
+    part: 'burner',
+    on: 'Years-later mode: tap the glass top, a gas burner, the oven igniter or the bake element to see good next to years of daily cooking.',
+    off: 'Back to a well-kept range.',
+  },
+  negParts: ['glass', 'burner', 'glowbar', 'bake'],
+  negLbl: { a: 'Good', b: 'Years later' },
+  negCap: {
+    glass: 'Burnt-on sugar and a crack. A cracked top is a replacement.',
+    burner: 'Cap crusted, ports clogged, igniter greasy. Clicks, won\'t catch.',
+    glowbar: 'Dull and cracked. It glows, but the oven never lights.',
+    bake: 'Blistered and burned through. The oven stays cold.',
+  },
+  parts: {
+    console: {
+      c: 'Controls · technician',
+      n: 'Back guard and display',
+      b: 'Clock, oven settings and any code.',
+      w: 'Write the code down before you call.',
+    },
+    glass: {
+      c: 'Cooktop · you can check',
+      n: 'Glass cooktop',
+      b: 'The induction coils sit under it; the glass itself never gets red hot.',
+      w: 'A crack means a new top. Wipe spills when it cools.',
+    },
+    zone: {
+      c: 'Cooktop · technician',
+      n: 'Induction zone',
+      b: 'A coil under the glass heats the pan directly.',
+      w: 'One zone dead with a magnetic pan: zone coil or module, $345 to $525.',
+    },
+    touch: {
+      c: 'Controls · technician',
+      n: 'Touch controls',
+      b: 'Each zone is set by touch, not knobs.',
+      w: 'Wet or greasy glass confuses it; wipe it dry first.',
+    },
+    latch: {
+      c: 'Self-clean · technician',
+      n: 'Door lock',
+      b: 'Locks the door for self-clean.',
+      w: 'F90 to F94 or stuck locked: lock motor $440 to $640.',
+    },
+    broil: {
+      c: 'Oven · technician',
+      n: 'Broil element',
+      b: 'Top heat; it also helps preheat.',
+      w: 'Burned open: $245 to $360.',
+    },
+    sensor: {
+      c: 'Oven · technician',
+      n: 'Temperature sensor',
+      b: 'Tells the board how hot the oven is.',
+      w: 'F30 or F31, or runs hot or cold: $200 to $340.',
+    },
+    convfan: {
+      c: 'Convection · technician',
+      n: 'Convection fan',
+      b: 'Moves the heat for even baking and air fry.',
+      w: 'Grinds or stops: $285 to $440.',
+    },
+    bake: {
+      c: 'Oven · technician',
+      n: 'Hidden bake element',
+      b: 'Under the floor in an electric oven.',
+      w: 'The usual electric no-heat part: $245 to $360.',
+    },
+    gasket: {
+      c: 'Oven · you can check',
+      n: 'Door gasket',
+      b: 'Seals the heat in.',
+      w: 'Torn or flat: $195 to $340.',
+    },
+    hinge: {
+      c: 'Oven · technician',
+      n: 'Door hinges',
+      b: 'Carry the door and keep it tight.',
+      w: 'Door sags or won\'t close: $295 to $435 a pair.',
+    },
+    door: {
+      c: 'Oven',
+      n: 'Oven door',
+      b: 'Glass panes with air between them.',
+      w: 'Don\'t lean or stand on it.',
+    },
+    grates: {
+      c: 'Cooktop · you can check',
+      n: 'Grates',
+      b: 'Cast iron that holds the pans.',
+      w: 'Seat them flat.',
+    },
+    display: {
+      c: 'Controls',
+      n: 'Display',
+      b: 'Clock, oven settings and codes.',
+      w: 'A blank display with power on: board.',
+    },
+    burner: {
+      c: 'Cooktop · you can check',
+      n: 'Sealed burner',
+      b: 'Spreads the flame evenly.',
+      w: 'Clean the ports; cap $80 to $160.',
+    },
+    igniter: {
+      c: 'Cooktop · technician',
+      n: 'Surface igniter',
+      b: 'Sparks to light the burner.',
+      w: 'Clean or replace $145 to $220.',
+    },
+    cap: {
+      c: 'Cooktop · you can check',
+      n: 'Burner cap',
+      b: 'Sits on the burner head.',
+      w: 'Clicks, won\'t catch: reseat it.',
+    },
+    oval: {
+      c: 'Cooktop',
+      n: 'Center oval burner',
+      b: 'For a griddle.',
+      w: 'Same checks as the round burners.',
+    },
+    power: {
+      c: 'Cooktop · technician',
+      n: 'High-output burner',
+      b: 'The big front burner for fast boiling.',
+      w: 'Weak or yellow flame: ports or the orifice.',
+    },
+    knobs: {
+      c: 'Controls · you can check',
+      n: 'Knobs',
+      b: 'Each opens a burner valve and a spark switch.',
+      w: 'Clicks with the knob off: a wet or failed switch.',
+    },
+    board: {
+      c: 'Controls · technician',
+      n: 'Control board',
+      b: 'Runs the oven and its timing.',
+      w: 'The last check: $440 to $720.',
+    },
+    harness: {
+      c: 'Wiring · technician',
+      n: 'Wiring harness',
+      b: 'Connects the board, switches and igniters.',
+      w: 'A loose connector mimics a dead part.',
+    },
+    spark: {
+      c: 'Ignition · technician',
+      n: 'Spark module',
+      b: 'Sends the spark to every burner.',
+      w: 'No spark or nonstop clicking: $145 to $285.',
+    },
+    valve: {
+      c: 'Gas · technician',
+      n: 'Oven gas valve',
+      b: 'Opens only when the igniter is hot enough.',
+      w: 'Never take it apart: $280 to $440.',
+    },
+    glowbar: {
+      c: 'Gas oven · technician',
+      n: 'Oven igniter',
+      b: 'Glows next to the oven burner and opens the valve.',
+      w: 'The usual gas no-heat part: $240 to $340.',
+    },
+    ovburner: {
+      c: 'Gas oven',
+      n: 'Oven burner',
+      b: 'Under the oven floor.',
+      w: 'Lifts out for the igniter.',
+    },
+    regulator: {
+      c: 'Gas · technician',
+      n: 'Pressure regulator',
+      b: 'Holds the gas pressure steady.',
+      w: 'Leave it to a technician.',
+    },
+    gasline: {
+      c: 'Gas · you can check',
+      n: 'Gas supply',
+      b: 'Your shutoff is behind the range.',
+      w: 'Smell gas: leave, call the gas company from outside.',
+    },
+    cord: {
+      c: 'Power · you can check',
+      n: 'Power cord',
+      b: 'A gas range still needs 120 volts for the spark and igniter.',
+      w: 'Unplugged range: no spark, no oven.',
+    },
+  },
+  brew: [
+    {
+      t: `Induction: you touch a ${t('zone', 'zone')} on the ${t('touch', 'controls')} and the coil heats the pan itself.`,
+      sc: 'No magnetic pan, no heat.',
+      cool: ['zone', 'touch', 'glass'], view: 'induction',
+      s: 'The glass stays cooler than the pan.',
+    },
+    {
+      t: `The oven: the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements heat, the ${t('sensor', 'sensor')} reports back.`,
+      sc: 'A burned element stays cold.',
+      glow: ['bake', 'broil'], cool: ['sensor', 'gasket'], flows: ['fBake'], view: 'induction',
+      s: 'The board cycles them to hold temperature.',
+    },
+    {
+      t: `Convection and air fry: the ${t('convfan', 'fan')} moves the heat.`,
+      cool: ['convfan'], flows: ['fConv'], view: 'induction',
+      s: 'Uneven baking points here.',
+    },
+    {
+      t: `Gas: a ${t('knobs', 'knob')} opens a valve, the ${t('spark', 'spark module')} fires the ${t('igniter', 'igniter')}.`,
+      sc: 'A greasy igniter clicks without lighting.',
+      cool: ['knobs', 'igniter', 'burner', 'cap', 'power'], flows: ['fGas'], view: 'gas',
+      s: 'Clicking stops when it lights.',
+    },
+    {
+      t: `The gas oven: the ${t('glowbar', 'igniter')} glows until the ${t('valve', 'valve')} opens and the ${t('ovburner', 'burner')} lights.`,
+      sc: 'A weak igniter never opens it.',
+      glow: ['glowbar'], cool: ['valve', 'ovburner', 'regulator', 'gasline'], flows: ['fLine', 'fValve'], view: 'back',
+      s: 'The board times it all.',
+    },
+  ],
+  steam: [
+    {
+      t: `Gas: the ${t('glowbar', 'oven igniter')}.`,
+      glow: ['glowbar'], view: 'back',
+      s: '$240 to $340.',
+    },
+    {
+      t: `Electric: the ${t('bake', 'bake element')}.`,
+      glow: ['bake'], view: 'induction',
+      s: '$245 to $360.',
+    },
+    {
+      t: `Then the ${t('sensor', 'sensor')}.`,
+      glow: ['sensor'], view: 'induction',
+      s: '$200 to $340.',
+    },
+    {
+      t: `Last the ${t('board', 'control board')}.`,
+      glow: ['board'], view: 'back',
+      s: '$440 to $720.',
+    },
+  ],
+  done: {
+    brew: 'Zones, elements, fan, spark, oven igniter. Tap any part, or see the order we check a Frigidaire oven that won\'t heat.',
+    brewsc: 'That is a Frigidaire after years of daily cooking. Turn the mode off to compare.',
+    steam: 'Igniter or element first, then the sensor, then the board. If you smell gas, stop. Tap a symptom below.',
+  },
+  symptoms: {
+    label: 'FIG. 02 · Pick what your Frigidaire range is doing. Red is what we check first, blue is next.',
+    items: {
+      zone: {
+        t: 'Induction zone won\'t heat',
+        s: ['zone', 'touch'],
+        u: 'The zone coil or its module.',
+        c: 'Try a cast-iron pan: a magnet must stick to it.',
+      },
+      click: {
+        t: 'Burner clicks but won\'t light',
+        s: ['igniter', 'cap', 'burner'],
+        u: 'Cap, greasy igniter, then the spark module.',
+        c: 'Reseat the cap; let a wet burner dry.',
+      },
+      nonstop: {
+        t: 'Clicks with the knob off',
+        s: ['knobs', 'spark'],
+        u: 'A wet or failed spark switch.',
+        c: 'After a spill, let it dry for a day.',
+      },
+      gasoven: {
+        t: 'Gas oven won\'t heat',
+        s: ['glowbar', 'valve'],
+        u: 'A weak oven igniter.',
+        c: 'Look through the floor: glow, no flame?',
+      },
+      electric: {
+        t: 'Electric oven won\'t heat',
+        s: ['bake', 'board'],
+        u: 'Bake element, then the board.',
+        c: 'Check both halves of the breaker.',
+      },
+      temp: {
+        t: 'Runs hot or cold, F30 or F31',
+        s: ['sensor', 'gasket'],
+        u: 'A drifted sensor or a leaky gasket.',
+        c: 'Use an oven thermometer on the middle rack.',
+      },
+      uneven: {
+        t: 'Convection or air fry bakes unevenly',
+        s: ['convfan', 'bake'],
+        u: 'The convection fan motor.',
+        c: 'Listen for the fan on a convection setting.',
+      },
+      locked: {
+        t: 'Door stuck locked, F90 to F94',
+        s: ['latch'],
+        u: 'The lock motor or switch.',
+        c: 'Let it cool fully first.',
+      },
+    },
+  },
+};
