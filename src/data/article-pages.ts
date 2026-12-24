@@ -96,6 +96,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/kitchenaid-ice-maker-parts-diagram/',
   '/services/range-repair/lg-parts-diagram/',
   '/services/range-hood-repair/broan-parts-diagram/',
+  '/services/washer-repair/frigidaire-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
