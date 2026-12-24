@@ -86,6 +86,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/maytag-ice-maker-parts-diagram/',
   '/services/microwave-repair/samsung-parts-diagram/',
   '/services/range-repair/kenmore-parts-diagram/',
+  '/services/range-repair/samsung-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
