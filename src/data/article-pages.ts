@@ -84,6 +84,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/wall-oven-repair/frigidaire-parts-diagram/',
   '/services/wall-oven-repair/jennair-parts-diagram/',
   '/services/refrigerator-repair/maytag-ice-maker-parts-diagram/',
+  '/services/microwave-repair/samsung-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
