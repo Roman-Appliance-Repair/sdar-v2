@@ -44,6 +44,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/refrigerator-repair/lg-parts-diagram/',
   '/services/dryer-repair/ge-parts-diagram/',
   '/services/dryer-repair/frigidaire-parts-diagram/',
+  '/services/dryer-repair/electrolux-parts-diagram/',
   '/services/dryer-repair/lg-parts-diagram/',
   '/services/garbage-disposal-repair/parts-diagram/',
   '/services/range-repair/thermador-parts-diagram/',
