@@ -107,6 +107,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/ice-machines/scotsman-parts-diagram/',
   '/services/range-repair/ge-cafe-parts-diagram/',
   '/services/freezer-repair/whirlpool-parts-diagram/',
+  '/services/dryer-repair/hotpoint-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
