@@ -581,7 +581,8 @@ for (const file of SHEET_SOURCES) {
   // → 1159 /commercial/exhaust-hood-repair/parts-diagram/ interactive kitchen exhaust hood and roof fan cutaway (2026-12-25).
   // → 1160 /services/refrigerator-repair/jennair-parts-diagram/ interactive JennAir built-in side-by-side cutaway (2026-12-25).
   // → 1161 /services/wine-cooler-repair/sub-zero-parts-diagram/ interactive Sub-Zero IW wine column cutaway (2026-12-25).
-  check('dist contains the expected 1161 rendered pages', real.length === 1161, `found ${real.length}`);
+  // → 1162 /services/range-repair/kitchenaid-parts-diagram/ interactive KitchenAid gas slide-in range cutaway (2026-12-25).
+  check('dist contains the expected 1162 rendered pages', real.length === 1162, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
