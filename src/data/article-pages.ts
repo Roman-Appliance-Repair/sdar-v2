@@ -120,6 +120,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/outdoor/pizza-oven-repair/parts-diagram/',
   '/services/washer-repair/roper-parts-diagram/',
   '/services/refrigerator-repair/magic-chef-parts-diagram/',
+  '/commercial/cheesemelter-repair/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
