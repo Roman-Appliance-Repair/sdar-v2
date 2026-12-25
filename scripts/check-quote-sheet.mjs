@@ -574,7 +574,8 @@ for (const file of SHEET_SOURCES) {
   // → 1152 /services/wall-oven-repair/wolf-parts-diagram/ interactive Wolf wall oven cutaway (2026-12-25).
   // → 1153 /services/washer-repair/bosch-parts-diagram/ interactive Bosch compact washer cutaway (2026-12-25).
   // → 1154 /services/wall-oven-repair/miele-parts-diagram/ interactive Miele wall oven cutaway (2026-12-25).
-  check('dist contains the expected 1154 rendered pages', real.length === 1154, `found ${real.length}`);
+  // → 1155 /services/wall-oven-repair/thermador-parts-diagram/ interactive Thermador double wall oven cutaway (2026-12-25).
+  check('dist contains the expected 1155 rendered pages', real.length === 1155, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
