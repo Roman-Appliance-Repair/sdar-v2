@@ -1,0 +1,290 @@
+---
+import { CSLB_CREDENTIALS } from '../../../data/credentials-schema';
+// src/pages/services/dryer-repair/miele-parts-diagram.astro
+// Interactive guide to a Miele T1 heat-pump dryer. Supports /brands/miele-dryer-repair/ (miele dryer
+// repair 800/mo). Facts from the Miele dryer page; prices from our dryer pages (higher range where they differ).
+import Layout from '../../../layouts/Layout.astro';
+import ServiceHero from '../../../components/ServiceHero.astro';
+import CutawayDiagram from '../../../components/CutawayDiagram.astro';
+import { mieleDryer } from '../../../data/cutaways/miele-dryer';
+import { MAIN_PHONE, toE164 } from '../../../data/branches';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../../lib/build-location-array';
+
+const phone = MAIN_PHONE;
+const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
+const phoneHref = `tel:+1${phoneRaw}`;
+const canonical = "https://samedayappliance.repair/services/dryer-repair/miele-parts-diagram/";
+
+const title = "Miele Dryer Parts Diagram: T1 Heat-Pump Dryer";
+const description = "Tap any part of a Miele T1 heat-pump dryer: lint and plinth filters, heat exchanger, condensate pump, compressor, belt, and why it dries slowly. $89 diagnostic.";
+
+const faqs = [
+  {
+    q: "What are the parts of a Miele heat-pump dryer?",
+    a: "From the front: the door and drum, two lint filters in the door opening, the condensate container in the top drawer, and the plinth filter behind the flap at the bottom. Inside: a drive belt and a motor that also runs the fan, a heat exchanger in the base, a small compressor that runs the sealed heat-pump circuit, a condensate pump, and the control board."
+  },
+  {
+    q: "Why does my Miele dryer take so long to dry?",
+    a: "Almost always airflow. Lint builds up in the lint filters, the plinth filter behind the bottom flap, and past them on the heat exchanger, so drying slows a little every week. Clean both lint filters and rinse the plinth filter. A dryer in a closet with solid doors also dries slower because the heat pump needs room air. If it is still slow with clean filters, the heat exchanger needs cleaning with the panel off."
+  },
+  {
+    q: "What does 'Clean airways' mean on a Miele dryer?",
+    a: "The dryer sees restricted airflow. Clean the lint filters and the plinth filter first. If the message comes back with clean filters, lint has built up further in, around the heat exchanger, and that is a service job."
+  },
+  {
+    q: "Can the heat pump in a Miele dryer be repaired?",
+    a: "Yes, but it rarely fails, so our techs confirm it with temperature readings after the filters, the heat exchanger, the air around the machine and the water side have all been checked. A compressor replacement runs $685 to $985."
+  },
+  {
+    q: "What does Miele dryer repair cost?",
+    a: "Our diagnostic is $89, waived when you go ahead with the repair. Typical ranges: condensate pump $185 to $265, belt and idler $195 to $325, drum rollers $245 to $385, control board $345 to $525, motor $385 to $580, and the rare heat-pump compressor $685 to $985."
+  }
+];
+
+const schemaJsons = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": canonical + "#business",
+    "name": "Same Day Appliance Repair",
+    "url": canonical,
+    "telephone": toE164(phone),
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
+    ],
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "legalName": "HVAC 777 LLC",
+    "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ],
+    "location": BRANCH_LOCATIONS_GEO_NEUTRAL
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": canonical + "#service",
+    "serviceType": "Dryer Repair",
+    "name": "Miele Dryer Diagnosis and Repair",
+    "url": canonical,
+    "description": "Miele dryer diagnosis and repair across all seven Southern California counties: T1 heat-pump dryers and earlier vented and condenser models. Lint and plinth filters, heat exchangers, condensate pumps, belts, rollers, motors, control boards and heat-pump circuits. $89 residential diagnostic, applied toward repair.",
+    "provider": { "@id": canonical + "#business" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, applied toward repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://samedayappliance.repair/services/" },
+      { "@type": "ListItem", "position": 3, "name": "Dryer Repair", "item": "https://samedayappliance.repair/services/dryer-repair/" },
+      { "@type": "ListItem", "position": 4, "name": "Miele Dryer Parts Diagram", "item": canonical }
+    ]
+  }
+];
+---
+
+<Layout title={title} description={description}>
+<Fragment slot="head-scripts">
+  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
+</Fragment>
+<ServiceHero
+  section="services"
+  slug="dryer-repair/miele-parts-diagram"
+  eyebrow="Miele Dryers · Interactive Parts Diagram · Southern California"
+  title="Miele Dryer Parts Diagram"
+  subtitle="A Miele T1 heat-pump dryer as photo cutaways you can click: the door and bottom flap open, and the inside with the side panel off. Every part, and the order our techs check a dryer that takes longer every week."
+  heroImageTitle="Miele Dryer Parts Diagram"
+  imageAlt="Technician kneeling at a white heat-pump dryer, pulling the foam plinth filter out from behind the bottom flap"
+  showBranches={true}
+/>
+
+<!-- 01 SHORT ANSWER -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">01 · The short version</p>
+    <h2 class="section-title">A dryer with no vent and no heating element.</h2>
+    <p><strong>A Miele T1 heat-pump dryer moves the same air round a closed loop. The air leaves the drum through two lint filters in the door opening and a foam plinth filter behind the bottom flap, then passes a heat exchanger. A small sealed heat-pump circuit, run by its own compressor, cools that air so the moisture condenses out, then warms it again for the next pass. The water goes to the container in the top drawer or down a drain hose.</strong></p>
+    <p>That is why airflow decides everything on these dryers. The <a href="/services/washer-repair/miele-parts-diagram/">Miele washer</a> has its own guide. On a computer you see both pictures side by side; on a phone switch between them with the buttons above the picture.</p>
+  </div>
+</section>
+
+<!-- 02 CUTAWAY -->
+<section class="section section-cut">
+  <div class="container">
+    <p class="section-number">02 · The cutaway</p>
+    <h2 class="section-title">Miele dryer parts diagram, interactive.</h2>
+    <CutawayDiagram data={mieleDryer} />
+    <p class="cut-note">Both pictures were built for this guide, not taken from a Miele drawing. Where the compressor, the pump and the board sit changes between models; what each part does does not.</p>
+  </div>
+</section>
+
+<!-- 03 HOW TO READ -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">03 · How to read the cutaway</p>
+    <h2 class="section-title">Three ways to use it.</h2>
+    <p><strong>Tap a part.</strong> The card next to the steps says what it does, how it fails, and whether you can check it yourself or it needs a technician. Hover on a computer, tap on a phone.</p>
+    <p><strong>Run a load.</strong> Drum, filters, heat exchanger, container. The words in red are parts: hover one and a line points to it. Copper is the warm air loop, blue is the condensed water, the dotted line is where lint goes. Or press <em>Dries slowly</em> to walk the checks in the order our techs do them.</p>
+    <p><strong>Switch on years later.</strong> The same steps describe a dryer after years of loads, and two parts get a photo of good next to worn.</p>
+  </div>
+</section>
+
+<!-- 04 TABLE -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">04 · The symptoms</p>
+    <h2 class="section-title">What it does, and which part that points at.</h2>
+    <div class="table-wrap">
+      <table class="parts-table">
+        <thead><tr><th>What it does</th><th>Part on the diagram</th><th>Typical repair</th></tr></thead>
+        <tbody>
+          <tr><td>Longer cycles every week</td><td>Lint and plinth filters, heat exchanger</td><td>Clean first</td></tr>
+          <tr><td>"Clean airways" with clean filters</td><td>Heat exchanger</td><td>Cleaning with the panel off</td></tr>
+          <tr><td>Container message keeps coming</td><td>Container, condensate pump</td><td>Pump $185 to $265</td></tr>
+          <tr><td>Drum won't turn</td><td>Belt, motor</td><td>Belt and idler $195 to $325</td></tr>
+          <tr><td>Thumping</td><td>Drum rollers</td><td>$245 to $385</td></tr>
+          <tr><td>Runs, never warms</td><td>Heat-pump circuit, last</td><td>Compressor $685 to $985</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>More on <a href="/brands/miele-dryer-repair/">Miele dryer repair</a>.</p>
+  </div>
+</section>
+
+<!-- 05 AIRFLOW -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">05 · Airflow</p>
+    <h2 class="section-title">Three filters and a closet door.</h2>
+    <p>Lint that gets past the filters ends up on the fins of the heat exchanger, and nothing inside the dryer cleans it off. So the filters are the whole maintenance plan: the two lint filters after every load, the plinth filter every few weeks, rinsed and squeezed out.</p>
+    <p>A heat-pump dryer also warms the room it sits in. In a closet with solid doors and no gap for air, it runs longer and longer. Run a test load with the closet open before you call.</p>
+  </div>
+</section>
+
+<!-- 06 YEARS -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">06 · What years of loads look like</p>
+    <h2 class="section-title">Two places wear shows first.</h2>
+    <div class="cause-block">
+      <h3>The plinth filter</h3>
+      <p>Matted solid with lint until the air barely moves.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The heat exchanger</h3>
+      <p>A felt of lint across the fins, behind filters that looked clean.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SAFE CHECKS -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">07 · What you can check</p>
+    <h2 class="section-title">Before you call, and what to leave alone.</h2>
+    <p>Fair game: both lint filters, the plinth filter, the condensate container seated and empty, the drain hose not kinked on plumbed installs, the closet door open for a test, the breaker, and writing down the message on the display.</p>
+    <p class="callout"><strong>Unplug the dryer before taking off any panel.</strong> The heat-pump circuit is sealed and holds refrigerant; the heat exchanger, pump, motor and board are technician work.</p>
+  </div>
+</section>
+
+<!-- 08 TYPICAL CALL -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">08 · A typical call</p>
+    <h2 class="section-title">"Towels used to take an hour. Now it's three."</h2>
+    <p>A T1 stacked on a W1 in a Brentwood laundry closet. The owner cleaned the door filters after every load, but the plinth filter had never come out, and behind it the heat exchanger was felted over. Our tech cleaned the exchanger with the panel off, washed the plinth filter, and timed a load of towels before leaving.</p>
+    <p>No parts needed. If the heat pump had been weak, you would have had the price first.</p>
+  </div>
+</section>
+
+<!-- 09 WHEN TO CALL -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">09 · When the diagram is not enough</p>
+    <h2 class="section-title">Where your checks stop.</h2>
+    <p>The filters, the container, the hose and the closet door are yours. Stop at the panels.</p>
+    <p>That is where our techs come in. <strong>$89 diagnostic, waived with the repair.</strong> Same-day across Southern California in most cases. More on <a href="/brands/miele-dryer-repair/">Miele dryer repair</a>, <a href="/brands/miele-washer-repair/">Miele washer repair</a>, <a href="/brands/miele/">all Miele repair</a> or <a href="/services/dryer-repair/">dryer repair</a>. <a href="/book/">Book online</a> or call {phone}.</p>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">10 · FAQ</p>
+    <h2 class="section-title">Miele dryer parts: common questions.</h2>
+    <div class="faq-list">
+      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+    </div>
+  </div>
+</section>
+
+<!-- 11 BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2>Found the part but not the fix? Call us.</h2>
+    <p>$89 diagnostic, waived with repair. Same-day across Southern California. Phones answered 24/7.</p>
+    <div class="cta-row">
+      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
+      <a href="/book/" class="btn-secondary">Book Online</a>
+    </div>
+  </div>
+</section>
+</Layout>
+
+<style>
+/* Three views: one row on wide screens, sized so the three pictures come out about the same height. */
+@media (min-width: 761px) { :global(.cut.multi.mdr .scenes) { grid-template-columns: .98fr .85fr; } }
+
+  .section { padding: 64px 24px; }
+  .section-gray { background: var(--gray); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .container.narrow { max-width: 820px; }
+  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  h2.section-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 16px; line-height: 1.2; color: var(--text); letter-spacing: -0.01em; }
+  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
+  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .section a:hover { text-decoration: underline; }
+  .cause-block { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+  .cause-block h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
+  .cause-block p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
+  .diag-list { padding-left: 22px; margin: 14px 0; }
+  .diag-list li { font-size: 0.98rem; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+  .diag-list strong { color: var(--text); font-weight: 700; }
+  .callout { background: #fff5f7; border: 1px solid #e8a0a0; border-radius: 8px; padding: 16px 20px; font-size: 0.96rem; }
+  .faq-list { margin-top: 24px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 16px 22px; margin-bottom: 10px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 0.98rem; color: var(--text); list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
+  .faq-item[open] summary::before { content: "− "; }
+  .faq-item p { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin: 12px 0 0; }
+  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
+  .bottom-cta h2 { color: #fff; margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .bottom-cta p { color: #aaa; margin: 0 0 28px; font-size: 1.02rem; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 5px; font-weight: 700; text-decoration: none; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 28px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.35); font-weight: 600; text-decoration: none; }
+  .section-cut { padding-left: 16px; padding-right: 16px; }
+  @media (max-width: 767.98px) { .section-cut .container { padding: 0; } }
+  .cut-note { font-size: 0.88rem !important; color: #6b6b6b !important; margin-top: 8px !important; }
+  .table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+  .parts-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; }
+  .parts-table th, .parts-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .parts-table th { background: var(--gray); font-weight: 800; }
+  .parts-table td:first-child { font-weight: 800; white-space: nowrap; color: var(--red); }
+</style>
