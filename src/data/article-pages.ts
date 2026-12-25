@@ -143,6 +143,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/oven-repair/convection-oven-parts-diagram/',
   '/commercial/exhaust-hood-repair/parts-diagram/',
   '/services/refrigerator-repair/jennair-parts-diagram/',
+  '/services/wine-cooler-repair/sub-zero-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
