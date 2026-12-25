@@ -578,7 +578,8 @@ for (const file of SHEET_SOURCES) {
   // → 1156 /services/refrigerator-repair/electrolux-parts-diagram/ interactive Electrolux French door cutaway (2026-12-25).
   // → 1157 /services/refrigerator-repair/haier-parts-diagram/ interactive Haier compact top-freezer cutaway (2026-12-25).
   // → 1158 /commercial/oven-repair/convection-oven-parts-diagram/ interactive commercial convection oven cutaway (2026-12-25).
-  check('dist contains the expected 1158 rendered pages', real.length === 1158, `found ${real.length}`);
+  // → 1159 /commercial/exhaust-hood-repair/parts-diagram/ interactive kitchen exhaust hood and roof fan cutaway (2026-12-25).
+  check('dist contains the expected 1159 rendered pages', real.length === 1159, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
