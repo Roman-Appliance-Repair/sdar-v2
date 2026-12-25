@@ -90,6 +90,8 @@ const RESIDENTIAL_SERVICE_APPLIANCE: Record<string, string> = {
   'range-hood-repair': 'range_hood',
   'microwave-repair': 'microwave',
   'wine-cooler-repair': 'wine_cooler',
+  // A cellar cooling unit takes the same tile: same symptoms, residential diagnostic on the page.
+  'wine-cellar-cooling-repair': 'wine_cooler',
   'ice-maker-repair': 'ice_maker',
   'garbage-disposal-repair': 'garbage_disposal',
   'trash-compactor-repair': 'trash_compactor',
