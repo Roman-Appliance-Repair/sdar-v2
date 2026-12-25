@@ -57,7 +57,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     climateNote: "Mediterranean climate across the basin. Hancock Park and west side see marine layer; eastside and downtown run hotter summer temperatures.",
     waterNote: "LADWP serves most of LA with moderately hard water (12-18 grains per gallon). Scaling on water-heated appliances year 3-5 without descaling PM.",
     homeStock: "Full spectrum: pre-war estates in Hancock Park, mid-century in Silver Lake and Los Feliz, condos and apartments downtown, single-family across the basin. Brand mix correlates to neighborhood.",
-    serviceContext: "Same-day dispatch from Wilshire Blvd HQ. We service all 87 neighborhoods + cities across LA County.",
+    serviceContext: "Same-day dispatch from our Los Angeles branch. We cover neighborhoods and cities across Los Angeles County.",
     branchSlug: 'los-angeles'
   },
   'pasadena': {
@@ -132,7 +132,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     climateNote: "Mediterranean San Fernando Valley climate; runs 5-10°F warmer than westside LA in summer. Refrigerator condenser stress moderate. Less marine layer than coastal LA.",
     waterNote: "Burbank Water and Power; moderately hard water similar to LADWP (12-18 grains per gallon). Scaling on dishwashers and washers at year 3-5 without descaling PM.",
     homeStock: "Mix: 1920s-1940s craftsman + Spanish revival in older neighborhoods (Magnolia Park, Toluca Lake-adjacent), 1970s-2000s tract single-family in Burbank Hills, condos near Media District. Brand mix correlates to neighborhood.",
-    serviceContext: "Dispatched from our Los Angeles branch (Wilshire HQ). Burbank's Hollywood-adjacent industry plus residential mix produces high service-call volume — 15,516 imp/mo GSC top priority for our Southern California coverage.",
+    serviceContext: "Dispatched from our Los Angeles branch. Burbank's Hollywood-adjacent industry plus residential mix produces high service-call volume.",
     branchSlug: 'los-angeles'
   },
   'glendale': {
@@ -159,7 +159,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     climateNote: "Coastal South Bay climate, ocean-moderated summers, mild winters. Marine layer common spring + summer. Salt-air corrosion factor on refrigerator coils similar to Santa Monica but less pronounced inland of the harbor.",
     waterNote: "Long Beach Water Department; moderately hard water. Scaling patterns comparable to LADWP areas.",
     homeStock: "Spanish + craftsman in Belmont Shore, Bixby Knolls, California Heights; mid-century + 1970s tracts in East Side; condos in Downtown. Mid-tier brand mix predominant; premium pockets in Naples Island canal homes.",
-    serviceContext: "Dispatched from our Los Angeles branch. Long Beach is our southernmost LA County coverage from the Wilshire HQ; same-day service across the city from Belmont Shore to Bixby Knolls.",
+    serviceContext: "Dispatched from our Los Angeles branch. Long Beach is the southern end of our Los Angeles County coverage; same-day service across the city from Belmont Shore to Bixby Knolls.",
     branchSlug: 'los-angeles'
   },
   'anaheim': {
