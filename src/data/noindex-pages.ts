@@ -452,6 +452,7 @@ export const NOINDEX_PAGES = new Set<string>([
   '/outdoor/pizza-oven-repair/brands/ooni/',
   '/outdoor/smoker-repair/',
   '/outdoor/smoker-repair/brands/',
+  '/outdoor/smoker-repair/brands/big-green-egg/', // owner 2026-12-25: smokers not serviced, hide all
   '/outdoor/smoker-repair/brands/kamado-joe/',
   '/outdoor/smoker-repair/brands/primo/',
   '/outdoor/wine-cellar-repair/',
