@@ -1,0 +1,294 @@
+---
+// src/pages/commercial/slicer-repair/parts-diagram.astro
+// Interactive guide to a commercial gravity-feed meat slicer. Supports /commercial/slicer-repair/ (slicer
+// repair 150/mo, commercial slicer repair 100, meat slicer repair 90). Prices from the slicer hub table;
+// $120 commercial diagnostic.
+import { CSLB_CREDENTIALS } from '../../../data/credentials-schema';
+import Layout from '../../../layouts/Layout.astro';
+import CommercialHero from '../../../components/CommercialHero.astro';
+import CutawayDiagram from '../../../components/CutawayDiagram.astro';
+import { slicer } from '../../../data/cutaways/slicer';
+import { MAIN_PHONE, toE164 } from '../../../data/branches';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../../lib/build-location-array';
+
+const phone = MAIN_PHONE;
+const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
+const phoneHref = `tel:+1${phoneRaw}`;
+const canonical = "https://samedayappliance.repair/commercial/slicer-repair/parts-diagram/";
+
+const title = "Meat Slicer Parts Diagram: Commercial Deli Slicer";
+const description = "Tap any part of a commercial meat slicer: blade, sharpener, gauge plate, carriage, motor, drive belt. Why it won't start or cuts ragged. $120 diagnostic.";
+
+const faqs = [
+  {
+    q: "What are the parts of a commercial meat slicer?",
+    a: "On the outside: the round blade inside its ring guard, the gauge plate that sets thickness, the thickness knob, the product tray and meat grip on the carriage arm, the sharpener, and the switch. Inside the base: the motor, its start capacitor, the switch box and interlock wiring, a drive pulley and belt (on belt-drive models) to the blade hub, and the slide rod the carriage rides on. Gear-drive models replace the belt with a gear set."
+  },
+  {
+    q: "Why won't my slicer turn on?",
+    a: "Most often a safety interlock: the slicer won't run unless the blade guard, the tray and the knob are seated where they belong. After that, the switch, the wiring in the switch box, or the motor. Check the plug, the breaker and every guard first. An interlock replacement runs $260 to $440."
+  },
+  {
+    q: "Why does my slicer hum but not spin?",
+    a: "Usually a weak start capacitor, $80 to $180 to replace, or a motor bearing that has seized. Turn it off and don't try to spin the blade by hand. A motor replacement runs $580 to $980."
+  },
+  {
+    q: "When does a slicer blade need replacing instead of sharpening?",
+    a: "Every sharpening takes a little off. Once the blade has worn too far from the ring guard for the sharpener to reach it properly, or it is nicked or cracked, it needs replacing: $380 to $720. A worn sharpener stone, $140 to $240, is a cheaper fix when the blade itself is still fine."
+  },
+  {
+    q: "What does commercial slicer repair cost?",
+    a: "Our commercial diagnostic is $120, waived when you approve the repair. Typical ranges: capacitor $80 to $180, sharpener stone $140 to $240, drive belt $180 to $320, blade guard $220 to $380, interlock $260 to $440, blade $380 to $720, carriage rebuild $440 to $720, motor $580 to $980."
+  }
+];
+
+const schemaJsons = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": canonical + "#business",
+    "name": "Same Day Appliance Repair",
+    "url": canonical,
+    "telephone": toE164(phone),
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
+    ],
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "legalName": "HVAC 777 LLC",
+    "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ],
+    "location": BRANCH_LOCATIONS_GEO_NEUTRAL
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": canonical + "#service",
+    "serviceType": "Commercial Slicer Repair",
+    "name": "Commercial Slicer Diagnosis and Repair",
+    "url": canonical,
+    "description": "Commercial meat slicer diagnosis and repair across all seven Southern California counties: gravity-feed and automatic slicers from Hobart, Globe, Bizerba, Berkel and others. Blades and sharpeners, gauge plates, carriages and slide rods, motors and capacitors, drive belts and hub bearings, switches and safety interlocks. $120 commercial diagnostic, waived with repair.",
+    "provider": { "@id": canonical + "#business" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "120.00", "priceCurrency": "USD", "description": "Commercial diagnostic fee, applied toward repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Commercial", "item": "https://samedayappliance.repair/commercial/" },
+      { "@type": "ListItem", "position": 3, "name": "Slicer Repair", "item": "https://samedayappliance.repair/commercial/slicer-repair/" },
+      { "@type": "ListItem", "position": 4, "name": "Slicer Parts Diagram", "item": canonical }
+    ]
+  }
+];
+---
+
+<Layout title={title} description={description}>
+
+<Fragment slot="head-scripts">
+  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
+</Fragment>
+
+<CommercialHero
+  slug="slicer-repair/parts-diagram"
+  eyebrow="Commercial Slicers · Interactive Parts Diagram · Southern California"
+  title="Meat Slicer Parts Diagram"
+  subtitle="A belt-drive gravity slicer, on the counter and with the base opened, as photo cutaways you can click. Every part, and the order our techs check one that won't start or cuts ragged."
+  heroImageTitle="Meat Slicer Parts Diagram"
+  imageAlt="Technician in cut-resistant gloves inspecting a commercial meat slicer on a stainless deli counter"
+  showBranches={true}
+/>
+
+<!-- 01 SHORT ANSWER -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">01 · The short version</p>
+    <h2 class="section-title">How a meat slicer works, in one paragraph.</h2>
+    <p><strong>Press the switch and, as long as every guard and the tray are in place, power goes through the interlocks to the motor. A capacitor gives it a starting kick, and a belt (or gears) carries the motor's turn up to the blade hub. The blade spins at a steady speed inside its ring guard. The thickness knob moves the gauge plate back from the edge; that gap is the slice. The product sits on the tray under the meat grip, and the carriage rides a slide rod to carry it past the edge, one stroke per slice.</strong></p>
+    <p>Our techs work on Hobart, Globe, Bizerba, Berkel and other gravity and automatic slicers. Slicers are where kitchens get hurt, so guards and interlocks are never optional. On a computer you see the slicer and its base next to each other; on a phone switch between them with the buttons above the picture.</p>
+  </div>
+</section>
+
+<!-- 02 CUTAWAY -->
+<section class="section section-cut">
+  <div class="container">
+    <p class="section-number">02 · The cutaway</p>
+    <h2 class="section-title">Meat slicer parts diagram, interactive.</h2>
+    <CutawayDiagram data={slicer} />
+    <p class="cut-note">Both pictures were built for this guide, not taken from a factory drawing. Belt versus gear drive, blade size and automatic carriages change between models; what each part does stays the same.</p>
+  </div>
+</section>
+
+<!-- 03 HOW TO READ -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">03 · How to read the cutaway</p>
+    <h2 class="section-title">Three ways to use it.</h2>
+    <p><strong>Tap a part.</strong> The card next to the steps says what it does, how it fails, and whether your staff can check it or it needs a technician. Hover on a computer, tap on a phone.</p>
+    <p><strong>Slice.</strong> Switch, motor, belt, blade, gauge, carriage. The words in red are parts: hover one and a line points to it. Blue is power and product, copper is the drive. On a phone the picture switches as the steps go.</p>
+    <p><strong>Switch on years later.</strong> The same steps describe a slicer after years behind a deli counter, and three parts get a photo of good next to years later.</p>
+  </div>
+</section>
+
+<!-- 04 READ IT -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">04 · Read the slicer</p>
+    <h2 class="section-title">What it does, and where that points.</h2>
+    <div class="table-wrap">
+      <table class="parts-table">
+        <thead><tr><th>You notice</th><th>Usually means</th><th>Part on the diagram</th></tr></thead>
+        <tbody>
+          <tr><td>Nothing at all</td><td>Interlock open or switch</td><td>On-off switch, switch box</td></tr>
+          <tr><td>Hums, no spin</td><td>Capacitor or seized bearing</td><td>Capacitor, motor</td></tr>
+          <tr><td>Slows in the meat, squeals</td><td>Belt slipping</td><td>Drive belt, pulley</td></tr>
+          <tr><td>Ragged, torn slices</td><td>Dull edge or worn stones</td><td>Blade, sharpener</td></tr>
+          <tr><td>Uneven thickness</td><td>Gauge or carriage play</td><td>Gauge plate, knob, carriage arm</td></tr>
+          <tr><td>Grinding or wobble</td><td>Hub bearing wear</td><td>Blade hub and bearing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SHARPEN -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">05 · Sharpening, done right</p>
+    <h2 class="section-title">A dull blade is the dangerous one.</h2>
+    <p>A dull edge makes the cook push harder on the carriage, and that's when hands slip. Sharpen on the schedule printed on the slicer, with the blade clean and dry and the stones free of grease, then clean the sharpener before putting it back.</p>
+    <p>Every sharpening takes a little steel off. When the gap between edge and ring guard grows too wide, or the stones stop putting an edge on, that's the time for a new blade or new stones, not more sharpening.</p>
+  </div>
+</section>
+
+<!-- 06 WEAR -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">06 · What years behind the counter look like</p>
+    <h2 class="section-title">Three places trouble builds up.</h2>
+    <div class="cause-block">
+      <h3>The blade</h3>
+      <p>Sharpened smaller and smaller, nicked by bones or a dropped tool.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The drive belt</h3>
+      <p>Stretches, glazes and cracks, and the blade starts to slow in dense product.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The slide rod</h3>
+      <p>Meat and cheese residue dries on it, and the carriage drags.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 STAFF CHECKS -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">07 · What staff can check</p>
+    <h2 class="section-title">Before you call, and what to leave alone.</h2>
+    <p>Fair game: the plug and breaker, every guard and the tray seated, sharpening per the label, cleaning the slide rod and oiling it lightly with food-safe oil, and checking the product is tight under the grip.</p>
+    <p class="callout"><strong>Unplug before cleaning, and close the gauge plate fully over the edge first.</strong> Never run a slicer with a guard removed or an interlock bypassed. Motor, belt, hub, switch box and interlock work is technician work.</p>
+  </div>
+</section>
+
+<!-- 08 TYPICAL CALL -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">08 · A typical call</p>
+    <h2 class="section-title">"It slows right down when we slice the provolone."</h2>
+    <p>A belt-drive slicer in a busy sandwich shop. Our tech opens the base: the belt is glazed and stretched, slipping on the drive pulley whenever dense cheese loads the blade. New belt, pulley set screw tightened, hub bearing checked for play, slide rod cleaned and oiled, interlocks tested before handing it back.</p>
+    <p>Full speed through a whole wheel of provolone. If the hub bearing had been worn, you would have had the price first.</p>
+  </div>
+</section>
+
+<!-- 09 WHEN TO CALL -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">09 · When the diagram is not enough</p>
+    <h2 class="section-title">Where staff checks stop.</h2>
+    <p>Plug, guards, sharpening and the slide rod are yours. Stop at the base cover.</p>
+    <p>That is where our techs come in. <strong>$120 commercial diagnostic, waived with the repair.</strong> Same-day across Southern California in most cases. More on <a href="/commercial/slicer-repair/">commercial slicer repair</a>, <a href="/commercial/slicer-repair/motor-not-running/">a slicer motor that won't run</a>, <a href="/commercial/slicer-repair/blade-issues/">blade problems</a> and <a href="/commercial/slicer-repair/safety-interlock-issues/">safety interlocks</a>. <a href="/book/">Book online</a> or call {phone}.</p>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">10 · FAQ</p>
+    <h2 class="section-title">Meat slicer parts: common questions.</h2>
+    <div class="faq-list">
+      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+    </div>
+  </div>
+</section>
+
+<!-- 11 BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2>Found the part but not the fix? Call us.</h2>
+    <p>$120 commercial diagnostic, waived with repair. Same-day across Southern California. Phones answered 24/7.</p>
+    <div class="cta-row">
+      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
+      <a href="/book/" class="btn-secondary">Book Online</a>
+    </div>
+  </div>
+</section>
+
+</Layout>
+
+<style>
+  .section { padding: 64px 24px; }
+  .section-gray { background: var(--gray); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .container.narrow { max-width: 820px; }
+  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  h2.section-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 16px; line-height: 1.2; color: var(--text); letter-spacing: -0.01em; }
+  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
+  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .section a:hover { text-decoration: underline; }
+  .cause-block { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+  .cause-block h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
+  .cause-block p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
+  .diag-list { padding-left: 22px; margin: 14px 0; }
+  .diag-list li { font-size: 0.98rem; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+  .diag-list strong { color: var(--text); font-weight: 700; }
+  .callout { background: #fff5f7; border: 1px solid #e8a0a0; border-radius: 8px; padding: 16px 20px; font-size: 0.96rem; }
+  .faq-list { margin-top: 24px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 16px 22px; margin-bottom: 10px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 0.98rem; color: var(--text); list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
+  .faq-item[open] summary::before { content: "− "; }
+  .faq-item p { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin: 12px 0 0; }
+  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
+  .bottom-cta h2 { color: #fff; margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .bottom-cta p { color: #aaa; margin: 0 0 28px; font-size: 1.02rem; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 5px; font-weight: 700; text-decoration: none; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 28px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.35); font-weight: 600; text-decoration: none; }
+  .section-cut { padding-left: 16px; padding-right: 16px; }
+  @media (max-width: 767.98px) { .section-cut .container { padding: 0; } }
+  @media (min-width: 761px) { :global(.cut.multi.slc .scenes) { grid-template-columns: 1.21fr 1.35fr; } }
+  .cut-note { font-size: 0.88rem !important; color: #6b6b6b !important; margin-top: 8px !important; }
+  .table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+  .parts-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; }
+  .parts-table th, .parts-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .parts-table th { background: var(--gray); font-weight: 800; }
+  .parts-table td:first-child { font-weight: 800; color: var(--red); }
+</style>

@@ -28,12 +28,12 @@ export const gasFryer: CutawayData = {
         { id: 'fFlue', cls: 'vent', href: 'pFlue' },
       ],
       shapes: [
+        '<polygon data-part="pot" points="96,600 470,252 880,340 720,780 96,640"/>',
+        '<polygon data-part="baskets" points="0,50 390,50 390,356 0,356"/>',
         '<polygon data-part="tubes" points="372,440 545,420 745,470 640,700 488,660 372,620"/>',
         '<polygon data-part="probe" points="660,398 730,398 730,440 612,636 592,624 680,440"/>',
         '<polygon data-part="hilimit" points="596,388 642,388 642,470 596,470"/>',
-        '<polygon data-part="pot" points="96,600 470,252 880,340 720,780 96,640"/>',
         '<polygon data-part="flue" points="600,140 746,140 746,356 600,356"/>',
-        '<polygon data-part="baskets" points="0,50 390,50 390,356 0,356"/>',
         '<polygon data-part="dial" points="404,866 532,866 532,978 404,978"/>',
       ].join('\n'),
       anchor: {
