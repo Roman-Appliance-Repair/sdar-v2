@@ -585,7 +585,8 @@ for (const file of SHEET_SOURCES) {
   // → 1163 /services/refrigerator-repair/ge-monogram-parts-diagram/ interactive GE Monogram built-in fridge cutaway (2026-12-25).
   // → 1164 /services/ice-maker-repair/sub-zero-parts-diagram/ interactive Sub-Zero undercounter ice maker cutaway (2026-12-25).
   // → 1165 /services/refrigerator-repair/miele-parts-diagram/ interactive Miele column refrigerator cutaway (2026-12-25).
-  check('dist contains the expected 1165 rendered pages', real.length === 1165, `found ${real.length}`);
+  // → 1166 /services/microwave-repair/kitchenaid-parts-diagram/ interactive KitchenAid OTR convection microwave cutaway (2026-12-25).
+  check('dist contains the expected 1166 rendered pages', real.length === 1166, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
