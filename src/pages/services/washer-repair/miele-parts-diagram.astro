@@ -1,0 +1,290 @@
+---
+import { CSLB_CREDENTIALS } from '../../../data/credentials-schema';
+// src/pages/services/washer-repair/miele-parts-diagram.astro
+// Interactive guide to a Miele W1 front-load washer. Supports /brands/miele-washer-repair/ (miele washer
+// repair 1300/mo). Prices from our washer pages (higher range where pages differ).
+import Layout from '../../../layouts/Layout.astro';
+import ServiceHero from '../../../components/ServiceHero.astro';
+import CutawayDiagram from '../../../components/CutawayDiagram.astro';
+import { mieleWasher } from '../../../data/cutaways/miele-washer';
+import { MAIN_PHONE, toE164 } from '../../../data/branches';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../../lib/build-location-array';
+
+const phone = MAIN_PHONE;
+const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
+const phoneHref = `tel:+1${phoneRaw}`;
+const canonical = "https://samedayappliance.repair/services/washer-repair/miele-parts-diagram/";
+
+const title = "Miele Washer Parts Diagram: W1 Front-Loader";
+const description = "Tap any part of a Miele W1 washer: drain filter, pump, door lock, TwinDos, heater, motor, bearings, and why it won't drain or spin. $89 diagnostic.";
+
+const faqs = [
+  {
+    q: "What are the parts of a Miele washer?",
+    a: "From the front: the door and its rubber gasket, the honeycomb-pattern drum, the detergent drawer with the TwinDos cartridges on models that have it, the dial and display, the door lock beside the opening, and the drain filter behind the flap at the bottom right. Inside: the outer tub hanging on springs and dampers, the inlet valves at the back, the control board on top, the heating element at the bottom of the tub, the drive motor, and the drain pump."
+  },
+  {
+    q: "Why won't my Miele washer drain?",
+    a: "Most often the drain filter behind the flap at the bottom right is packed with lint, coins or a hair tie. Put towels down, unscrew it slowly and clean it. If the filter is clear and the washer hums without draining, the drain pump has usually failed, $380 to $540."
+  },
+  {
+    q: "Why won't my Miele washer spin?",
+    a: "A single heavy item, like a bath mat, can't be balanced, so the washer won't spin fast to protect itself; add a couple of towels. A washer that drains slowly won't spin either. After those, the motor or its drive, $385 to $620."
+  },
+  {
+    q: "Why is TwinDos not dosing?",
+    a: "Usually the cartridge: detergent in a half-used cartridge thickens and won't pump. Reseat the cartridges and check the fill level. If fresh cartridges still don't dose, the dosing pumps or lines need cleaning or replacing."
+  },
+  {
+    q: "What does Miele washer repair cost?",
+    a: "Our diagnostic is $89, waived when you go ahead with the repair. Typical ranges: door lock $260 to $440, inlet valve $260 to $380, heating element $260 to $460, drain pump $380 to $540, motor $385 to $620, control board $580 to $880, and drum bearings $880 to $1,280."
+  }
+];
+
+const schemaJsons = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": canonical + "#business",
+    "name": "Same Day Appliance Repair",
+    "url": canonical,
+    "telephone": toE164(phone),
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
+    ],
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "legalName": "HVAC 777 LLC",
+    "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ],
+    "location": BRANCH_LOCATIONS_GEO_NEUTRAL
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": canonical + "#service",
+    "serviceType": "Washer Repair",
+    "name": "Miele Washer Diagnosis and Repair",
+    "url": canonical,
+    "description": "Miele washer diagnosis and repair across all seven Southern California counties: W1 front-loaders with and without TwinDos. Drain filters and pumps, door locks, inlet valves, heating elements, motors, bearings and control boards. $89 residential diagnostic, applied toward repair.",
+    "provider": { "@id": canonical + "#business" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, applied toward repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://samedayappliance.repair/services/" },
+      { "@type": "ListItem", "position": 3, "name": "Washer Repair", "item": "https://samedayappliance.repair/services/washer-repair/" },
+      { "@type": "ListItem", "position": 4, "name": "Miele Washer Parts Diagram", "item": canonical }
+    ]
+  }
+];
+---
+
+<Layout title={title} description={description}>
+<Fragment slot="head-scripts">
+  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
+</Fragment>
+<ServiceHero
+  section="services"
+  slug="washer-repair/miele-parts-diagram"
+  eyebrow="Miele Washers · Interactive Parts Diagram · Southern California"
+  title="Miele Washer Parts Diagram"
+  subtitle="A Miele W1 front-loader as photo cutaways you can click: the door open, and the inside with the top and back off. Every part, and the order our techs check a washer that won't drain or spin."
+  heroImageTitle="Miele Washer Parts Diagram"
+  imageAlt="Technician kneeling at a white front-loading washer, unscrewing the drain filter with a towel on the floor"
+  showBranches={true}
+/>
+
+<!-- 01 SHORT ANSWER -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">01 · The short version</p>
+    <h2 class="section-title">How a Miele washes, in one paragraph.</h2>
+    <p><strong>The door locks, the inlet valves let water in, and on TwinDos models the drawer doses detergent from its two cartridges. A heating element at the bottom of the tub warms the water, and the motor turns the honeycomb drum inside the outer tub, which hangs on springs and dampers. At the end the drain pump empties the tub through the filter behind the flap at the bottom, and the drum spins fast to wring the clothes out.</strong></p>
+    <p>The pictures show a typical W1 front-loader with TwinDos. The <a href="/services/dishwasher-repair/miele-parts-diagram/">Miele dishwasher</a> has its own guide. On a computer you see both pictures side by side; on a phone switch between them with the buttons above the picture.</p>
+  </div>
+</section>
+
+<!-- 02 CUTAWAY -->
+<section class="section section-cut">
+  <div class="container">
+    <p class="section-number">02 · The cutaway</p>
+    <h2 class="section-title">Miele washer parts diagram, interactive.</h2>
+    <CutawayDiagram data={mieleWasher} />
+    <p class="cut-note">Both pictures were built for this guide, not taken from a Miele drawing. Where the board, the motor and the pump sit changes between models; what each part does does not.</p>
+  </div>
+</section>
+
+<!-- 03 HOW TO READ -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">03 · How to read the cutaway</p>
+    <h2 class="section-title">Three ways to use it.</h2>
+    <p><strong>Tap a part.</strong> The card next to the steps says what it does, how it fails, and whether you can check it yourself or it needs a technician. Hover on a computer, tap on a phone.</p>
+    <p><strong>Run a wash.</strong> Lock, fill, dose, heat, wash, drain. The words in red are parts: hover one and a line points to it. Blue is water coming in, the dotted line is the drain. Or press <em>Won't drain or spin</em> to walk the checks in the order our techs do them.</p>
+    <p><strong>Switch on years later.</strong> The same steps describe a washer after years of loads, and two parts get a photo of good next to worn.</p>
+  </div>
+</section>
+
+<!-- 04 TABLE -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">04 · The symptoms</p>
+    <h2 class="section-title">What it does, and which part that points at.</h2>
+    <div class="table-wrap">
+      <table class="parts-table">
+        <thead><tr><th>What it does</th><th>Part on the diagram</th><th>Typical repair</th></tr></thead>
+        <tbody>
+          <tr><td>Water left in the drum</td><td>Drain filter, then pump</td><td>Clean the filter; pump $380 to $540</td></tr>
+          <tr><td>Won't spin</td><td>Load balance, motor</td><td>Motor $385 to $620</td></tr>
+          <tr><td>Won't start or door won't lock</td><td>Door lock</td><td>$260 to $440</td></tr>
+          <tr><td>Won't fill</td><td>Inlet valves</td><td>$260 to $380</td></tr>
+          <tr><td>Washes cold</td><td>Heating element</td><td>$260 to $460</td></tr>
+          <tr><td>Roars on spin</td><td>Drum bearings</td><td>$880 to $1,280</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>More on <a href="/brands/miele-washer-repair/">Miele washer repair</a>, and for any brand a washer that is <a href="/services/washer-repair/not-draining/">not draining</a>.</p>
+  </div>
+</section>
+
+<!-- 05 FILTER -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">05 · The drain filter</p>
+    <h2 class="section-title">The two-minute check that saves most drain calls.</h2>
+    <p>A Miele catches what falls out of pockets in a filter just ahead of the pump, behind the flap at the bottom right. When it packs up, the washer stops with water in the drum and a drain message. A coin that gets past it can jam the pump.</p>
+    <p>Put down towels and a shallow pan, because the water in the drum comes out here. Unscrew the filter slowly, clean it, check the opening for anything stuck, and screw it back in firmly so it doesn't leak.</p>
+  </div>
+</section>
+
+<!-- 06 YEARS -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">06 · What years of washing look like</p>
+    <h2 class="section-title">Two places wear shows first.</h2>
+    <div class="cause-block">
+      <h3>The drain filter</h3>
+      <p>Lint, hair, coins and hair ties until the water stops moving.</p>
+    </div>
+    <div class="cause-block">
+      <h3>The door gasket</h3>
+      <p>Mold and soap scum in the fold, then a tear and a leak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SAFE CHECKS -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">07 · What you can check</p>
+    <h2 class="section-title">Before you call, and what to leave alone.</h2>
+    <p>Fair game: the breaker, both water taps open, the drain filter, the gasket fold, reseating the TwinDos cartridges, a balanced load, and writing down the exact message on the display.</p>
+    <p class="callout"><strong>Unplug the washer before opening anything but the filter flap.</strong> The pump, motor, heater, valves and board are technician work, and a stacked washer has to come down safely first.</p>
+  </div>
+</section>
+
+<!-- 08 TYPICAL CALL -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">08 · A typical call</p>
+    <h2 class="section-title">"It stopped full of water and won't open."</h2>
+    <p>A W1 in a Santa Monica condo closet. The owner had already cleaned the filter, and it was clear. Our tech drained the drum through the filter opening, found the pump impeller jammed by an underwire that had slipped past, and replaced the pump. Test wash, drain and spin before we left.</p>
+    <p>If the drum bearing had been damaged too, you would have had the price first.</p>
+  </div>
+</section>
+
+<!-- 09 WHEN TO CALL -->
+<section class="section section-gray">
+  <div class="container narrow">
+    <p class="section-number">09 · When the diagram is not enough</p>
+    <h2 class="section-title">Where your checks stop.</h2>
+    <p>The filter, the gasket, the taps, the cartridges and the load are yours. Stop at the panels.</p>
+    <p>That is where our techs come in. <strong>$89 diagnostic, waived with the repair.</strong> Same-day across Southern California in most cases. More on <a href="/brands/miele-washer-repair/">Miele washer repair</a>, <a href="/brands/miele-dryer-repair/">Miele dryer repair</a>, <a href="/brands/miele/">all Miele repair</a> or <a href="/services/washer-repair/">washer repair</a>. <a href="/book/">Book online</a> or call {phone}.</p>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="section">
+  <div class="container narrow">
+    <p class="section-number">10 · FAQ</p>
+    <h2 class="section-title">Miele washer parts: common questions.</h2>
+    <div class="faq-list">
+      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+    </div>
+  </div>
+</section>
+
+<!-- 11 BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2>Found the part but not the fix? Call us.</h2>
+    <p>$89 diagnostic, waived with repair. Same-day across Southern California. Phones answered 24/7.</p>
+    <div class="cta-row">
+      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
+      <a href="/book/" class="btn-secondary">Book Online</a>
+    </div>
+  </div>
+</section>
+</Layout>
+
+<style>
+/* Three views: one row on wide screens, sized so the three pictures come out about the same height. */
+@media (min-width: 761px) { :global(.cut.multi.mwa .scenes) { grid-template-columns: 1.08fr .98fr; } }
+
+  .section { padding: 64px 24px; }
+  .section-gray { background: var(--gray); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .container.narrow { max-width: 820px; }
+  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  h2.section-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 16px; line-height: 1.2; color: var(--text); letter-spacing: -0.01em; }
+  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
+  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .section a:hover { text-decoration: underline; }
+  .cause-block { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+  .cause-block h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
+  .cause-block p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
+  .diag-list { padding-left: 22px; margin: 14px 0; }
+  .diag-list li { font-size: 0.98rem; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+  .diag-list strong { color: var(--text); font-weight: 700; }
+  .callout { background: #fff5f7; border: 1px solid #e8a0a0; border-radius: 8px; padding: 16px 20px; font-size: 0.96rem; }
+  .faq-list { margin-top: 24px; }
+  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 16px 22px; margin-bottom: 10px; }
+  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 0.98rem; color: var(--text); list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
+  .faq-item[open] summary::before { content: "− "; }
+  .faq-item p { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin: 12px 0 0; }
+  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
+  .bottom-cta h2 { color: #fff; margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .bottom-cta p { color: #aaa; margin: 0 0 28px; font-size: 1.02rem; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 5px; font-weight: 700; text-decoration: none; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 28px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.35); font-weight: 600; text-decoration: none; }
+  .section-cut { padding-left: 16px; padding-right: 16px; }
+  @media (max-width: 767.98px) { .section-cut .container { padding: 0; } }
+  .cut-note { font-size: 0.88rem !important; color: #6b6b6b !important; margin-top: 8px !important; }
+  .table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+  .parts-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; }
+  .parts-table th, .parts-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .parts-table th { background: var(--gray); font-weight: 800; }
+  .parts-table td:first-child { font-weight: 800; white-space: nowrap; color: var(--red); }
+</style>
