@@ -22,7 +22,7 @@
 
 export const SERVICE_CATALOG_ID = 'https://samedayappliance.repair/#service-catalog';
 
-export type PriceTier = '$89' | '$120' | '$199' | 'quote';
+export type PriceTier = '$89' | '$120' | '$150' | '$199' | 'quote';
 
 export interface CatalogService {
   /** Kebab-case service slug; powers Offer @id and Service @id anchors. */
@@ -162,6 +162,7 @@ export const TOTAL_SERVICES = SUB_CATALOGS.reduce((sum, c) => sum + c.services.l
 export function priceTierToPrice(tier: PriceTier): string | null {
   if (tier === '$89') return '89.00';
   if (tier === '$120') return '120.00';
+  if (tier === '$150') return '150.00';
   if (tier === '$199') return '199.00';
   return null;
 }
