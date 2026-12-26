@@ -163,6 +163,8 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/dishwasher-repair/asko-parts-diagram/',
   '/services/cooktop-repair/thermador-parts-diagram/',
   '/services/microwave-repair/wolf-parts-diagram/',
+  '/services/range-repair/bertazzoni-parts-diagram/',
+  '/services/cooktop-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
