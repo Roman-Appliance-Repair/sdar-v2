@@ -157,6 +157,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/microwave-repair/bosch-parts-diagram/',
   '/services/dishwasher-repair/viking-parts-diagram/',
   '/services/range-repair/dacor-parts-diagram/',
+  '/services/refrigerator-repair/marvel-parts-diagram/',
   '/services/microwave-repair/whirlpool-parts-diagram/',
   '/services/microwave-repair/lg-parts-diagram/',
   '/services/range-repair/whirlpool-parts-diagram/',
