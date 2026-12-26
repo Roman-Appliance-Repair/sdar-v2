@@ -595,7 +595,8 @@ for (const file of SHEET_SOURCES) {
   // → 1173 /services/dishwasher-repair/viking-parts-diagram/ interactive Viking dishwasher cutaway (2026-12-26).
   // → 1174 /services/range-repair/dacor-parts-diagram/ interactive Dacor dual-fuel range cutaway (2026-12-26).
   // → 1175 /services/refrigerator-repair/marvel-parts-diagram/ interactive Marvel undercounter refrigerator cutaway (2026-12-26).
-  check('dist contains the expected 1175 rendered pages', real.length === 1175, `found ${real.length}`);
+  // → 1176 /services/wall-oven-repair/viking-parts-diagram/ interactive Viking wall oven cutaway (2026-12-26).
+  check('dist contains the expected 1176 rendered pages', real.length === 1176, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
