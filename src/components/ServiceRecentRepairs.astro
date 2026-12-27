@@ -5,18 +5,20 @@
  *  Which jobs a hub shows is decided in src/lib/recent-repairs.ts (SERVICE_MATCH); the hub
  *  is taken from the page URL, so the same one-line include works on every page.
  *  No matching job → nothing is rendered. */
-import { repairsForService, monthLabel } from '../lib/recent-repairs';
+import { repairsForService, repairsForTopic, monthLabel, type TopicMatch } from '../lib/recent-repairs';
 import { CITIES } from '../data/cities';
 import { cityDisplayName } from '../lib/nearby';
 
 export interface Props {
   /** Plural appliance word for the heading, e.g. "dryer". */
   label: string;
+  /** Pages that are not a service hub say here which jobs belong to them (2026-12-27). */
+  match?: TopicMatch;
 }
 
-const { label } = Astro.props;
+const { label, match } = Astro.props;
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const repairs = repairsForService(path);
+const repairs = match ? repairsForTopic(match) : repairsForService(path);
 
 const OUTCOME: Record<string, string> = {
   repaired: '✓ Repaired',
@@ -52,7 +54,7 @@ const cards = repairs.map((r) => {
 <section class="srr">
   <div class="srr__wrap">
     <h2 class="srr__title">Recent {label} repairs from our service records</h2>
-    <p class="srr__sub">Real jobs our technicians completed in Southern California: the unit, what was wrong, what we found and what was done. Customer details are left out.</p>
+    <p class="srr__sub">Real jobs from Southern California: the unit, what was wrong, what we found and what was done. Customer details are left out.</p>
     <div class="srr__grid">
       {cards.map((c) => (
         <article class="srr__card" data-repair={c.siteId}>

@@ -12,6 +12,7 @@
 // A job is never presented as coming from the page's own city unless it does.
 
 import { RECENT_REPAIRS, type RecentRepair } from '../data/recent-repairs';
+import { EXTRA_REPAIRS } from '../data/recent-repairs-extra';
 import LIVE_REPAIRS from '../data/live-repairs.json';
 import { CITIES } from '../data/cities';
 import { cityDisplayName, getNearbyCities } from './nearby';
@@ -160,16 +161,55 @@ export const SERVICE_MATCH: Record<string, ServiceMatch> = {
   '/commercial/holding-cabinet-repair/': { include: /warmer|holding/i, commercial: true },
 };
 
+/** Every real job we can show: curated city list + live cards + the CRM extras (topic pages only). */
+function allJobs(): PlacedRepair[] {
+  const seen = new Set<string>();
+  return [
+    ...Object.keys(MERGED).flatMap((slug) => jobsOf(slug)),
+    ...UNPLACED.map((r) => ({ ...r, citySlug: '' })),
+    ...EXTRA_REPAIRS.map((r) => ({ ...r, citySlug: slugForArea(r.area) })),
+  ].filter((r) => !seen.has(r.fixarJob) && !!seen.add(r.fixarJob));
+}
+
 export function repairsForService(path: string): PlacedRepair[] {
   const m = SERVICE_MATCH[path];
   if (!m) return [];
-  const all: PlacedRepair[] = [
-    ...Object.keys(MERGED).flatMap((slug) => jobsOf(slug)),
-    ...UNPLACED.map((r) => ({ ...r, citySlug: '' })),
-  ];
-  return all
+  return allJobs()
     .filter((r) => !!r.commercial === m.commercial && m.include.test(r.appliance) && !(m.exclude?.test(r.appliance)))
     // Newest month first; inside a month, a card with a real job photo first.
     .sort((a, b) => b.date.localeCompare(a.date) || Number(!!b.photo) - Number(!!a.photo))
+    .slice(0, SERVICE_RECENT_MAX);
+}
+
+// ── Topic blocks (2026-12-27) ───────────────────────────────────────────────
+// Brand, county, sub-service, commercial and outdoor pages. They replaced the invented
+// "recent repairs" cards those pages carried. The page says what it is about; a page with
+// no matching job shows no block, and the first matching job in the feed brings it back.
+
+export interface TopicMatch {
+  /** Brand names as written on the job, any case ("GE" also matches "GE Monogram"). */
+  brand?: string | string[];
+  include?: RegExp;
+  exclude?: RegExp;
+  commercial?: boolean;
+  /** County slug from src/data/cities.ts. */
+  county?: string;
+}
+
+export function repairsForTopic(m: TopicMatch): PlacedRepair[] {
+  const brands = m.brand ? [m.brand].flat().map((b) => b.toLowerCase()) : null;
+  const countyOf = (slug: string) => CITIES.find((c) => c.slug === slug)?.county;
+  return allJobs()
+    .filter((r) => {
+      const b = (r.brand ?? '').toLowerCase();
+      if (brands && !brands.some((x) => b === x || b.startsWith(`${x} `))) return false;
+      if (m.commercial !== undefined && !!r.commercial !== m.commercial) return false;
+      if (m.include && !m.include.test(r.appliance)) return false;
+      if (m.exclude && m.exclude.test(r.appliance)) return false;
+      return !m.county || countyOf(r.citySlug) === m.county;
+    })
+    // Finished repairs first, then newest, then the ones with a real job photo.
+    .sort((a, b) => Number(b.outcome === 'repaired') - Number(a.outcome === 'repaired')
+      || b.date.localeCompare(a.date) || Number(!!b.photo) - Number(!!a.photo))
     .slice(0, SERVICE_RECENT_MAX);
 }
