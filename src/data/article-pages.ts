@@ -165,6 +165,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/cooktop-repair/thermador-parts-diagram/',
   '/services/microwave-repair/wolf-parts-diagram/',
   '/services/range-repair/bertazzoni-parts-diagram/',
+  '/services/range-repair/bosch-parts-diagram/',
   '/services/cooktop-repair/whirlpool-parts-diagram/',
   '/services/cooktop-repair/kitchenaid-parts-diagram/',
   '/services/cooktop-repair/bosch-parts-diagram/',
