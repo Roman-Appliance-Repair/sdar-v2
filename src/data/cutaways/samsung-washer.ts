@@ -199,7 +199,7 @@ export const samsungWasher: CutawayData = {
       c: 'Water · technician',
       n: 'Pressure hose',
       b: 'Runs from the tub up to the water-level switch.',
-      w: 'OE or OF: the level switch or this hose, $260 to $380.',
+      w: 'OE or OC (overflow): the level switch or this hose, $260 to $380.',
     },
     sumphose: {
       c: 'Drain · technician',
@@ -235,7 +235,7 @@ export const samsungWasher: CutawayData = {
       c: 'Drum · technician',
       n: 'Drum bearing',
       b: 'Carries the drum shaft behind the rotor.',
-      w: 'Loud grinding or rumbling on spin. Samsung doesn\'t sell the bearing on its own: the repair is a full tub assembly, $880 to $1,280. We have seen it as early as 16 to 24 months.',
+      w: 'Loud grinding or rumbling on spin. The bearing sits in the back of the tub: the repair we quote is a full tub assembly, $880 to $1,280. We have seen it as early as 16 to 24 months.',
     },
     board: {
       c: 'Controls · technician',

@@ -174,7 +174,7 @@ export const speedQueenWasher: CutawayData = {
       c: 'Drive · technician',
       n: 'Transmission',
       b: 'The gearbox under the tub: agitates on wash, locks and spins on spin.',
-      w: 'Oil under the washer is the shaft seal. On 2015 to 2020 TR models we see it at year 8 to 10: $385 to $580.',
+      w: 'Oil under the washer is the shaft seal. We see it at year 8 to 10: $385 to $580.',
     },
     belt: {
       c: 'Drive · technician',

@@ -128,7 +128,7 @@ export const lynxGrill: CutawayData = {
     burner: {
       c: 'Heat · technician',
       n: 'Cast brass burners',
-      b: 'Heavy brass burners that spread an even flame.',
+      b: 'Heavy brass burners that spread an even flame. Current Lynx Professional grills use ceramic main burners instead.',
       w: 'Clogged ports, spiders in the venturi or corrosion near the coast. Burner replacement $450 to $700 per zone.',
     },
     grates: {
@@ -141,7 +141,7 @@ export const lynxGrill: CutawayData = {
       c: 'Controls · technician',
       n: 'Knobs and ignition',
       b: 'Each knob turns a gas valve; pushing it fires the igniter. The blue light shows a burner is on.',
-      w: 'Won\'t light: the hot surface igniter ($200 to $340) or the spark module ($300 to $500). Older glow-coil grills can be upgraded, $700 to $950.',
+      w: 'Won\'t light: the hot surface igniter ($200 to $340) or the spark module ($300 to $500).',
     },
     driptray: {
       c: 'Cleaning · you can check',

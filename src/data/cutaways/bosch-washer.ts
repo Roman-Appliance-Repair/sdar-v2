@@ -40,7 +40,7 @@ export const boschWasher: CutawayData = {
     },
     {
       key: 'back', label: 'Rear panel off',
-      alt: 'A compact front-load washer on a workbench with the rear panel off: a suspension spring at the top, a water inlet valve with two solenoids in the top right corner, a small pressure switch beside it, the large drum pulley with a ribbed belt down to a brushed motor at the bottom, a shock absorber under the tub, a heating element with terminals at the lower right of the tub, the drain pump with hoses at the bottom right, and a control board on the left side.',
+      alt: 'A compact front-load washer on a workbench with the rear panel off: a suspension spring at the top, a water inlet valve with two solenoids in the top right corner, a small pressure switch beside it, the large drum pulley with a ribbed belt down to the motor at the bottom, a shock absorber under the tub, a heating element with terminals at the lower right of the tub, the drain pump with hoses at the bottom right, and a control board on the left side.',
       baseImage: '/images/guides/bosch-washer/cutaway-back',
       baseSize: [1178, 1245],
       viewBox: [210, 10, 785, 830],
@@ -90,7 +90,7 @@ export const boschWasher: CutawayData = {
   negParts: ['filter', 'shock'],
   negLbl: { a: 'Good', b: 'Years later' },
   negCap: {
-    filter: 'A pump filter packed with lint, a hair tie and coins. E13 or E18, water left in the drum.',
+    filter: 'A pump filter packed with lint, a hair tie and coins. E18, water left in the drum.',
     shock: 'A worn shock absorber with a cracked mount. Violent shaking on spin.',
   },
   parts: {
@@ -116,7 +116,7 @@ export const boschWasher: CutawayData = {
       c: 'Door · technician',
       n: 'Door lock',
       b: 'Locks the door before water goes in.',
-      w: 'E02 or E03. $195 to $285.',
+      w: 'E16 or E34. $195 to $285.',
     },
     drawer: {
       c: 'Water · you can check',
@@ -187,8 +187,8 @@ export const boschWasher: CutawayData = {
     motor: {
       c: 'Drive · technician',
       n: 'Motor',
-      b: 'Brushed motor on 300 and 500 Series.',
-      w: 'F21: worn brushes, $165 to $245.',
+      b: 'Brushless EcoSilence motor; turns the drum through the belt.',
+      w: 'E80 is a drive circuit fault: the motor, its wiring or the board.',
     },
     pump: {
       c: 'Drain · technician',
@@ -201,7 +201,7 @@ export const boschWasher: CutawayData = {
     {
       t: `The ${t('lock', 'door lock')} closes, then the ${t('valve', 'inlet valve')} opens.`,
       glow: ['lock'], cool: ['valve'], flows: ['fIn'], view: 'back',
-      s: 'E03 if the lock doesn\'t catch.',
+      s: 'E16 or E34 if the lock doesn\'t catch.',
     },
     {
       t: `Water flushes the ${t('drawer', 'drawer')} into the ${t('drum', 'drum')}; the ${t('pressure', 'pressure switch')} watches the level.`,
@@ -210,13 +210,13 @@ export const boschWasher: CutawayData = {
     },
     {
       t: `The ${t('motor', 'motor')} turns the drum through the ${t('belt', 'belt')} and ${t('pulley', 'pulley')}.`,
-      sc: 'Worn brushes: F21, a slow or weak spin.',
+      sc: 'A slipping belt: a slow or weak spin.',
       glow: ['motor'], cool: ['belt', 'pulley'], view: 'back',
       s: 'The springs and shocks hold the tub steady.',
     },
     {
       t: `The ${t('pump', 'drain pump')} empties the tub through the ${t('filter', 'filter')}.`,
-      sc: 'A packed filter: E13 or E18.',
+      sc: 'A packed filter: E18.',
       glow: ['pump'], cool: ['filter'], flows: ['fDrain'], view: 'back',
       s: 'Then the spin.',
     },
@@ -233,9 +233,9 @@ export const boschWasher: CutawayData = {
       s: 'Too high gives E18 by design.',
     },
     {
-      t: `Filter clean, still E13: the ${t('pump', 'pump')} and the ${t('lock', 'door lock')}.`,
+      t: `Filter clean, still E18: the drain hose run and the ${t('pump', 'pump')}.`,
       glow: ['pump', 'lock'], view: 'back',
-      s: 'E13 can mean either.',
+      s: 'Bosch ties E18 to the pump and the hose.',
     },
     {
       t: `Then the ${t('board', 'board')}.`,
@@ -252,13 +252,13 @@ export const boschWasher: CutawayData = {
     label: 'FIG. 02 · Pick what your Bosch washer is doing. Red is what we check first, blue is next.',
     items: {
       drain: {
-        t: 'Won\'t drain, E13 or E18',
+        t: 'Won\'t drain, E18',
         s: ['filter', 'pump'],
         u: 'A packed filter, the hose too high, or the pump.',
         c: 'Clean the filter; check the hose height.',
       },
       lock: {
-        t: 'E02 or E03, door won\'t lock',
+        t: 'E16 or E34, door won\'t lock',
         s: ['lock', 'board'],
         u: 'The door lock assembly.',
         c: 'Unplug for five minutes, then try again.',
@@ -276,9 +276,9 @@ export const boschWasher: CutawayData = {
         c: 'Redistribute the load and try again.',
       },
       spin: {
-        t: 'F21 or weak spin',
+        t: 'E80 or weak spin',
         s: ['motor', 'belt'],
-        u: 'Worn motor brushes or the belt.',
+        u: 'The belt, or the motor and its drive circuit.',
         c: 'Note the code and whether it drains.',
       },
       fill: {

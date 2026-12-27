@@ -264,7 +264,7 @@ export const speedQueenDryer: CutawayData = {
       c: 'Gas · technician',
       n: 'Flame sensor',
       b: 'Tells the circuit the burner lit, so the igniter turns off.',
-      w: 'Flame lights, then goes out after a few seconds: often the sensor, $185 to $285.',
+      w: 'Flame lights, then keeps going out: the sensor or the valve coils, tested with a meter. Sensor $185 to $285.',
     },
     igniter: {
       c: 'Gas · technician',
@@ -326,7 +326,7 @@ export const speedQueenDryer: CutawayData = {
       s: 'Element $285 to $425.',
     },
     {
-      t: `Gas: no glow is the ${t('igniter', 'igniter')}; glow, then nothing is the ${t('coils', 'valve coils')}; flame that dies is the ${t('sensor', 'flame sensor')}.`,
+      t: `Gas: no glow is the ${t('igniter', 'igniter')}; glow, then nothing is the ${t('coils', 'valve coils')}; flame that keeps dying is the coils or the ${t('sensor', 'flame sensor')}.`,
       glow: ['igniter', 'coils', 'sensor'], view: 'gas',
       s: 'Don\'t open the gas side yourself.',
     },

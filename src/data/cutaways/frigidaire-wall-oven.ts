@@ -141,7 +141,7 @@ export const frigidaireWallOven: CutawayData = {
       c: 'Heat · technician',
       n: 'Temperature sensor',
       b: 'Tells the board how hot the cavity is.',
-      w: 'F30, F31 or a drifting temperature: $200 to $340.',
+      w: 'F30 or a drifting temperature: $200 to $340.',
     },
     convfan: {
       c: 'Heat · technician',
@@ -207,7 +207,7 @@ export const frigidaireWallOven: CutawayData = {
       c: 'Heat · technician',
       n: 'Sensor plug',
       b: 'Where the sensor meets the harness.',
-      w: 'A loose plug throws F30 or F31 too; we check it before the sensor.',
+      w: 'A loose plug throws F30 too; we check it before the sensor.',
     },
     harness: {
       c: 'Power · technician',
@@ -273,7 +273,7 @@ export const frigidaireWallOven: CutawayData = {
       t: `Current runs through the ${t('baketerm', 'terminals')} to the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,
       sc: 'A split element stays cold.',
       glow: ['baketerm', 'broilterm', 'bake', 'broil'], flows: ['fPower'], view: 'back',
-      s: 'Preheat takes 10 to 15 minutes.',
+      s: 'The display shows when preheat is done.',
     },
     {
       t: `The ${t('convfan', 'convection fan')} spreads the heat; the ${t('gasket', 'gasket')} keeps it in.`,
@@ -344,7 +344,7 @@ export const frigidaireWallOven: CutawayData = {
       code: {
         t: 'F-code on the display',
         s: ['board', 'sensor', 'console', 'lockmotor'],
-        u: 'F30 or F31 sensor, F10 over-temperature, F90–F94 lock.',
+        u: 'F30 sensor, F10 over-temperature, F90–F94 lock.',
         c: 'Write the code down. F10: cut power at the breaker.',
       },
       locked: {

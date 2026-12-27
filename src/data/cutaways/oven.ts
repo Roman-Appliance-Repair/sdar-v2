@@ -158,7 +158,7 @@ export const oven: CutawayData = {
     sensor: {
       c: 'Heat · technician',
       n: 'Temperature sensor',
-      b: 'Tells the board how hot the oven is; reads about 1,080 ohms at room temperature.',
+      b: 'Tells the board how hot the oven is; tested against the maker\'s resistance spec for that model.',
       w: 'Runs hot or cold: try the calibration menu first. Sensor $200 to $340.',
     },
     fan: {

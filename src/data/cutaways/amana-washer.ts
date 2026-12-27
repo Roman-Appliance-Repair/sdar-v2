@@ -115,7 +115,7 @@ export const amanaWasher: CutawayData = {
   negCap: {
     valve: 'Screens choked with scale and sand. Slow fill, and the washer stalls on a fill error.',
     belt: 'Glazed and cracked. The motor hums, the basket barely turns.',
-    pump: 'A sock and coins in the impeller. F02, water left in the tub.',
+    pump: 'A sock and coins in the impeller. F9E1, water left in the tub.',
     basket: 'Scum and mildew. The smell comes from here, not the clothes.',
   },
   parts: {
@@ -147,7 +147,7 @@ export const amanaWasher: CutawayData = {
       c: 'Safety · technician',
       n: 'Lid switch',
       b: 'Tells the control the lid is shut.',
-      w: 'The usual cause of "won\'t agitate or spin" on an Amana. F26. $145 to $245.',
+      w: 'The usual cause of "won\'t agitate or spin" on an Amana. F5E1. $145 to $245.',
     },
     bleach: {
       c: 'Tub · you can check',
@@ -165,7 +165,7 @@ export const amanaWasher: CutawayData = {
       c: 'Controls · technician',
       n: 'Control unit (CCU)',
       b: 'Runs the cycle and reads the switches.',
-      w: 'F01 points here. $345 to $525, after the cheaper parts are ruled out.',
+      w: 'F1E1 points here. $345 to $525, after the cheaper parts are ruled out.',
     },
     pswitch: {
       c: 'Water level · technician',
@@ -189,7 +189,7 @@ export const amanaWasher: CutawayData = {
       c: 'Water out · you can check',
       n: 'Drain hose',
       b: 'Carries water from the pump to the standpipe.',
-      w: 'Kinked behind the washer: slow drain and F02.',
+      w: 'Kinked behind the washer: slow drain and F9E1.',
     },
     tub: {
       c: 'Tub',
@@ -219,7 +219,7 @@ export const amanaWasher: CutawayData = {
       c: 'Water out · technician',
       n: 'Drain pump',
       b: 'Pumps the water out before the spin.',
-      w: 'F02 long drain, usually year 6 to 9. Often clears at the diagnostic; replacement $145 to $245.',
+      w: 'F9E1 long drain, usually year 6 to 9. Often clears at the diagnostic; replacement $145 to $245.',
     },
     legs: {
       c: 'Cabinet · you can check',
@@ -249,21 +249,21 @@ export const amanaWasher: CutawayData = {
     },
     {
       t: `The ${t('pump', 'drain pump')} empties the tub out the ${t('drainhose', 'drain hose')}, then it spins.`,
-      sc: 'A jammed pump: F02.',
+      sc: 'A jammed pump: F9E1.',
       cool: ['pump', 'drainhose'], flows: ['fDrain', 'fOut'], view: 'under',
       s: 'Drain first, then spin.',
     },
   ],
   steam: [
     {
-      t: `First the ${t('lidswitch', 'lid switch')}: F26, or no motion with the lid shut.`,
+      t: `First the ${t('lidswitch', 'lid switch')}: F5E1, or no motion with the lid shut.`,
       glow: ['lidswitch', 'lid'], view: 'top',
       s: 'The usual part here. $145 to $245.',
     },
     {
       t: `Water still in the tub: the ${t('pump', 'drain pump')} and ${t('drainhose', 'hose')}.`,
       glow: ['pump', 'drainhose'], view: 'under',
-      s: 'F02. Pump $145 to $245.',
+      s: 'F9E1. Pump $145 to $245.',
     },
     {
       t: `Motor hums, basket doesn't turn: the ${t('belt', 'belt')} or coupling.`,
@@ -273,7 +273,7 @@ export const amanaWasher: CutawayData = {
     {
       t: `Nothing responds at all: the ${t('board', 'control')}.`,
       glow: ['board'], view: 'back',
-      s: 'F01. $345 to $525.',
+      s: 'F1E1. $345 to $525.',
     },
   ],
   done: {
@@ -291,7 +291,7 @@ export const amanaWasher: CutawayData = {
         c: 'Close the lid firmly; note any F-code.',
       },
       drain: {
-        t: 'Won\'t drain (F02)',
+        t: 'Won\'t drain (F9E1)',
         s: ['pump', 'drainhose'],
         u: 'Pump jammed or the hose kinked.',
         c: 'Check the hose behind the washer.',
@@ -315,7 +315,7 @@ export const amanaWasher: CutawayData = {
         c: 'Unplug before it overheats.',
       },
       dead: {
-        t: 'Dead / F01',
+        t: 'Dead / F1E1',
         s: ['board'],
         u: 'The control unit.',
         c: 'Check the outlet and breaker.',

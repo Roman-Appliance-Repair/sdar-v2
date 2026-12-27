@@ -185,7 +185,7 @@ export const maytagWasher: CutawayData = {
       c: 'Drive · technician',
       n: 'Shift actuator',
       b: 'A small motor on the gearcase that switches it between wash and spin.',
-      w: 'Stuck in one mode: washes but won\'t spin, or spins but won\'t wash. F7E1 is one sign. Replacement usually $260 to $380.',
+      w: 'Stuck in one mode: washes but won\'t spin, or spins but won\'t wash. Replacement usually $260 to $380.',
     },
     pulley: {
       c: 'Drive',
@@ -250,7 +250,7 @@ export const maytagWasher: CutawayData = {
     {
       t: `The basket slows, the ${t('lidlock', 'lid lock')} releases, and the cycle ends.`,
       cool: ['lidlock'], view: 'washer',
-      s: 'A lid that stays locked at the end is F5E3.',
+      s: 'F5E3 is a lid lock code.',
     },
   ],
   steam: [

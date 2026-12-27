@@ -134,7 +134,7 @@ export const lgRefrigerator: CutawayData = {
       c: 'Ice · you can check',
       n: 'Ice maker',
       b: 'On most LG French-doors the ice maker sits in an insulated compartment at the top of the left side, with its own fan blowing freezer air into it.',
-      w: 'IF (or 1F) is that ice fan, often frost-locked. A standard module typically fails at 6 to 8 years; Craft Ice has its own module, $380 to $560 with service.',
+      w: 'IF is that ice fan, often frost-locked. A standard module typically fails at 6 to 8 years; Craft Ice has its own module, $380 to $560 with service.',
     },
     dispenser: {
       c: 'Ice · you can check',
@@ -145,7 +145,7 @@ export const lgRefrigerator: CutawayData = {
     filter: {
       c: 'Water · you can check',
       n: 'Water filter',
-      b: 'A cartridge in the top right corner of the fridge ceiling. Every drop to the dispenser and the ice maker goes through it.',
+      b: 'A cartridge near the top of the fridge section; the exact spot depends on the filter type. Every drop to the dispenser and the ice maker goes through it.',
       w: 'Good for about six months. An overdue filter is the single most common reason the ice slows down and then stops.',
     },
     vents: {
@@ -350,7 +350,7 @@ export const lgRefrigerator: CutawayData = {
       cl: {
         t: 'CL on the panel',
         s: ['board'],
-        u: 'Plain CL is the child lock, not a fault. CL-E or CH-E is different: a refrigerant code for a technician.',
+        u: 'CL and CH are refrigerant leak codes, low and high side: a job for a technician. A locked panel shows a Lock icon instead.',
         c: 'Hold the Lock button 3 to 5 seconds.',
       },
     },

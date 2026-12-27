@@ -150,7 +150,7 @@ export const whirlpoolRange: CutawayData = {
     },
     convfan: {
       c: 'Convection · technician',
-      n: 'AccuBake convection fan',
+      n: 'Convection fan',
       b: 'Moves the heat for even baking.',
       w: 'Failing motor: $285 to $440.',
     },
@@ -313,7 +313,7 @@ export const whirlpoolRange: CutawayData = {
       s: 'Drift means wrong temperatures.',
     },
     {
-      t: `AccuBake: the ${t('convfan', 'convection fan')} moves the heat evenly.`,
+      t: `Convection: the ${t('convfan', 'convection fan')} moves the heat evenly.`,
       cool: ['convfan', 'element', 'flexheat'], flows: ['fConv'], view: 'electric',
       s: 'Uneven baking points here.',
     },
@@ -385,7 +385,7 @@ export const whirlpoolRange: CutawayData = {
         c: 'Check the gasket for gaps.',
       },
       uneven: {
-        t: 'AccuBake bakes unevenly',
+        t: 'Convection bakes unevenly',
         s: ['convfan', 'bake'],
         u: 'Convection fan motor.',
         c: 'Try one rack in the middle.',

@@ -237,7 +237,7 @@ export const wolfRange: CutawayData = {
       c: 'Oven · technician',
       n: 'Oven temperature probe (RTD)',
       b: 'The thin sensor on the rear wall that tells the board how hot the oven is.',
-      w: 'A drifting probe makes the oven run hot or cold. We check it with our own thermocouple first. Wolf 815572, typically $180 to $280.',
+      w: 'A drifting probe makes the oven run hot or cold. We check it with our own thermocouple first. A Wolf probe typically runs $180 to $280.',
     },
     bake: {
       c: 'Oven heat · technician',
@@ -273,7 +273,7 @@ export const wolfRange: CutawayData = {
       c: 'Ignition · technician',
       n: 'Ignition switches',
       b: 'A small switch on each valve stem. Turning the knob to light closes it and tells the spark module to fire.',
-      w: 'A shorted switch sparks nonstop even with the knob off. The current Wolf switch 813398 supersedes the older 807141.',
+      w: 'A shorted switch sparks nonstop even with the knob off. Wolf has revised that switch over the years, so we order it by model and serial.',
     },
     manifold: {
       c: 'Gas',
@@ -348,7 +348,7 @@ export const wolfRange: CutawayData = {
     {
       t: `Still clicking with the knob off? The ${t('switch', 'ignition switch')} on that valve has shorted.`,
       glow: ['switch'], cool: ['valve'], view: 'top',
-      s: 'Wolf 813398 replaces the older 807141.',
+      s: 'We order the switch by model and serial.',
     },
     {
       t: `If every switch tests good, the ${t('module', 'spark module')} is next.`,

@@ -127,13 +127,13 @@ export const hobartMixer: CutawayData = {
     bevel: {
       c: 'Drive · technician',
       n: 'Bevel gear',
-      b: 'The 46-tooth bevel gear on the planetary shaft that turns the attachment hub.',
+      b: 'The bevel gear on the planetary shaft that turns the attachment hub.',
       w: 'Worn or badly meshed, it makes noise and can leave the hub dead. Part of a transmission repair.',
     },
     gears: {
       c: 'Drive · technician',
       n: 'Transmission gears',
-      b: 'A worm wheel and a set of spur gears in the transmission case step the motor speed down; the planetary shaft carries a 55-tooth gear. The case holds grease, not oil.',
+      b: 'A worm wheel and a set of spur gears in the transmission case step the motor speed down to the planetary shaft. The case holds grease, not oil.',
       w: 'Worn, dry or damaged gears are the first suspect for a noisy mixer. Rebuilds usually run $1,400 to $2,400; catching a leaking seal early usually costs $440 to $720.',
     },
     worm: {
@@ -193,7 +193,7 @@ export const hobartMixer: CutawayData = {
     ringgear: {
       c: 'Drive · technician',
       n: 'Internal ring gear',
-      b: 'A 63-tooth gear with teeth on the inside, fixed in the head. The beater pinion walks around it as the planetary turns.',
+      b: 'A gear with teeth on the inside, fixed in the head. The beater pinion walks around it as the planetary turns.',
       w: 'Worn or dry, it grinds and clunks once per orbit. Replaced together with the pinion.',
     },
     pinion: {

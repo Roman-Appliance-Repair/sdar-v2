@@ -138,7 +138,7 @@ export const patioHeater: CutawayData = {
       c: 'Safety · technician',
       n: 'Thermocouple',
       b: 'A rod that sits in the flame at the edge of the burner. Its few millivolts tell the control the flame is there.',
-      w: 'Below about 14 mV the valve won\'t stay open: the heater lights, then shuts off. Salt air speeds this up. Replacement usually $220 to $340.',
+      w: 'When its output falls below what the valve needs, the valve won\'t stay open: the heater lights, then shuts off. Salt air speeds this up. Replacement usually $220 to $340.',
     },
     gastube: {
       c: 'Gas',
@@ -202,7 +202,7 @@ export const patioHeater: CutawayData = {
     },
     {
       t: `The flame reaches the ${t('thermocouple', 'thermocouple')}. Its millivolts prove the flame, and the module keeps the valve open.`,
-      sc: 'Salt-crusted thermocouple: under 14 mV, and the heater shuts off after a few seconds.',
+      sc: 'Salt-crusted thermocouple: its output drops, and the heater shuts off after a few seconds.',
       glow: ['thermocouple'], view: 'burner',
       s: 'No flame proven, no gas.',
     },
@@ -231,7 +231,7 @@ export const patioHeater: CutawayData = {
       s: 'Coastal patios see this sooner than inland ones.',
     },
     {
-      t: `Its output drops. Below about 14 mV the control can't confirm the flame.`,
+      t: `Its output drops until the control can't confirm the flame.`,
       glow: ['thermocouple', 'burner'], flows: ['fSpark'], view: 'burner',
       s: 'Lights, runs a few seconds, shuts off: the classic sign.',
     },

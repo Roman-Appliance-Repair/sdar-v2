@@ -275,7 +275,7 @@ export const maytagWallOven: CutawayData = {
       t: `Current runs through the ${t('baketerm', 'terminals')} to the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,
       sc: 'A split element stays cold.',
       glow: ['baketerm', 'broilterm', 'bake', 'broil'], flows: ['fPower'], view: 'back',
-      s: 'Preheat takes 10 to 15 minutes.',
+      s: 'The display shows when preheat is done.',
     },
     {
       t: `The ${t('convfan', 'convection fan')} spreads the heat; the ${t('gasket', 'gasket')} keeps it in.`,

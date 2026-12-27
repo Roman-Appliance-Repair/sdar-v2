@@ -270,7 +270,7 @@ export const kitchenaidWallOven: CutawayData = {
       t: `A relay sends current through the ${t('elemterm', 'terminals')} to the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,
       sc: 'A burned terminal or split element stays cold.',
       glow: ['elemterm', 'bake', 'broil'], flows: ['fPower'], view: 'back',
-      s: 'Preheat takes 10 to 15 minutes.',
+      s: 'The display shows when preheat is done.',
     },
     {
       t: `On convection, the ${t('fanmotor', 'fan motor')} spins and the ${t('ring', 'bow-tie element')} heats the moving air.`,

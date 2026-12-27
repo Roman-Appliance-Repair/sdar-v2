@@ -250,7 +250,7 @@ export const geWallOven: CutawayData = {
       t: `The ${t('bake', 'hidden bake element')} heats from under the floor, with help from the ${t('broil', 'broil element')}.`,
       sc: 'A burned-through element never gets there.',
       glow: ['bake', 'broil'], flows: ['fHeat'], view: 'floor',
-      s: 'Preheat takes 10 to 15 minutes.',
+      s: 'Preheat takes 15 to 20 minutes, 7 to 10 with fast preheat.',
     },
     {
       t: `The ${t('convfan', 'convection fan')} spreads the heat; the ${t('gasket', 'gasket')} keeps it in.`,

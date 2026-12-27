@@ -513,7 +513,7 @@ export const services: Service[] = [
     icon: '🧃',
     priceFrom: 199,
     diagnosticFee: 120,
-    description: 'Same-day slushie machine repair — not freezing, leaking, auger issues. Bunn, Cornelius, Vitamix.',
+    description: 'Same-day slushie machine repair — not freezing, leaking, auger issues. Bunn, Cornelius.',
     commonIssues: [
       'Slushie machine not freezing',
       'Auger not turning',

@@ -125,7 +125,7 @@ export const gasDryer: CutawayData = {
     belt: {
       c: 'Drive',
       n: 'Drive belt',
-      b: 'A long flat belt around the drum and over the motor pulley. On most dryers a broken belt also stops the motor through a switch on the idler.',
+      b: 'A long flat belt around the drum and over the motor pulley. On some dryers (LG, for one) a broken belt also stops the motor through a switch on the idler.',
       w: 'Motor hums or runs but the drum does not turn: the belt. Technician job on most models, about an hour.',
     },
     motor: {
@@ -209,8 +209,8 @@ export const gasDryer: CutawayData = {
     coils: {
       c: 'Gas · technician',
       n: 'Gas valve coils',
-      b: 'Two or three electric coils on top of the valve that open it when the igniter is hot enough. They get weaker as they heat up after years of use.',
-      w: 'Igniter glows, goes out, and no flame lights; or the dryer heats for a few minutes, then stops heating halfway through: the coils. A shorted hold coil can also blow the thermal fuse. Usually $185 to $285.',
+      b: 'Two electric coils on top of the valve that open it when the igniter is hot enough.',
+      w: 'Igniter glows, goes out, and no flame lights: the coils. Usually $185 to $285.',
     },
     orifice: {
       c: 'Gas',
@@ -308,7 +308,7 @@ export const gasDryer: CutawayData = {
       s: 'Pattern two: endless glow, no flame.',
     },
     {
-      t: `The igniter glows, goes out, and there is no flame; or it lights, then quits once warm: the ${t('coils', 'gas valve coils')}.`,
+      t: `The igniter glows, goes out, and there is no flame: the ${t('coils', 'gas valve coils')}.`,
       glow: ['coils'], cool: ['igniter'], view: 'burner',
       s: 'Pattern three: glow, then nothing. Classic weak coils.',
     },
@@ -335,8 +335,8 @@ export const gasDryer: CutawayData = {
       heatsstops: {
         t: 'Heats, then goes cold mid-cycle',
         s: ['coils', 'exhaust', 'thermalfuse'],
-        u: 'Weak gas valve coils, or a vent so blocked the high-limit keeps cutting the burner.',
-        c: 'Clean the vent. If the burner still drops out once the dryer warms up, the coils are the part.',
+        u: 'The gas valve coils or the flame sensor, or a vent so blocked the high-limit keeps cutting the burner.',
+        c: 'Clean the vent. If the burner still drops out on a clear vent, a technician tests the coils and the flame sensor.',
       },
       slow: {
         t: 'Takes two cycles to dry',

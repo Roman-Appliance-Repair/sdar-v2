@@ -215,7 +215,7 @@ export const lgDryer: CutawayData = {
       c: 'Heat · technician',
       n: 'High-limit thermostat',
       b: 'A safety cut-off that opens if the heater runs too hot.',
-      w: 'It trips on a blocked vent. A weak one can also give false Flow Sense readings.',
+      w: 'It trips on a blocked vent.',
     },
     fuse: {
       c: 'Heat · technician',
@@ -238,8 +238,8 @@ export const lgDryer: CutawayData = {
     flowsense: {
       c: 'Air · technician',
       n: 'Flow Sense sensor',
-      b: 'A sensor in the exhaust that measures how freely air leaves the machine.',
-      w: 'd80, d90 and d95 come from here. Nine times out of ten the vent is the fix; only if the code stays with a clear vent is the sensor the fault.',
+      b: 'Part of LG\'s Flow Sense system, which checks how freely air leaves the machine.',
+      w: 'd80, d90 and d95 come from here. Nine times out of ten the vent is the fix; only if the code stays with a clear vent does the dryer need a technician.',
     },
     terminal: {
       c: 'Power · technician',
@@ -300,19 +300,19 @@ export const lgDryer: CutawayData = {
       t: `The ${t('blower', 'blower')} pulls the air through the drum and the ${t('lint', 'lint filter')}, past the ${t('flowsense', 'Flow Sense sensor')} and out the ${t('ventduct', 'vent')}.`,
       sc: 'A packed hose: d80, then d90, then d95.',
       cool: ['lint', 'flowsense', 'ventduct', 'walljoint'], flows: ['fVent', 'fOut', 'fAir'], view: 'vent',
-      s: 'A clogged vent is also a leading cause of house fires.',
+      s: 'Failure to clean is the leading factor in dryer fires.',
     },
   ],
   steam: [
     {
       t: `d80, d90 or d95 on the panel: Flow Sense says the exhaust is choked. Most no-heat LGs have the same root cause.`,
       glow: ['ventduct'], view: 'vent',
-      s: 'At d95 the dryer cools down to protect itself, so clothes come out cold.',
+      s: 'LG says d90 and d95 mean a 90% or 95% blockage: clear the vent before the next load.',
     },
     {
       t: `Clean the ${t('lint', 'lint filter')}, then the whole ${t('ventduct', 'vent run')} to the ${t('walljoint', 'outside cap')}.`,
       cool: ['lint', 'ventduct', 'walljoint'], flows: ['fVent'], view: 'vent',
-      s: 'Unplug a minute and restart; the code clears once airflow is back.',
+      s: 'Once air moves again, the warning resets after several normal cycles.',
     },
     {
       t: `Clear vent, still cold? The ${t('fuse', 'thermal fuse')}, the most common LG no-heat part.`,
@@ -325,7 +325,7 @@ export const lgDryer: CutawayData = {
       s: 'tE points at the thermistor or its wiring.',
     },
     {
-      t: `Code stays with a clear vent? Then the ${t('flowsense', 'Flow Sense sensor')} or a weak ${t('highlimit', 'high-limit')} is reading falsely.`,
+      t: `Code stays with a clear vent? Then a technician checks the ${t('flowsense', 'Flow Sense')} reading and the ${t('highlimit', 'high-limit')}.`,
       glow: ['flowsense', 'highlimit'], view: 'back',
       s: 'A technician tests both against spec.',
     },
@@ -341,7 +341,7 @@ export const lgDryer: CutawayData = {
       d80: {
         t: 'd80, d90 or d95',
         s: ['ventduct', 'walljoint', 'lint', 'flowsense'],
-        u: 'A restricted vent. Only if it stays with a clear vent: the sensor or a high-limit.',
+        u: 'A restricted vent. Only if it stays with a clear vent: a technician check.',
         c: 'Clean the filter and the full vent, check the outside flap.',
       },
       noheat: {

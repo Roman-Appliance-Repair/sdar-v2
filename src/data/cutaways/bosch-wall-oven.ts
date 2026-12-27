@@ -117,7 +117,7 @@ export const boschWallOven: CutawayData = {
   negLbl: { a: 'Good', b: 'Years later' },
   negCap: {
     ring: 'Burned through behind the fan cover. Convection bakes cold.',
-    coolfan: 'Clogged with greasy dust and seized. E118, then E302.',
+    coolfan: 'Clogged with greasy dust and seized. An error code follows.',
     gasket: 'Frayed and off its clip. Heat leaks, the front gets hot.',
     bake: 'Burned through under the floor. No bake.',
   },
@@ -234,7 +234,7 @@ export const boschWallOven: CutawayData = {
       c: 'Cooling · technician',
       n: 'Cooling fan',
       b: 'Keeps the boards cool; runs after the oven is off.',
-      w: 'E118 or E218, then E302: $245 to $345.',
+      w: 'An error code, or a loud or silent fan: $245 to $345.',
     },
     lockmotor: {
       c: 'Self-clean · technician',
@@ -269,7 +269,7 @@ export const boschWallOven: CutawayData = {
     },
     {
       t: `The ${t('coolfan', 'cooling fan')} pulls air over the boards and out the ${t('vent', 'vent')}.`,
-      sc: 'A clogged fan trips E118.',
+      sc: 'A clogged fan brings up an error code.',
       cool: ['coolfan', 'vent', 'fuse'], flows: ['fCool', 'fVent'], view: 'top',
       s: 'It runs after the oven is off.',
     },
@@ -294,7 +294,7 @@ export const boschWallOven: CutawayData = {
     {
       t: `On a code, the ${t('coolfan', 'cooling fan')}.`,
       glow: ['coolfan'], view: 'top',
-      s: 'E118 or E302: $245 to $345.',
+      s: 'Cooling fan: $245 to $345.',
     },
     {
       t: `Last the ${t('board', 'relay board')}.`,
@@ -323,13 +323,13 @@ export const boschWallOven: CutawayData = {
         c: 'Listen for the fan on a convection setting.',
       },
       e118: {
-        t: 'E118 or E218 on the display',
+        t: 'An E code on the display',
         s: ['coolfan', 'harness'],
         u: 'The cooling fan, or its wiring.',
         c: 'Cut power 30 seconds once; if it returns, call.',
       },
       e302: {
-        t: 'E302 and the oven shuts off',
+        t: 'A code and the oven shuts off',
         s: ['coolfan', 'fuse', 'board'],
         u: 'Overheating, often a stalled cooling fan.',
         c: 'Don\'t keep restarting it. Let it cool.',

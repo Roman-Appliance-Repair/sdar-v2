@@ -95,7 +95,7 @@ export const wolfWallOven: CutawayData = {
   negParts: ['sensor', 'fan'],
   negLbl: { a: 'Good', b: 'Years later' },
   negCap: {
-    sensor: 'A sensor bent and baked dark. F3, F4 or an oven that drifts off temperature.',
+    sensor: 'A sensor bent and baked dark. A sensor code or an oven that drifts off temperature.',
     fan: 'A convection element burnt through. Convection modes go cold, bake still works.',
   },
   parts: {
@@ -120,8 +120,8 @@ export const wolfWallOven: CutawayData = {
     sensor: {
       c: 'Heat · technician',
       n: 'Temperature sensor',
-      b: 'Tells the board how hot the cavity is (part 815572).',
-      w: 'F3 open, F4 shorted. $280 to $440.',
+      b: 'Tells the board how hot the cavity is.',
+      w: 'A sensor code or a drifting temperature. $280 to $440.',
     },
     fan: {
       c: 'Heat · technician',
@@ -138,7 +138,7 @@ export const wolfWallOven: CutawayData = {
     bake: {
       c: 'Heat · technician',
       n: 'Hidden bake element',
-      b: 'Bottom heat under the floor (part 811452).',
+      b: 'Bottom heat under the floor.',
       w: 'Slow preheat, pale bottoms: $420 to $680.',
     },
     gasket: {
@@ -157,7 +157,7 @@ export const wolfWallOven: CutawayData = {
       c: 'Door · technician',
       n: 'Door and latch',
       b: 'Triple glass; the latch locks for self-clean.',
-      w: 'F1: latch fault. Glass $460 to $760.',
+      w: 'Stuck locked: latch fault. Glass $460 to $760.',
     },
     blower: {
       c: 'Cooling · technician',
@@ -168,8 +168,8 @@ export const wolfWallOven: CutawayData = {
     board: {
       c: 'Controls · technician',
       n: 'Control board',
-      b: 'Relays switch each element (part 807052 family).',
-      w: 'RELAY STUCK: $580 to $920.',
+      b: 'Relays switch each element.',
+      w: 'An element that stays on with the controls off: $580 to $920.',
     },
     insulation: {
       c: 'Body · technician',
@@ -224,7 +224,7 @@ export const wolfWallOven: CutawayData = {
       t: `The ${t('sensor', 'sensor')} reports the temperature, and the board switches elements to hold it.`,
       sc: 'A drifting sensor: runs hot or cold.',
       cool: ['sensor'], view: 'front',
-      s: 'F3 or F4 if the reading is lost.',
+      s: 'A code if the reading is lost.',
     },
     {
       t: `The ${t('blower', 'cooling blower')} keeps the electronics cool through the ${t('vent', 'vent')}.`,
@@ -236,7 +236,7 @@ export const wolfWallOven: CutawayData = {
     {
       t: `Note the code on the ${t('controls', 'display')}.`,
       glow: ['controls'], view: 'front',
-      s: 'F1, F3, F4 or RELAY STUCK point straight at a part.',
+      s: 'Write down the exact code before you call.',
     },
     {
       t: `No heat or slow preheat: the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,
@@ -275,19 +275,19 @@ export const wolfWallOven: CutawayData = {
         c: 'Check with an oven thermometer on the middle rack.',
       },
       codes: {
-        t: 'F3 or F4',
+        t: 'Sensor code',
         s: ['sensor', 'harness'],
-        u: 'Sensor circuit open (F3) or shorted (F4).',
+        u: 'The sensor circuit: the sensor or its harness.',
         c: 'Turn the breaker off for 30 seconds once.',
       },
       latch: {
-        t: 'F1 or door locked',
+        t: 'Door locked',
         s: ['door'],
         u: 'A stuck self-clean latch.',
         c: 'Let it cool fully; don\'t force the door.',
       },
       relay: {
-        t: 'RELAY STUCK',
+        t: 'Element stays on',
         s: ['board'],
         u: 'A relay on the board welded closed.',
         c: 'Switch the breaker off and call.',

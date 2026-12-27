@@ -228,7 +228,7 @@ export const whirlpoolDryer: CutawayData = {
     {
       t: `Less air means hotter air. The ${t('thermostat', 'cycling thermostat')} cuts the heat more often and drying takes longer.`,
       glow: ['thermostat', 'element'], flows: ['fHeat'],
-      s: 'Long dry times. Most electric Whirlpools now show AF, a restricted-airflow warning.',
+      s: 'Long dry times. Many electric Whirlpools with a display show AF, a restricted-airflow warning.',
     },
     {
       t: `The exhaust gets too hot and the ${t('fuse', 'thermal fuse')} opens. It is a one-time part: it does not reset.`,

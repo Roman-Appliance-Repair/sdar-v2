@@ -177,7 +177,7 @@ export const thermadorRange: CutawayData = {
       c: 'Oven · technician',
       n: 'Temperature sensor',
       b: 'The probe the control reads to hold the set temperature.',
-      w: 'After years of cycling it drifts and reads 15 to 25°F off. We check with our own thermocouple and replace it past 10°F; the part is $165.',
+      w: 'After years of cycling it drifts and the oven runs hot or cold. We check it with our own thermocouple before replacing it; the part is $165.',
     },
     convection: {
       c: 'Oven · technician',
@@ -237,7 +237,7 @@ export const thermadorRange: CutawayData = {
       c: 'Controls · technician',
       n: 'Wire harness',
       b: 'Connects the main oven control with the simmer and broiler boards.',
-      w: 'ERROR COMM: the control isn\'t hearing a secondary board. A loose or chafed harness first, then the board.',
+      w: 'A code on the display: write it down with the model and serial. A loose or chafed harness comes before any board.',
     },
   },
   brew: [
@@ -325,9 +325,9 @@ export const thermadorRange: CutawayData = {
         c: 'Nothing to check yourself beyond a clean, dry burner.',
       },
       comm: {
-        t: 'ERROR COMM, F1 or E15',
+        t: 'A code on the display',
         s: ['harness', 'simmer'],
-        u: 'COMM is the control not hearing a board; F1 a stuck touchpad; E15 moisture or a short at the control.',
+        u: 'Thermador treats an E with a number as a fault code. Write it down; we read it against your model before naming a part.',
         c: 'Power off at the breaker a few minutes, then call.',
       },
       temp: {

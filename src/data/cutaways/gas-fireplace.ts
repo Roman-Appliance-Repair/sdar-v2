@@ -139,7 +139,7 @@ export const gasFireplace: CutawayData = {
       c: 'Safety · technician',
       n: 'Thermocouple',
       b: 'A rod the pilot flame wraps. Heat makes a few millivolts that hold the safety valve open. Most fireplaces also have a thicker thermopile here that powers the main valve and the switch.',
-      w: 'Below about 14 mV the valve won\'t hold, so the pilot goes out when you let go of the knob. Below 350 mV the thermopile can\'t open the main burner. Replacement usually $200 to $340.',
+      w: 'Below the valve\'s minimum the thermocouple can\'t hold it, so the pilot goes out when you let go of the knob. Below about 325 mV with the pilot alone the thermopile can\'t open the main burner. Replacement usually $200 to $340.',
     },
     lines: {
       c: 'Gas',
@@ -204,7 +204,7 @@ export const gasFireplace: CutawayData = {
     },
     {
       t: `Keep holding for 30 to 60 seconds while the flame heats the ${t('thermocouple', 'thermocouple')}. Its millivolts take over and hold the valve open.`,
-      sc: 'Oxidized thermocouple in a weak flame: under 14 mV, and the pilot dies when you let go.',
+      sc: 'Oxidized thermocouple in a weak flame: its output drops, and the pilot dies when you let go.',
       glow: ['thermocouple', 'pilot'], flows: ['fSense'], view: 'pilot',
       s: 'Let go too early and it goes out.',
     },
@@ -240,10 +240,10 @@ export const gasFireplace: CutawayData = {
     {
       t: `A weak flame doesn't wrap the ${t('thermocouple', 'thermocouple')}, and years of heat have oxidized its tip anyway.`,
       glow: ['thermocouple'], flows: ['fSense'], view: 'pilot',
-      s: 'Healthy: well above 18 mV.',
+      s: 'Healthy: well above the valve\'s minimum.',
     },
     {
-      t: `Below about 14 mV the magnet in the ${t('valve', 'gas valve')} can't hold. Let go of the knob and the pilot goes out.`,
+      t: `When its output falls too low, the magnet in the ${t('valve', 'gas valve')} can't hold. Let go of the knob and the pilot goes out.`,
       cool: ['valve'], view: 'unit',
       s: 'Lights, then dies on release: the classic sign.',
     },

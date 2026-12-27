@@ -23,31 +23,29 @@ const description = "Rational SCC Service codes explained: Service 10, 13, 14, 2
 
 // One row per code. `op` = what the kitchen can safely do; `tech` = what we do.
 const codes = [
-  { code: "Service 10", id: "service-10", meaning: "Steam-generator (SC) pump reports a high water level.", op: "Check that the SC pump drain hose is not kinked or blocked and that the unit drain flows freely.", tech: "Clear or replace the pump hose, test the SC pump and level electrode. Frequent on scaled units." },
+  { code: "Service 10", id: "service-10", meaning: "The steam generator was not pumped out during its automatic self-clean (SC-Automatic).", op: "Check that the SC pump drain hose is not kinked or blocked and that the unit drain flows freely.", tech: "Clear or replace the pump hose and test the SC (drain) pump, which may be blocked or defective." },
   { code: "Service 11", id: "service-11", meaning: "CDS (water flow) sensor sending too many pulses.", op: "Look for water leaking under or behind the unit.", tech: "Check the level electrode and the water path for leaks, replace the sensor if needed." },
   { code: "Service 12", id: "service-12", meaning: "CDS (water flow) sensor sends no signal.", op: "Make sure the water supply valve is fully open.", tech: "Check water pressure and the sensor signal path." },
   { code: "Service 13", id: "service-13", meaning: "Steam generator is not refilling during steam mode.", op: "Confirm water supply is on and the inlet filter is not clogged.", tech: "Check the level electrode signal to the board, inlet valve and scale in the generator." },
-  { code: "Service 14", id: "service-14", meaning: "Level electrode does not recognize water.", op: "Nothing safe beyond confirming water supply. Very soft or reverse-osmosis water can cause this.", tech: "Clean or replace the electrode, check water treatment. Scale on the electrode is the usual cause in LA." },
+  { code: "Service 14", id: "service-14", meaning: "Level electrode does not recognize water.", op: "Nothing safe beyond confirming water supply. Very soft or reverse-osmosis water can cause this.", tech: "Check the water conductivity and the water treatment (reverse osmosis water can be too pure for the electrode to sense), then the electrode itself." },
   { code: "Service 20.x", id: "service-20", meaning: "Defective thermocouple (the number after the dot tells which sensor).", op: "Cooking may be limited. Note the full number shown.", tech: "Replace the named thermocouple." },
-  { code: "Service 23 / 24", id: "service-23", meaning: "Solid-state relay short circuit: 23 on the steam heating, 24 on the hot-air heating.", op: "Turn the unit off. Do not keep running it.", tech: "Replace the relay and check the heating element it feeds." },
   { code: "Service 25", id: "service-25", meaning: "Water flow during CleanJet cleaning is not right.", op: "Check the water supply is fully open, then run the cleaning again. Cooking is usually still possible.", tech: "Check water pressure, inlet valve, cleaning nozzle and flow sensor." },
-  { code: "Service 26 / 27", id: "service-26", meaning: "Drain valve problem: 26 permanently closed, 27 will not close during start-up.", op: "For 27, run a rinse or abort program once.", tech: "Replace the drain valve assembly if it repeats." },
+  { code: "Service 26 / 27", id: "service-26", meaning: "Drain valve cannot find its open position (26) or its closed position (27).", op: "Note the number and call; the drain valve is initialised and tested in the service menus.", tech: "Initialise the drain valve, run the function test, and replace the drain valve assembly if it still fails." },
   { code: "Service 28", id: "service-28", meaning: "Steam generator is over-temperature (above 356°F).", op: "Let it cool. The message clears when the generator drops below 230°F.", tech: "If it repeats, the generator is usually scaled or not refilling: descale and check the fill." },
   { code: "Service 29", id: "service-29", meaning: "Control board is over-temperature (above 185°F).", op: "Clean the air filter under the control panel and make sure nothing blocks the vents.", tech: "Check the cooling fan and control-panel gasket." },
   { code: "Service 30", id: "service-30", meaning: "Unit is running in emergency humidity control.", op: "You can keep cooking, but results may be uneven.", tech: "Repair or replace the humidity measurement." },
-  { code: "Service 31.x", id: "service-31", meaning: "Faulty core temperature probe.", op: "Cook without the probe if you must; HACCP core-temp logging will be missing.", tech: "Repair or replace the probe." },
-  { code: "Service 32 / 33", id: "service-32", meaning: "Gas units: ignition box fault.", op: "Check the gas supply valve is open. Do not keep resetting a gas fault.", tech: "Check ignition box, wiring and gas valve." },
+  { code: "Service 31.x", id: "service-31", meaning: "Faulty core temperature probe.", op: "Note the full number. Most cooking processes will not run with a faulty core probe.", tech: "Repair or replace the probe." },
+  { code: "Service 32 / 33", id: "service-32", meaning: "Gas units: no flame detected after ignition (32), or still none after three resets (33).", op: "Check the gas supply valve is open. Do not keep resetting a gas fault.", tech: "Check the ignition wire, ignition box, gas valve and gas supply." },
   { code: "Service 34.xx", id: "service-34", meaning: "Internal bus (communication) signal problem between boards.", op: "Power the unit off and on once.", tech: "Inspect bus cables, plugs and connections, then the boards." },
   { code: "Service 36 / 37", id: "service-36", meaning: "Differential pressure sensor P1 defective (36) or out of range (37).", op: "Nothing safe to do yourself.", tech: "Check the sensor hoses, replace the sensor if needed." },
-  { code: "Service 40", id: "service-40", meaning: "Care pump broken or care container underfilled.", op: "Check the Care tablet/container and outlet hose, then complete a successful rinse.", tech: "Replace the care pump if the message returns." },
-  { code: "Service 41 / 42 / 43", id: "service-41", meaning: "Cleaning solenoid valves blocked, defective or passing water continuously.", op: "Run the abort / rinse program once.", tech: "Clear or replace the solenoid valve and hoses." },
-  { code: "Service 100", id: "service-100", meaning: "Defective SC pump or calcified level electrode.", op: "Run the abort program.", tech: "Descale, clean the electrode, replace the pump if needed." },
+  { code: "Service 40", id: "service-40", meaning: "Care pump does not pump enough care liquid into the steam generator.", op: "Check that the hose from the care pump is not kinked, then complete a successful rinse program.", tech: "Replace the care pump if the message returns." },
+  { code: "Service 41 / 42", id: "service-41", meaning: "No water flow during CleanJet+care: 41 from solenoid Y3 (moistening nozzle), 42 from solenoid Y4 (care).", op: "Complete a successful rinse program to reset it.", tech: "Test the solenoid valve, descale the nozzle and pipe, or clear the hose to the care container." },
 ];
 
 const faqs = [
   {
     q: "What does Service 10 mean on a Rational oven?",
-    a: "On a Rational SelfCookingCenter, Service 10 means the steam-generator (SC) pump reports a high water level. Start with the free check: make sure the SC pump drain hose is not kinked or blocked and the drain flows. If Service 10 comes back, the pump or the level electrode needs a technician, and in Los Angeles hard water the usual root cause is scale. Our techs come same-day; the $120 commercial diagnostic is waived when you approve the repair."
+    a: "On a Rational SelfCookingCenter, Service 10 means the steam generator was not pumped out during its automatic self-clean. Start with the free check: make sure the SC pump drain hose is not kinked or blocked and the drain flows. If Service 10 comes back, the SC pump itself may be blocked or defective and needs a technician. Our techs come same-day; the $120 commercial diagnostic is waived when you approve the repair."
   },
   {
     q: "What does Service 25 mean on a Rational oven?",
@@ -58,12 +56,12 @@ const faqs = [
     a: "Service 34 (shown as 34 plus a number) is an internal communication fault between the boards inside the oven. Turn the unit off and on once. If it returns, the bus cables and plugs need inspection, and if they are fine, one of the boards. It is not something to fix with the panel open in a working kitchen."
   },
   {
-    q: "My iCombi Pro shows a message but not these numbers. Does this list apply?",
-    a: "Not exactly. The numbers on this page are from the SelfCookingCenter (SCC and SCC WE) generation, which is still the largest group of Rational ovens in Los Angeles kitchens. iCombi Pro and iCombi Classic use a newer message system and describe the fault in words on the screen. Take a photo of the message and the model plate and text it to us or read it to us on the phone; we tell you whether it is safe to keep cooking before the tech arrives."
+    q: "My iCombi Pro shows a Service message. Does this list apply?",
+    a: "Not exactly. The numbers on this page are from the SelfCookingCenter (SCC and SCC WE) generation, which is still the largest group of Rational ovens in Los Angeles kitchens. The iCombi Pro also shows numbered Service messages with a short description, but its list is not identical (for example, its Service 43 is an internal water supply fault). Take a photo of the message and the model plate and text it to us or read it to us on the phone; we tell you whether it is safe to keep cooking before the tech arrives."
   },
   {
     q: "Can I keep cooking with a Rational service message on?",
-    a: "Often yes. Many service messages limit one function (steam, cleaning, the core probe) and let the oven keep working in other modes. Turn the oven off and call if you see a relay short circuit (Service 23 or 24), a gas ignition fault, a smell of burning, or water on the floor."
+    a: "Often yes. Many service messages limit one function (steam, cleaning, the core probe) and let the oven keep working in other modes. Turn the oven off and call if you see a gas ignition fault (Service 32 or 33), a smell of burning, or water on the floor."
   },
   {
     q: "How much does it cost to fix a Rational error code?",
@@ -133,8 +131,8 @@ const schemaJsons = [
     <p class="section-number">Read this first</p>
     <h2>A Rational "Service" message names the part that failed, not just "something is wrong."</h2>
     <p><strong>Write down the full number, including anything after the dot (Service 20.3, Service 34.12), and take a photo of the model plate.</strong> That is what a technician needs to bring the right part on the first visit. Many messages let the oven keep cooking in other modes, so a message during service does not always mean the night is over.</p>
-    <p>The numbers below are the SelfCookingCenter (SCC and SCC WE) generation, still the most common Rational ovens in Los Angeles kitchens. iCombi Pro and iCombi Classic describe faults in words on the screen instead; for those, send us a photo of the screen and we tell you what it means.</p>
-    <p>In Los Angeles, a large share of Rational messages (Service 10, 13, 14, 28, 100) trace back to one thing: scale in the steam generator from hard water. Regular descaling prevents most of them. See <a href="/brands/rational/">Rational oven repair</a> for the descaling schedule we recommend.</p>
+    <p>The numbers below are the SelfCookingCenter (SCC and SCC WE) generation, still the most common Rational ovens in Los Angeles kitchens. The iCombi Pro shows numbered Service messages too, with a short description, but its list differs; send us a photo of the screen and we tell you what it means.</p>
+    <p>Several Rational messages are about the steam generator and its water: Service 10 (not pumped out), 13 (not refilling), 14 (level electrode cannot sense the water, often very soft or RO water) and 28 (generator over temperature, where Rational says to check the element for scale). Regular descaling on hard Los Angeles water prevents a lot of trouble. See <a href="/brands/rational/">Rational oven repair</a> for the descaling schedule we recommend.</p>
   </div>
 </section>
 
@@ -161,8 +159,7 @@ const schemaJsons = [
     <p class="section-number">When to stop</p>
     <h2>Turn the oven off and call if you see any of these</h2>
     <ul class="bullet-list">
-      <li><strong>Service 23 or 24</strong> — a heating relay is shorted. Running on means risking the heating element too.</li>
-      <li><strong>Service 32 or 33 on a gas unit</strong> — ignition fault. Do not keep resetting it.</li>
+      <li><strong>Service 32 or 33 on a gas unit</strong> — no flame after ignition. Do not keep resetting it.</li>
       <li>Any message together with a burning smell, water on the floor, or the breaker tripping.</li>
     </ul>
     <p>For everything else, one power cycle and the check in the table is fine. If the same message returns, resetting it again only hides the fault.</p>

@@ -134,7 +134,7 @@ export const samsungRange: CutawayData = {
       c: 'Controls · technician',
       n: 'Back guard and display',
       b: 'Clock, oven settings and any code.',
-      w: 'C-24 with the oven still heating: cut power at the breaker.',
+      w: 'C-24: the oven heated faster than normal. Clear the vent at the back of the cooktop first.',
     },
     glass: {
       c: 'Cooktop · you can check',
@@ -170,7 +170,7 @@ export const samsungRange: CutawayData = {
       c: 'Oven · technician',
       n: 'Temperature sensor',
       b: 'Tells the board how hot the oven is.',
-      w: 'C-10 or SE, or runs hot or cold: $200 to $340.',
+      w: 'C-10 during cooking, or runs hot or cold: $200 to $340.',
     },
     convfan: {
       c: 'Convection · technician',
@@ -397,7 +397,7 @@ export const samsungRange: CutawayData = {
         c: 'Check both halves of the breaker.',
       },
       temp: {
-        t: 'Runs hot or cold, C-10 or SE',
+        t: 'Runs hot or cold, C-10 during cooking',
         s: ['sensor', 'gasket'],
         u: 'A drifted sensor or a leaky gasket.',
         c: 'Use an oven thermometer on the middle rack.',

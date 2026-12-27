@@ -84,7 +84,7 @@ export const vikingWallOven: CutawayData = {
     { cls: 'v', text: 'Cooling air' },
   ],
   idle: 'Tap any part on either picture, or run a bake and follow the power from the board to the elements.',
-  lead: 'Two walk-throughs: how a Viking wall oven bakes and self-cleans, and the order our techs check one that runs cold, stays locked or shows F02.',
+  lead: 'Two walk-throughs: how a Viking wall oven bakes and self-cleans, and the order our techs check one that runs cold, stays locked or shows a probe code.',
   card: {
     cap: 'How to read it',
     title: 'Every part you can see is clickable',
@@ -98,7 +98,7 @@ export const vikingWallOven: CutawayData = {
   negParts: ['sensor', 'fan'],
   negLbl: { a: 'Good', b: 'Years later' },
   negCap: {
-    sensor: 'A sensor bent and baked dark. F02, or an oven off temperature.',
+    sensor: 'A sensor bent and baked dark. A probe code, or an oven off temperature.',
     fan: 'A convection element burnt through. Convection cold, bake still works.',
   },
   parts: {
@@ -106,7 +106,7 @@ export const vikingWallOven: CutawayData = {
       c: 'Controls · you can check',
       n: 'Control panel',
       b: 'Modes, temperatures and E or F codes.',
-      w: 'Write down anything on the display, F02 included, before you call. Control board $680 to $940, display $425 to $620.',
+      w: 'Write down anything on the display before you call. Control board $680 to $940, display $425 to $620.',
     },
     latch: {
       c: 'Door · technician',
@@ -124,7 +124,7 @@ export const vikingWallOven: CutawayData = {
       c: 'Heat · technician',
       n: 'Temperature sensor',
       b: 'Tells the board how hot the cavity is.',
-      w: 'F02, or an oven off temperature: $200 to $340.',
+      w: 'A probe code, or an oven off temperature: $200 to $340.',
     },
     fan: {
       c: 'Heat · technician',
@@ -237,7 +237,7 @@ export const vikingWallOven: CutawayData = {
     },
     {
       t: `The ${t('sensor', 'sensor')} reports the temperature; the board holds it.`,
-      sc: 'A drifting sensor: F02 or an off bake.',
+      sc: 'A drifting sensor: a probe code or an off bake.',
       cool: ['sensor'], view: 'front',
       s: 'Checked against resistance, not guessed.',
     },
@@ -251,7 +251,7 @@ export const vikingWallOven: CutawayData = {
     {
       t: `Read the code on the ${t('controls', 'panel')}.`,
       glow: ['controls'], view: 'front',
-      s: 'F02 points at the probe.',
+      s: 'Write it down before you call.',
     },
     {
       t: `No heat: the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,

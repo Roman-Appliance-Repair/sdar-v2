@@ -276,7 +276,7 @@ export const amanaDryer: CutawayData = {
     {
       t: `Check the vent: no ${t('foil', 'crushed foil')}, a clear ${t('wallbox', 'wall vent')} and a flap that opens outside.`,
       glow: ['foil', 'wallbox'], view: 'vent',
-      s: 'A lint-clogged vent is also a leading cause of house fires.',
+      s: 'Failure to clean is the leading factor in dryer fires.',
     },
     {
       t: `Vent clear and still cold: the ${t('tfuse', 'thermal fuse')} has almost always blown.`,

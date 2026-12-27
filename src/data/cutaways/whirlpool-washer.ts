@@ -136,7 +136,7 @@ export const whirlpoolWasher: CutawayData = {
       c: 'Water · you can check',
       n: 'Detergent drawer',
       b: 'Water from the inlet valve washes detergent through here into the tub.',
-      w: 'F8E2 means the dispenser motor or a clog, $220 to $360. Too much or non-HE soap shows as Sud.',
+      w: 'F8E2 means a dispenser system fault or a clog, $220 to $360. Too much or non-HE soap shows as Sud.',
     },
     door: {
       c: 'Door',
@@ -166,7 +166,7 @@ export const whirlpoolWasher: CutawayData = {
       c: 'Door · technician',
       n: 'Door lock',
       b: 'Locks the door before water goes in and keeps it locked until the drum stops.',
-      w: 'F5E2 is a lock fault, F5E3 a door that won\'t unlock: door interlock $260 to $440.',
+      w: 'F5E2 and F5E3 are door lock faults: door interlock $260 to $440.',
     },
     filter: {
       c: 'Drain · you can check',
@@ -202,7 +202,7 @@ export const whirlpoolWasher: CutawayData = {
       c: 'Drive · technician',
       n: 'Drive motor',
       b: 'Under the tub; turns the drum through the belt.',
-      w: 'F7E1 (old F51) is a motor or speed fault, $340 to $620.',
+      w: 'F7E1 is a motor speed sensing fault, $340 to $620.',
     },
     pump: {
       c: 'Drain · technician',

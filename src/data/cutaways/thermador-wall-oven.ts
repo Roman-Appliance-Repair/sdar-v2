@@ -97,7 +97,7 @@ export const thermadorWallOven: CutawayData = {
   negParts: ['sensor', 'fan'],
   negLbl: { a: 'Good', b: 'Years later' },
   negCap: {
-    sensor: 'A sensor bent and baked dark. E3, E4, F3 or F4, or an oven off temperature.',
+    sensor: 'A sensor bent and baked dark. A sensor code, or an oven off temperature.',
     fan: 'A convection element burnt through. Convection cold, bake still works.',
   },
   parts: {
@@ -111,7 +111,7 @@ export const thermadorWallOven: CutawayData = {
       c: 'Door · technician',
       n: 'Self-clean latch',
       b: 'Where the lock hook holds the door during self-clean.',
-      w: 'E1 or F9: the latch and its motor.',
+      w: 'Stuck locked: the latch and its motor.',
     },
     broil: {
       c: 'Heat · technician',
@@ -123,7 +123,7 @@ export const thermadorWallOven: CutawayData = {
       c: 'Heat · technician',
       n: 'Temperature sensor',
       b: 'Tells the board how hot the cavity is.',
-      w: 'E3/E4 or F3/F4: $200 to $340.',
+      w: 'Runs hot or cold, or one oven cold: $200 to $340.',
     },
     fan: {
       c: 'Heat · technician',
@@ -165,7 +165,7 @@ export const thermadorWallOven: CutawayData = {
       c: 'Lower oven · technician',
       n: 'Lower oven',
       b: 'Its own elements and sensor.',
-      w: 'E3 or E4 shuts off heat in one cavity.',
+      w: 'A sensor fault shuts off heat in one cavity.',
     },
     blower: {
       c: 'Cooling · technician',
@@ -177,13 +177,13 @@ export const thermadorWallOven: CutawayData = {
       c: 'Controls · technician',
       n: 'Relay board',
       b: 'Relays switch each element, fan and the latch.',
-      w: 'Fd on older ovens. $520 to $780.',
+      w: 'An element that won\'t switch on or off. $520 to $780.',
     },
     lockmotor: {
       c: 'Door · technician',
       n: 'Latch motor',
       b: 'Drives the self-clean lock; switches report its position.',
-      w: 'Stuck locked or E1: $440 to $640.',
+      w: 'Stuck locked: $440 to $640.',
     },
     insulation: {
       c: 'Body · technician',
@@ -236,9 +236,9 @@ export const thermadorWallOven: CutawayData = {
     },
     {
       t: `The ${t('sensor', 'sensor')} reports the temperature; the board holds it.`,
-      sc: 'A drifting sensor: E3, E4 or an off bake.',
+      sc: 'A drifting sensor: a code or an off bake.',
       cool: ['sensor'], view: 'front',
-      s: 'F3 or F4 on older ovens.',
+      s: 'Checked against resistance, not guessed.',
     },
     {
       t: `For self-clean the ${t('lockmotor', 'latch motor')} locks the ${t('latch', 'door')}; the ${t('blower', 'blower')} keeps the electronics cool.`,
@@ -250,7 +250,7 @@ export const thermadorWallOven: CutawayData = {
     {
       t: `Read the code on the ${t('controls', 'panel')}.`,
       glow: ['controls'], view: 'front',
-      s: 'E1, E3, E4, F2, F3, F4, F9, Fd.',
+      s: 'Write it down with which oven shows it.',
     },
     {
       t: `No heat: the ${t('bake', 'bake')} and ${t('broil', 'broil')} elements.`,
@@ -283,7 +283,7 @@ export const thermadorWallOven: CutawayData = {
         c: 'Check the breaker; try broil.',
       },
       cavity: {
-        t: 'E3 or E4, one oven cold',
+        t: 'One oven cold',
         s: ['sensor', 'lower', 'harness'],
         u: 'That cavity\'s sensor or heating circuit.',
         c: 'Note which oven shows the code.',
@@ -295,7 +295,7 @@ export const thermadorWallOven: CutawayData = {
         c: 'Check with an oven thermometer.',
       },
       locked: {
-        t: 'E1, F9 or door locked',
+        t: 'Door locked',
         s: ['lockmotor', 'latch'],
         u: 'The latch motor or its switches.',
         c: 'Let it cool fully; don\'t force the door.',

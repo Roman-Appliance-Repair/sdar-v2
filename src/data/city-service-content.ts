@@ -37,7 +37,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     tier: 'PREMIUM',
     neighborhoods: ['Sunset Strip', 'Norma Triangle', 'West Hollywood West', 'Tri-West', 'Beverly Center area'],
     climateNote: "Mediterranean climate, marine layer reaches the Strip during May-Gray and June-Gloom; warm dry summers stress refrigeration sealed systems.",
-    waterNote: "LADWP serves West Hollywood with moderate to hard water (12-18 grains per gallon TDS). Scaling on dishwashers and washers shows up at year 3-5 without descaling PM.",
+    waterNote: "LADWP serves West Hollywood with moderately hard water (roughly 6-14 grains per gallon, depending on source). Scaling on dishwashers and washers shows up at year 3-5 without descaling PM.",
     homeStock: "Mid-century apartments, condos, and 1920s-50s Spanish + craftsman bungalows. Premium built-in refrigerators (Sub-Zero, Miele) common in Sunset Strip estates and Norma Triangle.",
     serviceContext: "Premium service expectations. Same-day priority dispatch on the West Hollywood route from the West Hollywood branch.",
     branchSlug: 'west-hollywood'
@@ -46,7 +46,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     tier: 'ULTRA-PREMIUM',
     neighborhoods: ['Beverly Park', 'Trousdale Estates', 'Beverly Hills Flats', 'Beverly Hills Post Office (90210 Holmby)', 'Coldwater Canyon'],
     climateNote: "Mediterranean. Beverly Park and Trousdale at higher elevation see less marine layer than the Flats; summer heat puts more thermal load on refrigerator condensers in Trousdale.",
-    waterNote: "Beverly Hills operates its own water utility with relatively soft water (5-10 grains per gallon). Less scaling on dishwashers and washers than LADWP-served neighbors.",
+    waterNote: "Beverly Hills operates its own water utility. Scale still builds on dishwashers and washers without periodic descaling.",
     homeStock: "Pre-war estates, 1960s-80s rebuilds, contemporary trophy properties. Built-in Sub-Zero, Wolf, Miele, Gaggenau, La Cornue installations standard. Service expectations the highest in LA.",
     serviceContext: "Ultra-premium service expectations. Beverly Hills branch dispatches white-glove protocol on every visit — booties on flooring, drop cloths, no-trace work.",
     branchSlug: 'beverly-hills'
@@ -55,7 +55,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     tier: 'GENERAL',
     neighborhoods: ['Hancock Park', 'Mid-City', 'Silver Lake', 'Los Feliz', 'Echo Park', 'Koreatown', 'Downtown LA', 'Hollywood', 'Brentwood'],
     climateNote: "Mediterranean climate across the basin. Hancock Park and west side see marine layer; eastside and downtown run hotter summer temperatures.",
-    waterNote: "LADWP serves most of LA with moderately hard water (12-18 grains per gallon). Scaling on water-heated appliances year 3-5 without descaling PM.",
+    waterNote: "LADWP serves most of LA with moderately hard water (roughly 6-14 grains per gallon, depending on source). Scaling on water-heated appliances year 3-5 without descaling PM.",
     homeStock: "Full spectrum: pre-war estates in Hancock Park, mid-century in Silver Lake and Los Feliz, condos and apartments downtown, single-family across the basin. Brand mix correlates to neighborhood.",
     serviceContext: "Same-day dispatch from our Los Angeles branch. We cover neighborhoods and cities across Los Angeles County.",
     branchSlug: 'los-angeles'
@@ -63,7 +63,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
   'pasadena': {
     tier: 'MID-TIER-NE',
     neighborhoods: ['Old Pasadena', 'South Lake', 'San Marino-adjacent', 'Bungalow Heaven', 'Madison Heights', 'Linda Vista'],
-    climateNote: "Hotter and drier than westside LA. Foothill Mediterranean — temperatures run 8-12°F warmer than coastal LA in summer, stressing refrigerator condenser performance.",
+    climateNote: "Hotter and drier than westside LA. Foothill Mediterranean — summer temperatures run well above coastal LA, stressing refrigerator condenser performance.",
     waterNote: "Foothill Municipal Water District plus Pasadena Water and Power; moderately hard water. Scaling on dishwashers and washers similar to LADWP areas.",
     homeStock: "Significant Craftsman + bungalow + Spanish revival inventory; 1910s-1940s construction common with original built-in cabinetry and updated appliances. Sub-Zero retrofits in older built-ins are routine.",
     serviceContext: "Pasadena branch covers Pasadena, Glendale, Alhambra, Arcadia, San Marino, Monrovia, San Gabriel, South Pasadena, Highland Park, Eagle Rock, La Cañada, Atwater Village, Silver Lake, Los Feliz, Temple City.",
@@ -129,8 +129,8 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
   'burbank': {
     tier: 'GENERAL',
     neighborhoods: ['Toluca Lake (Burbank-adjacent)', 'Magnolia Park', 'Rancho Equestrian District', 'Burbank Hills', 'Media District'],
-    climateNote: "Mediterranean San Fernando Valley climate; runs 5-10°F warmer than westside LA in summer. Refrigerator condenser stress moderate. Less marine layer than coastal LA.",
-    waterNote: "Burbank Water and Power; moderately hard water similar to LADWP (12-18 grains per gallon). Scaling on dishwashers and washers at year 3-5 without descaling PM.",
+    climateNote: "Mediterranean San Fernando Valley climate; runs warmer than westside LA in summer. Refrigerator condenser stress moderate. Less marine layer than coastal LA.",
+    waterNote: "Burbank Water and Power; moderately hard water similar to LADWP. Scaling on dishwashers and washers at year 3-5 without descaling PM.",
     homeStock: "Mix: 1920s-1940s craftsman + Spanish revival in older neighborhoods (Magnolia Park, Toluca Lake-adjacent), 1970s-2000s tract single-family in Burbank Hills, condos near Media District. Brand mix correlates to neighborhood.",
     serviceContext: "Dispatched from our Los Angeles branch. Burbank's Hollywood-adjacent industry plus residential mix produces high service-call volume.",
     branchSlug: 'los-angeles'
@@ -139,7 +139,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     tier: 'GENERAL',
     neighborhoods: ['Adams Hill', 'Rossmoyne', 'Verdugo Woodlands', 'Glendale Galleria area', 'Brand Park area', 'Northwest Glendale'],
     climateNote: "Foothill Mediterranean climate; warmer summers than westside LA, cool winter mornings, occasional Santa Ana wind events. Refrigerator condenser stress moderate.",
-    waterNote: "Glendale Water and Power; moderately hard water (12-18 grains per gallon). Scaling on dishwashers, washers, ice makers year 3-5 typical without PM.",
+    waterNote: "Glendale Water and Power; moderately hard water. Scaling on dishwashers, washers, ice makers year 3-5 typical without PM.",
     homeStock: "Significant Spanish revival + Mediterranean inventory in Rossmoyne and Adams Hill; mid-century in Northwest Glendale; 1970s-2000s tracts in Verdugo Woodlands. Strong Armenian-American demographic with premium-mid appliance preferences.",
     serviceContext: "Dispatched from our Pasadena branch. Glendale's $85K+ median household income drives premium-mid brand mix; we see Bosch, KitchenAid, GE Profile alongside Whirlpool standard tier.",
     branchSlug: 'pasadena'
@@ -176,7 +176,7 @@ export const CITY_DESCRIPTORS: Record<string, CityDescriptor> = {
     tier: 'PREMIUM',
     neighborhoods: ['Hollywood Hills above-Sunset', 'Outpost Estates', 'Whitley Heights', 'Hollywood proper', 'Franklin Village', 'Beachwood Canyon', 'Larchmont Village (Hollywood-adjacent)'],
     climateNote: "Mediterranean basin climate. Hollywood Hills above-Sunset sits at elevation, less marine layer, warmer summer afternoons stress refrigerator condensers more than the basin floor. Hollywood proper runs basin-typical with marine layer May-June.",
-    waterNote: "LADWP serves Hollywood with moderately hard water (12-18 grains per gallon). Hard-water descaling on dishwashers and washers year 3-5 standard; ice maker filter service annual.",
+    waterNote: "LADWP serves Hollywood with moderately hard water (roughly 6-14 grains per gallon, depending on source). Hard-water descaling on dishwashers and washers year 3-5 standard; ice maker filter service annual.",
     homeStock: "Two-tier mix. Hollywood Hills above-Sunset is ultra-premium territory: Outpost Estates, Whitley Heights, Beachwood Canyon — Sub-Zero, Wolf, Miele, Thermador, La Cornue installations standard in custom kitchens, often integrated with Sub-Zero Designer columns and matched Wolf rangetops. Hollywood proper is mid-premium entertainment-industry mix: Bosch, KitchenAid, GE Profile, Samsung premium are common alongside the tier-mixed condo and apartment inventory.",
     serviceContext: "Dispatched from our West Hollywood branch (323) 870-4790. Hollywood is distinct from West Hollywood — different city boundaries, different incorporation, common confusion among new residents. We service both with the same West Hollywood branch infrastructure; same-day priority dispatch across the Hollywood Hills above-Sunset estate corridor and the Hollywood proper apartment-and-condo density.",
     branchSlug: 'west-hollywood'
@@ -189,7 +189,7 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
     shortName: 'refrigerator',
     failurePatterns: [
       { title: 'Sealed-system refrigerant leak (year 6-10).', detail: 'EPA 608 Universal certified work required. Diagnostic with electronic leak detector or UV dye, repair, evacuate to 500 microns, recharge to spec. $585-985.' },
-      { title: 'Compressor failure (year 8-12 mid-tier, year 12-18 premium).', detail: '$580-1,200 replacement on standard top-freezer + side-by-side; built-in Sub-Zero / Wolf compressor work runs $1,200-2,400.' },
+      { title: 'Compressor failure (year 8-12 mid-tier, year 12-18 premium).', detail: '$580-1,200 replacement on standard top-freezer + side-by-side; built-in Sub-Zero compressor work runs $1,200-2,400.' },
       { title: 'Defrost system (heater + termination thermostat + timer).', detail: 'Frost buildup on evaporator coils, freezer over-cools, fresh-food side warms. $280-540.' },
       { title: 'Condenser fan motor (year 6-10).', detail: '$340-540. Hot inland climates accelerate fan motor wear.' },
       { title: 'Evaporator fan motor (year 6-10).', detail: '$280-440. Symptom: fresh-food side won\'t cool properly even though freezer is fine.' },
@@ -197,11 +197,11 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
       { title: 'Ice maker assembly (year 6-9).', detail: '$285-485. Dispenser solenoid year 7-10 ($180-280).' },
       { title: 'Water inlet valve / supply line.', detail: 'Most common ice and water dispenser failure. $245-385.' }
     ],
-    brandPoolUltraPremium: ['Sub-Zero', 'Wolf', 'Miele', 'Thermador', 'Gaggenau', 'Viking', 'Liebherr', 'Marvel'],
+    brandPoolUltraPremium: ['Sub-Zero', 'Miele', 'Thermador', 'Gaggenau', 'Viking', 'Liebherr', 'Marvel'],
     brandPoolPremium: ['Sub-Zero', 'Miele', 'Thermador', 'KitchenAid', 'Bosch', 'Viking', 'Fisher & Paykel', 'U-Line'],
     brandPoolGeneral: ['Whirlpool', 'GE', 'LG', 'Samsung', 'KitchenAid', 'Frigidaire', 'Bosch', 'Sub-Zero'],
     brandPoolInland: ['Whirlpool', 'GE', 'Samsung', 'LG', 'Frigidaire', 'KitchenAid', 'Maytag'],
-    honestOpinion: "If your refrigerator is year 12+ and the compressor just failed on a mid-tier brand (Whirlpool, GE, Samsung, LG), the math usually says replace, not repair. Compressor + labor at $880-1,400 on a $1,400-2,200 unit at end of design life is borderline. Premium built-in (Sub-Zero, Wolf) at year 12+ usually still justifies repair because chassis is built for 18-25 year service.",
+    honestOpinion: "If your refrigerator is year 12+ and the compressor just failed on a mid-tier brand (Whirlpool, GE, Samsung, LG), the math usually says replace, not repair. Compressor + labor at $880-1,400 on a $1,400-2,200 unit at end of design life is borderline. Premium built-in (Sub-Zero) at year 12+ usually still justifies repair; Sub-Zero says its refrigerators are tested to handle at least 20 years of everyday use.",
     pricingTable: [
       { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
       { repair: 'Door gasket replacement', cost: '$180 to $280' },
@@ -230,8 +230,8 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
       { title: 'Door switch (year 6-9).', detail: '$120-220. Dryer won\'t start, control board reads door open even when closed.' },
       { title: 'Lint screen / cabinet airflow.', detail: 'Annual deep cleaning service prevents fire risk and extends component life.' }
     ],
-    brandPoolUltraPremium: ['Miele', 'Asko', 'LG SteamFresh', 'Whirlpool', 'KitchenAid'],
-    brandPoolPremium: ['LG', 'Samsung', 'Whirlpool', 'Maytag', 'KitchenAid', 'Bosch', 'Miele', 'Speed Queen', 'Asko', 'Fisher & Paykel'],
+    brandPoolUltraPremium: ['Miele', 'Asko', 'LG SteamFresh', 'Whirlpool'],
+    brandPoolPremium: ['LG', 'Samsung', 'Whirlpool', 'Maytag', 'Bosch', 'Miele', 'Speed Queen', 'Asko', 'Fisher & Paykel'],
     brandPoolGeneral: ['Whirlpool', 'Maytag', 'GE', 'LG', 'Samsung', 'Frigidaire', 'Kenmore'],
     brandPoolInland: ['Whirlpool', 'Maytag', 'GE', 'Samsung', 'LG', 'Frigidaire'],
     honestOpinion: "Annual vent cleaning is the single highest-leverage maintenance on dryers. Lint accumulation in the vent is the leading cause of premature thermal fuse trips, heating element burnout, and dryer fires. We charge $140-220 for vent cleaning service; you save money on parts replacement plus reduce fire risk. Some shops won't recommend this because it's lower margin than parts work.",
@@ -263,7 +263,7 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
       { title: 'Drain hose blockage / kink.', detail: '$120-180 service. Can mimic drain pump failure symptoms; we test the cheap diagnosis first.' },
       { title: 'Detergent dispenser / overdose.', detail: 'Excessive sudsing leak. $80-160 dispenser cleaning + customer education.' }
     ],
-    brandPoolUltraPremium: ['Miele', 'Asko', 'LG WashTower', 'Whirlpool', 'KitchenAid'],
+    brandPoolUltraPremium: ['Miele', 'Asko', 'LG WashTower', 'Whirlpool'],
     brandPoolPremium: ['LG', 'Samsung', 'Whirlpool', 'Maytag', 'Bosch', 'Miele', 'Speed Queen', 'Asko', 'Fisher & Paykel'],
     brandPoolGeneral: ['Whirlpool', 'Maytag', 'GE', 'LG', 'Samsung', 'Speed Queen', 'Frigidaire'],
     brandPoolInland: ['Whirlpool', 'Maytag', 'GE', 'Samsung', 'LG', 'Speed Queen', 'Frigidaire'],
@@ -300,7 +300,7 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
     brandPoolPremium: ['Bosch', 'Miele', 'KitchenAid', 'Thermador', 'LG', 'Samsung', 'Asko', 'Fisher & Paykel'],
     brandPoolGeneral: ['Whirlpool', 'KitchenAid', 'Bosch', 'GE', 'LG', 'Samsung', 'Frigidaire', 'Maytag'],
     brandPoolInland: ['Whirlpool', 'KitchenAid', 'GE', 'Bosch', 'LG', 'Samsung', 'Frigidaire'],
-    honestOpinion: "About 30 percent of dishwasher service calls in LA hard-water areas (San Fernando Valley, Pasadena, Inland Empire) resolve at descaling service ($120-220), not parts replacement. Some shops will quote a $385 inlet valve or $280 wash arm assembly on a unit that just needs descaling. We test descaling first because that's the actual issue 30 percent of the time. Annual descaling PM extends heating element life from year 7-10 to year 10-15 in hard-water areas.",
+    honestOpinion: "About 30 percent of dishwasher service calls in LA hard-water areas (San Fernando Valley, Pasadena, Inland Empire) resolve at descaling service ($120-220), not parts replacement. Some shops will quote a $385 inlet valve or $280 wash arm assembly on a unit that just needs descaling. We test descaling first because that's the actual issue 30 percent of the time. Annual descaling PM also helps the heating element last longer in hard-water areas.",
     pricingTable: [
       { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
       { repair: 'Descaling service (hard-water areas)', cost: '$120 to $220' },
@@ -328,7 +328,7 @@ export const SERVICE_DESCRIPTORS: Record<string, ServiceDescriptor> = {
       { title: 'Door hinge sag (year 6-9).', detail: '$120-220 service. Door doesn\'t close fully, heat loss, latch issues.' },
       { title: 'Self-clean lock mechanism (year 7-10).', detail: '$180-280 replacement. Oven stuck locked after self-clean cycle, or won\'t enter self-clean.' }
     ],
-    brandPoolUltraPremium: ['Wolf', 'Miele', 'Sub-Zero (Cove dishwasher partner)', 'Thermador', 'Gaggenau', 'La Cornue', 'Viking', 'BlueStar', 'Bertazzoni', 'Hestan', 'ILVE'],
+    brandPoolUltraPremium: ['Wolf', 'Miele', 'Thermador', 'Gaggenau', 'La Cornue', 'Viking', 'BlueStar', 'Bertazzoni', 'Hestan', 'ILVE'],
     brandPoolPremium: ['Wolf', 'Miele', 'Thermador', 'KitchenAid', 'Bosch', 'Viking', 'BlueStar', 'Bertazzoni'],
     brandPoolGeneral: ['Whirlpool', 'GE', 'KitchenAid', 'LG', 'Samsung', 'Frigidaire', 'Maytag', 'Wolf (premium pockets)'],
     brandPoolInland: ['Whirlpool', 'GE', 'KitchenAid', 'Samsung', 'LG', 'Frigidaire', 'Maytag'],
@@ -371,7 +371,7 @@ SERVICE_DESCRIPTORS['stove-repair'] = {
   brandPoolPremium: ['Wolf', 'Thermador', 'Viking', 'KitchenAid', 'Bosch', 'BlueStar', 'Bertazzoni'],
   brandPoolGeneral: ['Whirlpool', 'GE', 'KitchenAid', 'LG', 'Samsung', 'Frigidaire', 'Maytag', 'Wolf'],
   brandPoolInland: ['Whirlpool', 'GE', 'KitchenAid', 'Samsung', 'LG', 'Frigidaire', 'Maytag'],
-  honestOpinion: "Most stove calls resolve at the surface burner igniter or oven thermostat — about 65 percent of LA stove service in our experience falls in the $220-440 single-component range. Premium tier (Wolf, Thermador, Viking, La Cornue) at year 12+ usually still justifies repair because chassis is built for 18-25 year service. Mid-tier free-standing ranges at year 12+ with multiple aging components typically lean replace.",
+  honestOpinion: "Most stove calls resolve at the surface burner igniter or oven thermostat — about 65 percent of LA stove service in our experience falls in the $220-440 single-component range. Premium tier (Wolf, Thermador, Viking, La Cornue) at year 12+ usually still justifies repair because these ranges are built for long service (Wolf rates its appliances for 20-plus years of everyday use). Mid-tier free-standing ranges at year 12+ with multiple aging components typically lean replace.",
   pricingTable: [
     { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
     { repair: 'Burner head deep cleaning service', cost: '$120 to $200' },
@@ -431,7 +431,7 @@ SERVICE_DESCRIPTORS['range-hood-repair'] = {
     { title: 'Light bulb / LED panel (year 4-8).', detail: 'Halogen or LED bulb burnout. $80-180 service.' },
     { title: 'Filter saturation / replacement.', detail: 'Mesh aluminum filters: cleaning service. Charcoal recirculating filters: replacement every 3-6 months. $40-120 PM service.' },
     { title: 'Speed control switch (year 6-9).', detail: 'Speed selector unresponsive or stuck. $180-280 replacement.' },
-    { title: 'Make-up air integration issues (newer construction).', detail: 'Hood over 400 CFM requires make-up air per CA Title 24. Diagnostic + plumber/HVAC referral.' },
+    { title: 'Make-up air integration issues (newer construction).', detail: 'Larger hoods can trigger a building-code make-up air requirement. Diagnostic + plumber/HVAC referral.' },
     { title: 'Ductless conversion (older homes, no exterior vent).', detail: 'Charcoal filter conversion service. $180-380.' },
     { title: 'Damper / backdraft mechanism (year 6-9).', detail: '$220-380. Backdraft prevents outdoor air intrusion.' },
     { title: 'Control board (year 8-11).', detail: '$385-580 replacement.' }
@@ -462,7 +462,7 @@ SERVICE_DESCRIPTORS['microwave-repair'] = {
   shortName: 'microwave',
   failurePatterns: [
     { title: 'Magnetron tube failure (year 6-9).', detail: 'Microwave runs but doesn\'t heat food. Magnetron is the most expensive single component. $260-440 on countertop, $385-580 on built-in.' },
-    { title: 'Door switch / interlock (year 5-8).', detail: 'Microwave won\'t start because control reads door open. Three switches in series typically; $120-220 replacement.' },
+    { title: 'Door switch / interlock (year 5-8).', detail: 'Microwave won\'t start because control reads door open. Typically a primary and a secondary interlock plus a monitor switch; $120-220 replacement.' },
     { title: 'High-voltage capacitor / diode (year 7-10).', detail: 'Cyclic burnout from age. $180-340 service.' },
     { title: 'Turntable motor (year 7-10).', detail: 'Plate doesn\'t rotate, food cooks unevenly. $120-220 motor replacement.' },
     { title: 'Control board / touchpad (year 7-10).', detail: 'Buttons unresponsive, displays error or random behavior. $280-540 replacement.' },
@@ -505,7 +505,7 @@ SERVICE_DESCRIPTORS['wall-oven-repair'] = {
     { title: 'Self-clean lock mechanism (year 7-10).', detail: '$220-380 replacement. Common Wolf, Miele, Thermador failure pattern.' },
     { title: 'Door hinge sag (year 6-9).', detail: '$180-280 service. Heavy wall-oven door hinges wear faster than free-standing.' }
   ],
-  brandPoolUltraPremium: ['Wolf', 'Miele', 'Thermador', 'Gaggenau', 'Sub-Zero (Cove)', 'La Cornue', 'Viking', 'BlueStar', 'Bertazzoni', 'Hestan', 'ILVE'],
+  brandPoolUltraPremium: ['Wolf', 'Miele', 'Thermador', 'Gaggenau', 'La Cornue', 'Viking', 'BlueStar', 'Bertazzoni', 'Hestan', 'ILVE'],
   brandPoolPremium: ['Wolf', 'Miele', 'Thermador', 'KitchenAid', 'Bosch', 'Viking', 'Jenn-Air', 'BlueStar', 'Bertazzoni'],
   brandPoolGeneral: ['Whirlpool', 'KitchenAid', 'GE', 'Wolf', 'Bosch', 'LG', 'Samsung', 'Frigidaire'],
   brandPoolInland: ['Whirlpool', 'KitchenAid', 'GE', 'LG', 'Samsung', 'Frigidaire'],
@@ -548,7 +548,7 @@ SERVICE_DESCRIPTORS['freezer-repair'] = {
   brandPoolPremium: ['Sub-Zero', 'Miele', 'Liebherr', 'KitchenAid', 'Bosch', 'Frigidaire Professional', 'Fisher & Paykel', 'U-Line'],
   brandPoolGeneral: ['Whirlpool', 'GE', 'Frigidaire', 'LG', 'Samsung', 'Maytag', 'Sub-Zero', 'KitchenAid'],
   brandPoolInland: ['Whirlpool', 'GE', 'Frigidaire', 'Samsung', 'LG', 'Maytag'],
-  honestOpinion: "Year 12+ standalone chest or upright freezer with compressor failure on mid-tier (Whirlpool, GE, Frigidaire) is usually replace, not repair. $880-1,400 compressor on a $400-800 chest freezer at end of design life doesn't pencil. Built-in Sub-Zero columns at year 12+ usually justify repair because chassis is built for 18-25 year service and the install cost makes replacement prohibitive.",
+  honestOpinion: "Year 12+ standalone chest or upright freezer with compressor failure on mid-tier (Whirlpool, GE, Frigidaire) is usually replace, not repair. $880-1,400 compressor on a $400-800 chest freezer at end of design life doesn't pencil. Built-in Sub-Zero columns at year 12+ usually justify repair: Sub-Zero says its units are tested to handle at least 20 years of everyday use, and the install cost makes replacement prohibitive.",
   pricingTable: [
     { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
     { repair: 'Drain line cleaning service', cost: '$120 to $220' },
@@ -583,7 +583,7 @@ SERVICE_DESCRIPTORS['ice-maker-repair'] = {
   brandPoolPremium: ['Sub-Zero', 'U-Line', 'Marvel', 'Scotsman', 'KitchenAid', 'GE Monogram'],
   brandPoolGeneral: ['Whirlpool', 'GE', 'KitchenAid', 'LG', 'Samsung', 'Sub-Zero', 'Frigidaire', 'Maytag'],
   brandPoolInland: ['Whirlpool', 'GE', 'KitchenAid', 'Samsung', 'LG', 'Frigidaire'],
-  honestOpinion: "About 35 percent of LA ice maker calls resolve at filter replacement plus descaling — no parts work needed. LA hard water (300-400 mg/L TDS) saturates filters and deposits scale on evaporator surfaces faster than manufacturer maintenance schedules assume. We test filter and descale before quoting parts; the diagnostic visit ($89) catches root cause for many operators who thought they had a major component failure.",
+  honestOpinion: "About 35 percent of LA ice maker calls resolve at filter replacement plus descaling — no parts work needed. LA water (roughly 190-630 mg/L TDS, depending on source) saturates filters and deposits scale on evaporator surfaces faster than manufacturer maintenance schedules assume. We test filter and descale before quoting parts; the diagnostic visit ($89) catches root cause for many operators who thought they had a major component failure.",
   pricingTable: [
     { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
     { repair: 'Water filter replacement', cost: '$40 to $80 + filter' },
@@ -645,7 +645,7 @@ SERVICE_DESCRIPTORS['garbage-disposal-repair'] = {
     { title: 'Drain line clog (separate from disposal).', detail: 'Plumbing trap clog confused with disposal failure. $180-280 plumbing service or referral.' },
     { title: 'Sink flange leak (year 5-8).', detail: '$180-280 reseal. Plumber\'s putty or rubber gasket dries out over time, water leaks under sink.' },
     { title: 'Switch failure (year 7-10).', detail: '$120-220. Wall switch or air-switch sensor stops engaging disposal.' },
-    { title: 'Continuous-feed vs batch-feed differences.', detail: 'Continuous-feed (most common) uses wall switch; batch-feed (some KitchenAid) uses lid sensor. Different failure patterns.' },
+    { title: 'Continuous-feed vs batch-feed differences.', detail: 'Continuous-feed (most common) uses a wall switch; batch-feed models start only with the stopper in place. Different failure patterns.' },
     { title: 'Discharge tube corrosion (year 8-12).', detail: '$120-220 replacement. Mounting flange seal compromised.' },
     { title: 'Hard-water scaling on internal grinding components.', detail: 'Year 4-6 LA hard water typical onset. Reduces grinding efficiency. Limited internal cleaning options; usually leads to unit replacement at year 8+.' }
   ],
@@ -688,7 +688,7 @@ SERVICE_DESCRIPTORS['range-repair'] = {
   brandPoolPremium: ['Wolf', 'Thermador', 'Bertazzoni', 'Viking', 'KitchenAid', 'GE Cafe', 'BlueStar'],
   brandPoolGeneral: ['Whirlpool', 'GE', 'KitchenAid', 'LG', 'Samsung', 'Frigidaire', 'Maytag', 'Wolf'],
   brandPoolInland: ['Whirlpool', 'GE', 'KitchenAid', 'Samsung', 'LG', 'Frigidaire', 'Maytag'],
-  honestOpinion: "Range and stove are often confused — a stove typically refers to the cooking surface only, while a range is the integrated cooking surface plus oven below. Premium tier (Wolf, Thermador, La Cornue, Bertazzoni, Viking) at year 12+ usually justifies repair because chassis is built for 18-25 year service and replacement requires kitchen modification. Mid-tier free-standing ranges at year 12+ with multiple aging components typically lean replace; a $1,200-2,400 retail GE Cafe with $800-1,200 cumulative repair at end of design life is borderline.",
+  honestOpinion: "Range and stove are often confused — a stove typically refers to the cooking surface only, while a range is the integrated cooking surface plus oven below. Premium tier (Wolf, Thermador, La Cornue, Bertazzoni, Viking) at year 12+ usually justifies repair because these ranges are built for long service and replacement requires kitchen modification. Mid-tier free-standing ranges at year 12+ with multiple aging components typically lean replace; a $1,200-2,400 retail GE Cafe with $800-1,200 cumulative repair at end of design life is borderline.",
   pricingTable: [
     { repair: 'Diagnostic ($89, applied toward repair)', cost: '$89' },
     { repair: 'Burner head cleaning service', cost: '$120 to $200' },

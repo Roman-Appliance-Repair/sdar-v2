@@ -150,7 +150,7 @@ export const subZeroRefrigerator: CutawayData = {
       c: 'Cooling · technician',
       n: 'Evaporators and defrost',
       b: 'One cold coil behind the rear panel of each side, each on its own circuit, with a defrost heater that clears the frost a few times a day.',
-      w: 'A defrost fault buries the coil in frost and that side warms up. EC 20, 21 and 24 are defrost faults. A full manual defrost is a safe first step.',
+      w: 'A defrost fault buries the coil in frost and that side warms up. A full manual defrost is a safe first step.',
     },
     baskets: {
       c: 'Freezer',
@@ -162,13 +162,13 @@ export const subZeroRefrigerator: CutawayData = {
       c: 'Controls · you can check',
       n: 'Control panel',
       b: 'Sets both temperatures and shows service messages.',
-      w: 'On BI units, holding colder and unit on/off together opens the diagnostic mode on serials starting 181. EC 05 to 07 are temperature sensors, EC 40 and 50 mean a compressor has run too long.',
+      w: 'On 600 and 700 Series units, EC 05 and EC 06 are refrigerator temperature and thermistor faults, and EC 40 and EC 50 mean the freezer or refrigerator compressor has run too long. Classic (BI) units log three-part codes such as 15 2 00.',
     },
     rfan: {
       c: 'Cooling · technician',
       n: 'Fresh-food evaporator fan',
       b: 'Moves the cold air from the refrigerator\'s own evaporator through the shelves and drawers.',
-      w: 'The most common Sub-Zero call: warm refrigerator, cold freezer. A worn bearing often buzzes or grinds first. The current part is 7012007.',
+      w: 'The most common Sub-Zero call: warm refrigerator, cold freezer. A worn bearing often buzzes or grinds first. We match the fan to your serial tag.',
     },
     shelves: {
       c: 'Refrigerator',
@@ -216,7 +216,7 @@ export const subZeroRefrigerator: CutawayData = {
       c: 'Controls · technician',
       n: 'Control board',
       b: 'Reads the sensors, runs both compressors, the fans, defrost and the ice maker.',
-      w: 'The current board 7041549 supersedes nine earlier numbers, so we match it to your serial. Main board usually $440 to $680.',
+      w: 'Board part numbers get superseded over the years, so we match it to your serial. Main board usually $440 to $680.',
     },
     valve: {
       c: 'Water · technician',
@@ -283,7 +283,7 @@ export const subZeroRefrigerator: CutawayData = {
       s: 'A frosted coil means a defrost fault behind the fan problem.',
     },
     {
-      t: `New fan (7012007) in, coil cleared, then we watch the refrigerator side pull down before we leave. Only if it doesn\'t do the ${t('relay', 'start components')} and compressor get looked at.`,
+      t: `New fan in, coil cleared, then we watch the refrigerator side pull down before we leave. Only if it doesn\'t do the ${t('relay', 'start components')} and compressor get looked at.`,
       cool: ['rfan', 'relay'], view: 'front',
       s: 'Most of these end at the fan, not the sealed system.',
     },

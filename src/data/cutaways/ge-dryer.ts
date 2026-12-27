@@ -205,7 +205,7 @@ export const geDryer: CutawayData = {
     element: {
       c: 'Heat · technician',
       n: 'Heating element',
-      b: 'A nichrome coil inside the heater housing. A good coil reads roughly 8 to 15 ohms.',
+      b: 'A nichrome coil inside the heater housing. A good coil shows continuity on a meter; a burned one reads open.',
       w: 'When a coil burns open, the dryer tumbles cold. Typically wears out at 8 to 12 years, faster with a choked vent. $285 to $425.',
     },
     highlimit: {
@@ -285,7 +285,7 @@ export const geDryer: CutawayData = {
       t: `Out the ${t('exhaust', 'outlet')}, along the ${t('ventduct', 'vent duct')} and through the ${t('walljoint', 'wall')}.`,
       sc: 'A crushed, packed duct: the heat has nowhere to go.',
       cool: ['exhaust', 'ventduct', 'walljoint'], flows: ['fVent', 'fOut'], view: 'vent',
-      s: 'A clogged vent is also a leading cause of house fires.',
+      s: 'Failure to clean is the leading factor in dryer fires.',
     },
   ],
   steam: [
