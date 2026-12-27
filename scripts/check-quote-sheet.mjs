@@ -601,7 +601,8 @@ for (const file of SHEET_SOURCES) {
   // → 1182 Bertazzoni range and Whirlpool electric cooktop interactive cutaways (2026-12-26).
   // → 1183 /services/cooktop-repair/kitchenaid-parts-diagram/ interactive cutaway (2026-12-27).
   // → 1184 /services/cooktop-repair/bosch-parts-diagram/ interactive induction cutaway (2026-12-27).
-  check('dist contains the expected 1184 rendered pages', real.length === 1184, `found ${real.length}`);
+  // → 1185 /services/refrigerator-repair/liebherr-parts-diagram/ interactive cutaway (2026-12-27).
+  check('dist contains the expected 1185 rendered pages', real.length === 1185, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
