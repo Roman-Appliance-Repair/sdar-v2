@@ -603,7 +603,8 @@ for (const file of SHEET_SOURCES) {
   // → 1184 /services/cooktop-repair/bosch-parts-diagram/ interactive induction cutaway (2026-12-27).
   // → 1185 /services/refrigerator-repair/liebherr-parts-diagram/ interactive cutaway (2026-12-27).
   // → 1186 /services/range-repair/bosch-parts-diagram/ interactive cutaway (2026-12-27).
-  check('dist contains the expected 1186 rendered pages', real.length === 1186, `found ${real.length}`);
+  // → 1188 /services/freezer-repair/sub-zero-parts-diagram/ + /brands/sub-zero-freezer-repair/ (2026-12-28).
+  check('dist contains the expected 1188 rendered pages', real.length === 1188, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;
