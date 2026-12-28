@@ -1,0 +1,201 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
+import { mergeCredentials } from '../../data/credentials-schema';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
+import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
+
+const title = "Hisense Refrigerator Repair Los Angeles — Same Day";
+const description = "Hisense refrigerator warm, leaking or not making ice? We repair French door, side-by-side and top freezer models across Southern California. $89 diagnostic.";
+const canonical = "https://samedayappliance.repair/brands/hisense-refrigerator-repair/";
+
+const faqs = [
+  {
+    "q": "Which Hisense refrigerators do you repair?",
+    "a": "Full-size ones: French door, four-door, bottom freezer, side-by-side and top freezer. The model number is on a label inside the fresh food section. For a mini fridge a repair usually costs more than a new one, and we'll say so on the phone."
+  },
+  {
+    "q": "Why is my Hisense fridge warm but the freezer is cold?",
+    "a": "The cold is made in the freezer and a fan pushes it up. A stopped fan or a coil buried in frost warms the fridge first. Clear the vents, make sure the drawer closes, and call us if it's still warm the next day."
+  },
+  {
+    "q": "Is my Hisense still under warranty?",
+    "a": "The Hisense refrigerator manuals we've seen list one year of parts and labor and five years of parts on the sealed system, which includes the compressor. Terms differ by model. If you're inside that, call Hisense first with the receipt."
+  },
+  {
+    "q": "Is a Hisense refrigerator worth repairing?",
+    "a": "For a relay, a fan, a gasket, a drain or a water valve, usually yes. For a compressor out of warranty ($900 to $1,500), often not, because a new refrigerator can cost about the same. We tell you which side of that line you're on before you spend more."
+  },
+  {
+    "q": "Can you get Hisense parts?",
+    "a": "For most common repairs, yes. We check with your model and serial number and tell you before you approve anything. If a part can't be had any more, we say so."
+  },
+  {
+    "q": "How do I find the error code?",
+    "a": "Unplug the refrigerator for a minute, plug it back in and watch the display. On the HRF266N6CSE, the service manual says codes show for the first four minutes. Take a photo and send it with your model number."
+  },
+  {
+    "q": "Are you Hisense's factory service?",
+    "a": "No, we're an independent repair company. For warranty work, contact Hisense. For everything else, call us."
+  }
+];
+
+const schemaJsons = [
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "Hisense Refrigerator Repair",
+    "provider": { "@id": canonical + "#org" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "description": "Hisense refrigerator repair: French door, four-door, bottom freezer, side-by-side and top freezer models. Fans, defrost parts, drains, gaskets, ice makers, water valves and control boards.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
+      { "@type": "ListItem", "position": 3, "name": "Hisense Refrigerator Repair", "item": canonical }
+    ]
+  }
+];
+
+// Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
+// Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
+// SSOT: src/data/credentials-schema.ts + src/data/business-hours.ts.
+const wave46OrgSchema = mergeCredentials({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': canonical + '#org',
+  name: 'Same Day Appliance Repair',
+  url: canonical,
+  priceRange: '$$',
+  openingHoursSpecification: OPENING_HOURS_SCHEMA,
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County' },
+    { '@type': 'AdministrativeArea', name: 'Orange County' },
+    { '@type': 'AdministrativeArea', name: 'Ventura County' },
+    { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
+    { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
+  ],
+  location: BRANCH_LOCATIONS_GEO_NEUTRAL
+});
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>Hisense refrigerator getting warm? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
+
+  <ServiceHero
+    logoSlug="hisense"
+    section="brands"
+    slug="hisense-refrigerator-repair"
+    eyebrow={"Hisense · French Door, Side-by-Side, Top Freezer"}
+    title={"Hisense Refrigerator Repair Across Southern California"}
+    subtitle={description}
+    heroImageTitle={"Hisense Refrigerator Repair"}
+  />
+
+  <BrandBranchesGrid />
+
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>Worth fixing? Often, yes</h2>
+    <p>A Hisense refrigerator costs less than most, and that changes the question. It isn't only what's broken. It's whether the repair makes sense. A fan, a relay or a clogged drain, almost always. A compressor on a seven-year-old fridge, probably not. You'll hear that from us before you pay for anything beyond the diagnostic.</p>
+    <p>Look at the date on the receipt first. The Hisense manuals we've seen give one year on parts and labor and five years of parts on the sealed system. If you're inside that, start with Hisense.</p>
+    <p>Want to see what's behind the panels? Our <a href="/services/refrigerator-repair/hisense-parts-diagram/">interactive Hisense refrigerator parts diagram</a> shows a French door model open and from behind, with every part explained. We're independent, we fit genuine OEM parts matched by model and serial number, and every repair carries a 90-day warranty.</p>
+  </div></section>
+
+  <section class="section alt"><div class="wrap">
+    <h2>What goes wrong, and what you can try first</h2>
+    <div class="fail-block"><h3>The freezer is cold, the fridge is warm</h3><p>All the cold is made in the freezer. A fan sends it up. Move the food away from the vents and listen: with the drawer open or closed, you should hear a soft whir at some point. Silence or a grinding noise is the fan. A white wall of frost is the defrost.</p></div>
+    <div class="fail-block"><h3>Everything is warm</h3><p>Pull the plug and vacuum the condenser at the bottom of the back. Then plug it in and wait a day. If you hear a click every few minutes and nothing else, the start relay is the first suspect, and it's one of the cheaper repairs.</p></div>
+    <div class="fail-block"><h3>Water inside, under the crisper drawers</h3><p>The defrost drain has frozen or clogged. We thaw it, flush it and find out why it froze. Mopping works for about a day.</p></div>
+    <div class="fail-block"><h3>No ice, or a weak stream of water</h3><p>Start with the filter. On the HRF254N6TSE its light blinks after about 300 gallons. Then check the supply valve behind the fridge, and whether the line got kinked when somebody pushed the fridge back.</p></div>
+    <div class="fail-block"><h3>A code on the display</h3><p>Write it down with the model number. In the service manual for the HRF266N6CSE, F1 is a fan, Ec or Er is lost communication between the display and the main board, and Eb is the ice maker. Codes tell us where to start measuring. They don't tell us which part to buy.</p></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>What Hisense refrigerator repair typically costs</h2>
+    <p>The diagnostic is $89, waived when you go ahead with the repair. You get the price in writing before we start.</p>
+    <table class="price-table">
+      <tr><th>Repair</th><th>Typical range</th><th>Notes</th></tr>
+      <tr><td>Condenser cleaning with diagnostic</td><td>$160 – $260</td><td>You can also do it yourself</td></tr>
+      <tr><td>Start relay</td><td>$180 – $280</td><td>Clicking, no cooling</td></tr>
+      <tr><td>Door gasket</td><td>$220 – $380</td><td></td></tr>
+      <tr><td>Drain clearing and defrost check</td><td>$220 – $360</td><td>Water under the crispers</td></tr>
+      <tr><td>Water inlet valve</td><td>$240 – $380</td><td>Models with ice or water</td></tr>
+      <tr><td>Condenser fan</td><td>$260 – $420</td><td></td></tr>
+      <tr><td>Evaporator fan</td><td>$280 – $440</td><td>Freezer cold, fridge warm</td></tr>
+      <tr><td>Ice maker module</td><td>$280 – $440</td><td>After filter and valve</td></tr>
+      <tr><td>Defrost heater and sensor</td><td>$320 – $480</td><td></td></tr>
+      <tr><td>Main control board</td><td>$380 – $580</td><td></td></tr>
+      <tr><td>Compressor</td><td>$900 – $1,500</td><td>Check the warranty first</td></tr>
+    </table>
+    <p class="small">Compare with a new one: <a href="/services/refrigerator-repair/how-long-do-refrigerators-last/">how long refrigerators last</a>.</p>
+  </div></section>
+
+  <section class="section alt"><div class="wrap narrow">
+    <h2>Related pages</h2>
+    <ul class="related-links">
+      <li><a href="/services/refrigerator-repair/hisense-parts-diagram/">Hisense refrigerator parts diagram →</a></li>
+      <li><a href="/services/refrigerator-repair/">All refrigerator repair →</a></li>
+      <li><a href="/services/refrigerator-repair/not-cooling/">Refrigerator not cooling →</a></li>
+      <li><a href="/price-list/refrigerator-repair-cost/">Refrigerator repair cost →</a></li>
+      <li><a href="/brands/asko/">Asko repair, a Hisense-owned brand →</a></li>
+    </ul>
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>Hisense refrigerator repair, common questions</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
+
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>Hisense refrigerator down? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
+</Layout>
+
+<style>
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 12px 0 20px; color: var(--black); }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .hero { background: var(--black); color: #fff; padding: 42px 0 56px; } .hero h1 { color: #fff; }
+  .hero .lede { font-size: 1.06rem; color: #d7d7d7; max-width: 680px; }
+  .hero .crumb { color: #9a9a9a; font-size: 0.85rem; margin-bottom: 6px; } .hero .crumb a { color: #c9c9c9; text-decoration: none; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 700; }
+  .btn-primary { background: var(--red); color: #fff; } .btn-ghost { background: transparent; color: #fff; border: 1px solid #fff; }
+  .hero-facts { list-style: none; padding: 0; margin: 0; color: #c9c9c9; font-size: 0.95rem; }
+  .hero-facts li { padding: 6px 0; border-top: 1px solid #222; } .hero-facts li:first-child { border-top: 0; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .area-grid > div { background: #fff; border: 1px solid var(--border); padding: 16px; border-radius: 6px; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h1 { font-size: 1.9rem; } h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
+</style>

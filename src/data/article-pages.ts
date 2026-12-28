@@ -150,6 +150,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/services/ice-maker-repair/sub-zero-parts-diagram/',
   '/services/refrigerator-repair/miele-parts-diagram/',
   '/services/refrigerator-repair/liebherr-parts-diagram/',
+  '/services/refrigerator-repair/hisense-parts-diagram/',
   '/services/microwave-repair/kitchenaid-parts-diagram/',
   '/services/microwave-repair/thermador-parts-diagram/',
   '/services/refrigerator-repair/dacor-parts-diagram/',
