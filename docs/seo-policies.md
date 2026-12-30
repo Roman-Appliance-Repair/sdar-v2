@@ -376,6 +376,8 @@ Phase 2 — manual rewrite, не sweep. Фокус: brand pages (largest cluster
 **Brand pillar vs brand × category — раздельные SEO targets, не редиректы.**
 `/brands/{slug}/` = широкий brand pillar (covers full brand surface — all categories, history, models, lineup). `/brands/{slug}-{category}-repair/` = targeted combo (one category, deeper). Cross-link через internal href в обе стороны, **никогда** через 301. Если pillar redirected на одну из своих category-suffixed страниц, broad-brand search intent теряется навсегда (Google не видит pillar в индексе). Wave 40b восстановил 4 неправильно скрытых pillars (sub-zero, thermador, miele, viking) + добавил cross-link block на каждый.
 
+**Исключение (решение владельца 2026-12-30):** бренд делает только один вид техники, и pillar с combo спорят за одни запросы. Тогда остаётся одна страница, та, что выше в GSC, вторая уходит в 301. Так объединены CellarPro (остался `/brands/cellarpro-wine-cellar-repair/`), WhisperKOOL (`/brands/whisperkool/`) и Breezaire (`/brands/breezaire/`).
+
 **НЕ создавать:**
 - `/services/[category]/brands/[brand]/` — дубликат `/brands/[brand]-[category]-repair/`
 - `/areas/[city]/` (deprecated, used to exist on legacy)

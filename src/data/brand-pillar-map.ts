@@ -14,7 +14,7 @@ export const BRAND_PILLAR_MAP: Record<string, string> = {
   'BlueStar': 'bluestar',
   'Bosch': 'bosch',
   'Broan': 'broan',
-  'CellarPro': 'cellarpro',
+  'CellarPro': 'cellarpro-wine-cellar-repair',
   'Cove': 'cove',
   'Cove (Sub-Zero family)': 'cove',
   'Dacor': 'dacor',

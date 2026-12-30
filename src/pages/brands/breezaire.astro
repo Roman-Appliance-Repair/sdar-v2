@@ -1,82 +1,32 @@
 ---
-import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
-import { CSLB_CREDENTIALS } from '../../data/credentials-schema';
-// Wave 42 stub rewrite #6 — Breezaire brand pillar.
-// Scope: Breezaire wine cellar cooling, manufactured by Active Cool Industries
-// (Pennsylvania) since 1985. Series coverage: WKL (workhorse self-contained),
-// WKCE (compact / cabinet-mount, riveted-shut), WKSL (newer ductless split),
-// WKB (legacy used in Le Cache wine cabinets 1990s-2008, factory rejects).
-// Entry-to-mid-tier positioning vs WhisperKool/CellarPro premium peers.
-//
-// Disambiguation: "Breezaire" (with trailing 'e') = wine cellar cooling.
-// "Breezair" (without 'e') = Australian evaporative cooler brand, unrelated.
-// We service Breezaire wine cellar units only.
-//
-// Old placeholder incorrectly called Breezaire "a Vinotemp brand" — that's
-// wrong. Manufacturer is Active Cool Industries.
+// /brands/breezaire/. Body rewritten 2026-12-30: plain language, prices aligned with the parts diagram guides.
 
 import Layout from '../../layouts/Layout.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
-import { MAIN_PHONE, toE164 } from '../../data/branches';
+import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
+import { mergeCredentials } from '../../data/credentials-schema';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
+import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 
-const phone = MAIN_PHONE;
-const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
-const phoneHref = `tel:+1${phoneRaw}`;
+const title = "Breezaire Wine Cellar Repair Los Angeles — Same Day";
+const description = "Breezaire repair in Southern California: WKL, WKCE and WKSL wine cellar cooling units. Not cold, ice, leaks, fans. $89 diagnostic, waived with repair.";
 const canonical = "https://samedayappliance.repair/brands/breezaire/";
 
-const title = "Breezaire Appliance Repair Los Angeles — Same Day";
-const description = "Breezaire wine cellar cooling repair across LA. WKL, WKE, WKCE and WKSL series. EPA 608 + BHGS licensed. Service for any-age units, older WK and WKS too.";
-
 const faqs = [
-  {
-    q: "Is Breezaire worth repairing or should I just replace?",
-    a: "Depends on the series, the age, and the failure type. Any WKL under 5 years is almost always a repair — controller and capacitor work runs $250-$400 against $1,200-$1,800 replacement, repair wins clearly. WKL/WKCE units 5-10 years old with a single-component failure (controller only, capacitor only, drain tube only) usually still favor repair. Where replacement starts to make sense: units 12+ years old with compressor failure (compressor cost approaches a new WKL price), cabinet units that run nonstop because the enclosure is more than they can handle, and any unit with multiple compounding failures (coil leak plus controller plus drain — replace cleaner). We lay out the math both ways and let you decide."
-  },
-  {
-    q: "Can you service older Breezaire units the factory won't take back?",
-    a: "Yes — older-unit service is one of the more common reasons we get Breezaire calls in LA. Breezaire's own service instructions say not to send units over 10 years old back for factory service, and its split systems (WKS and WKSL) cannot be returned at all. Older WK, WKC and WKS units are still running in LA cellars and wine cabinets. For a 15-20 year old unit, local repair through us is the only practical path — and a $250-$400 capacitor-and-fan repair often buys another 2-3 years of life."
-  },
-  {
-    q: "Why does my Breezaire WKCE 1060 run constantly?",
-    a: "Most often the answer is: the unit is undersized for the cellar's actual cooling load. Breezaire does not rate the WKCE series for any cubic-foot volume; it is built for wine cabinets and other small enclosures. If one is cooling a closet or room, a poorly insulated cabinet, or any space set hard at 55°F in LA's summer ambient, the WKCE will run continuously trying to keep up. Two solutions: oversize replacement to a properly-sized WKL unit, or raise the cellar setpoint to 58°F to reduce duty cycle. Either resolves the constant-run problem."
-  },
-  {
-    q: "What's the difference between Breezaire and Breezair (without the 'e')?",
-    a: "Two completely unrelated products that get confused in search. Breezaire (with the trailing 'e') is the wine cellar cooling brand made by Breezaire Products Company in San Diego since 1985 — WKL, WKE, WKCE and WKSL series. Breezair (without the 'e') is an Australian evaporative cooler brand — wall-mounted whole-house 'swamp coolers' for hot dry climates, completely different product category. This page covers Breezaire wine cellar units. If you're searching for help with a wall-mounted cooler that pulls outside air through wet pads, that's Breezair, an evaporative cooler, and we repair those too: just tell us it's a swamp cooler when you call."
-  },
-  {
-    q: "How long should a Breezaire wine cellar cooling unit last in LA?",
-    a: "Residential Breezaire units typically run 5-8 years in LA service, sometimes longer with annual maintenance. That's noticeably shorter than the 10-15 year average we see on WhisperKool or CellarPro premium-tier units, and it's a known trade-off accepted at purchase: Breezaire's lower upfront cost (typical retail $800-$1,500 against $1,200-$3,500 for premium peers) means many LA cellar owners replace Breezaires every 6-7 years and the unit-to-replace cost ratio still works out favorably. Two factors extend Breezaire service life noticeably: annual condenser-coil cleaning, and avoiding chronic 55°F duty on undersized models — set point at 58°F if the unit is at the edge of its rated capacity."
-  },
-    {
-      q: "Where can I find the official Breezaire manual or warranty information?",
-      a: `The manual is on the Breezaire website: search by the model number from the rating plate. For anything under warranty, contact Breezaire first. We're an independent repair company, so call us once the warranty has ended.`
-    },
-  ];
+  {"q": "Is Breezaire the same as Breezair?", "a": "No. Breezaire, with an \"e\" at the end, cools wine cellars. Breezair is an Australian brand of evaporative coolers for houses. This page is about the wine one."},
+  {"q": "Do you repair older Breezaire units?", "a": "Yes. Breezaire asks owners not to send in units over ten years old, so a repair at home is usually the way. It makes sense if the sealed part is healthy. Fans, capacitors and controllers can be changed."},
+  {"q": "Can I just add refrigerant?", "a": "No. If it's low, it's leaking somewhere, and the leak has to be fixed first. The work needs an EPA 608 certification, which our tech has."},
+  {"q": "How big a unit do I need if I replace it?", "a": "It depends on the cellar, the insulation and the room behind it. We measure all three before we suggest a size."},
+  {"q": "Is a Breezaire worth repairing?", "a": "For most repairs, yes. If the compressor has failed, a new unit is often close in price."},
+  {"q": "What does Breezaire wine cellar repair cost?", "a": "The diagnostic is $89, waived when you go ahead. Typical ranges with parts and labor: capacitor $130 to $170, condensate pump $220 to $380, fan motor $280 to $520 and compressor $900 to $2,500. You get the exact price before we start."},
+  {"q": "Where can I find the official Breezaire manual or warranty information?", "a": "On the Breezaire website, by the model number from the label inside. Anything still under warranty should go to Breezaire first. We're an independent repair company, so call us once it has ended."},
+];
 
 const schemaJsons = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": canonical + "#service",
-    "serviceType": "Breezaire Wine Cellar Cooling Repair",
-    "name": "Breezaire Wine Cellar Cooling Repair, Same Day Appliance Repair",
-    "url": canonical,
-    "description": "Same-day Breezaire wine cellar cooling repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. WKL self-contained (1060, 2200, 3000, 4000, 6000, 8000), WKE, WKCE compact/cabinet (1060, 2200), WKSL ductless split (2200, 4000), and older WK, WKC and WKS units. Service for any-age unit, including units past Breezaire's 10-year factory return limit. EPA 608 Universal certified (#1346255700410), BHGS Registration #A49573. $89 residential diagnostic, applied toward repair.",
-    "provider": {
-      "@type": "LocalBusiness",
-      "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
-      "name": "Same Day Appliance Repair",
-      "url": "https://samedayappliance.repair/",
-      "telephone": toE164(phone),
-      "priceRange": "$$",
-      "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
-      ],
-      "legalName": "HVAC 777 LLC",
-      "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ]
-    },
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "Breezaire Wine Cellar Repair",
+    "provider": { "@id": canonical + "#org" },
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Los Angeles County" },
       { "@type": "AdministrativeArea", "name": "Orange County" },
@@ -84,255 +34,156 @@ const schemaJsons = [
       { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
       { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
     ],
-    "brand": {
-      "@type": "Brand",
-      "name": "Breezaire",
-      "sameAs": "https://breezaire.com/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "price": "89.00",
-        "priceCurrency": "USD",
-        "description": "Residential diagnostic fee, applied toward repair"
-      }
-    }
+    "description": "Breezaire repair in Southern California: WKL, WKCE and WKSL wine cellar cooling units. Not cold, ice, leaks, fans. $89 diagnostic, waived with repair.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g, '') } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
       { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
-      { "@type": "ListItem", "position": 3, "name": "Breezaire", "item": canonical }
+      { "@type": "ListItem", "position": 3, "name": "Breezaire Wine Cellar Repair", "item": canonical }
     ]
   }
-,
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "url": canonical,
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": [".intro-speakable", ".faq-item:first-of-type"]
-    }
-  }
 ];
+
+// Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
+// Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
+// SSOT: src/data/credentials-schema.ts + src/data/business-hours.ts.
+const wave46OrgSchema = mergeCredentials({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': canonical + '#org',
+  name: 'Same Day Appliance Repair',
+  url: canonical,
+  priceRange: '$$',
+  openingHoursSpecification: OPENING_HOURS_SCHEMA,
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County' },
+    { '@type': 'AdministrativeArea', name: 'Orange County' },
+    { '@type': 'AdministrativeArea', name: 'Ventura County' },
+    { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
+    { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
+  ],
+  location: BRANCH_LOCATIONS_GEO_NEUTRAL
+});
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>Breezaire wine cellar trouble? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
 
-<Fragment slot="head-scripts">
-  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
-</Fragment>
+  <ServiceHero
+    section="brands"
+    slug="breezaire"
+    eyebrow={"Breezaire · Wine Cellar Repair"}
+    title={"Breezaire Wine Cellar Repair"}
+    subtitle={description}
+    heroImageTitle={"Breezaire Wine Cellar Repair"}
+  />
 
-<ServiceHero
-  section="brands"
-  slug="breezaire"
-  eyebrow="LA · Orange · Ventura · San Bernardino · Riverside Counties"
-  title="Breezaire Wine Cellar Cooling Repair, Across Southern California"
-  subtitle="WKL self-contained · WKCE compact/cabinet · WKSL ductless split · older WK, WKC and WKS units. Service for any-age unit, including units past Breezaire's 10-year factory return limit. EPA 608 Universal, BHGS #A49573. $89 diagnostic, same day across seven Southern California counties."
-  heroImageTitle="Breezaire Wine Cellar Cooling Repair"
-  showBranches={true}
-/>
 
-<!-- 01 DISAMBIGUATION CALLOUT — placed early to resolve search confusion immediately -->
-<section class="section">
-  <div class="container narrow">
-    <div class="disambig-callout">
-      <h3>Breezaire vs Breezair — these are different brands</h3>
-      <p><strong>Breezaire (with the trailing 'e')</strong> — wine cellar cooling units made by Breezaire Products Company in San Diego since 1985. WKL, WKE, WKCE and WKSL series. <em>This is the brand we service.</em></p>
-      <p><strong>Breezair (without the 'e')</strong> — Australian evaporative ('swamp') cooler brand, completely unrelated product. Wall-mounted whole-house cooling for hot dry climates. <em>We repair evaporative coolers too; just tell us it's a swamp cooler when you call.</em></p>
-      <p>If your cooling unit is in a wine cellar, you have Breezaire. If it's a wall-mounted whole-house cooler that pulls outside air through wet pads, that's Breezair, and the rest of this page won't apply.</p>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span class="crumbs-sep">›</span>
+  <a href="/brands/">Brands</a> <span class="crumbs-sep">›</span>
+  <span aria-current="page">Wine Cellar Repair</span>
+</nav>
+  <BrandBranchesGrid />
+
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>The cellar isn't cold and the Breezaire won't shut up</h2>
+    <p>It runs and runs, because it's trying. In Los Angeles we looked at one like that, and the customer approved a new filter, a service valve, fresh refrigerant and a cleaning of both coils. Filter, coils, refrigerant. The ordinary things that keep a cellar cold.</p>
+    <p>Look at yours from the cellar side. If you see gray fuzz on the filter, wash it. If you see ice, turn the unit off and let it melt before you try anything else.</p>
+    <p>Then compare it with our <a href="/services/wine-cellar-cooling-repair/parts-diagram/">interactive wine cellar cooling diagram</a> and tell us what looks different.</p>
+  </div></section>
+
+  <section class="section alt"><div class="wrap">
+    <h2>Breezaire units we work on</h2>
+    <div class="model-grid">
+      <div class="model-card"><h3>WKL</h3><p>Through the wall, from the 1060 to the 8000.</p></div>
+      <div class="model-card"><h3>WKCE</h3><p>Compact, made for wine cabinets, not rooms. In a room it never gets to rest.</p></div>
+      <div class="model-card"><h3>WKSL and older WKS</h3><p>Split, with half of it outside.</p></div>
+      <div class="model-card"><h3>Older ones with a riveted case</h3><p>We drill the rivets out and close it with screws, so the next person has it easier.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- 02 INTRO -->
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">02, About this service</p>
-    <h2 class="section-title">Breezaire is the entry-to-mid-tier wine cellar cooling brand in our service mix — and we're often the only repair path for the legacy units.</h2>
+  <section class="section"><div class="wrap narrow">
+    <h2>What usually goes wrong</h2>
+    <p><b>Runs nonstop.</b> Dirty coils, a door that leaks air, or low refrigerant.</p>
+    <p><b>Ice on the front.</b> The filter or the fan. Then the refrigerant.</p>
+    <p><b>Hums, doesn't start.</b> The capacitor.</p>
+    <p><b>Drips into the cellar.</b> The drain tube.</p>
+    <p><b>Temperature is off.</b> The controller or its sensor.</p>
+  </div></section>
 
-    <p class="intro-speakable">Breezaire wine cellar cooling units are manufactured by Breezaire Products Company in San Diego, which has built wine cellar cooling units since 1985 and still makes today's units as exact replacements for the ones built since then. The product philosophy is different from the other premium brands: where WhisperKool emphasizes acoustic engineering and CellarPro emphasizes thermal engineering for harsh ambient conditions, Breezaire's strength is compact self-contained design at a more accessible price point. WKL units retail in the $800-$1,500 range against $1,200-$3,500 for comparable WhisperKool or CellarPro tiers — the lower entry cost is the deliberate trade-off.</p>
+  <ServiceRecentRepairs label="Breezaire wine cellar" match={{ brand: "Breezaire", include: /wine/i, commercial: false }} />
 
-    <p>The trade-off shows up in service life. Breezaire units in residential LA service typically run 5-8 years, sometimes longer with annual maintenance, but noticeably shorter than the 10-15 year average we see on WhisperKool or CellarPro premium peers. Many LA boutique cellar owners replace Breezaires every 6-7 years specifically because the unit-to-replace cost ratio still works out favorably at that cadence.</p>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>What Breezaire wine cellar repair costs</h2>
+    <p>The $89 diagnostic is waived when you approve the repair. Ranges include parts and labor.</p>
+    <table class="price-table"><thead><tr><th>Repair</th><th>Typical range (parts + labor)</th></tr></thead>
+    <tbody>
+      <tr><td>Drain tube service</td><td>$120–$180</td></tr>
+      <tr><td>Capacitor</td><td>$130–$170</td></tr>
+      <tr><td>Leak detection</td><td>$180–$280</td></tr>
+      <tr><td>Cleaning service</td><td>$185–$250</td></tr>
+      <tr><td>Condensate pump</td><td>$220–$380</td></tr>
+      <tr><td>Temperature sensor</td><td>$260–$420</td></tr>
+      <tr><td>Fan motor</td><td>$280–$520</td></tr>
+      <tr><td>Control board</td><td>$320–$640</td></tr>
+      <tr><td>Refrigerant recovery and recharge</td><td>$400–$900</td></tr>
+      <tr><td>Compressor</td><td>$900–$2,500</td></tr>
+    </tbody></table>
+    <p class="small">You get the exact price before any work starts. We use genuine OEM parts matched by model and serial number.</p>
+  </div></section>
 
-    <p>One key fact for owners of older units: <strong>Breezaire asks owners not to send units over 10 years old back for factory service, and its split systems (WKS and WKSL) cannot be returned at all.</strong> Older WK, WKC and WKS units are still running in LA cellars and wine cabinets. For a 15-20 year old unit, factory repair isn't an option — local repair through us is typically the only practical path.</p>
-  </div>
-</section>
-
-<!-- 03 SERIES COVERAGE -->
-<section class="section">
-  <div class="container">
-    <p class="section-number">03, Breezaire series we service</p>
-    <h2 class="section-title">Current and legacy lineup we keep parts for.</h2>
-
-    <p class="lead">Four product families spanning current production and discontinued legacy. Each has its own LA neighborhood concentration and its own repair economics.</p>
-
-    <div class="appliance-grid">
-      <div class="appliance-card">
-        <h3>WKL Series — The Workhorse Self-Contained</h3>
-        <p class="model-list">WKL 1060 · 2200 · 3000 · 4000 · 6000 · 8000</p>
-        <p>Through-wall self-contained, all-in-one, with the Sentry III+ controller. Breezaire's ratings: WKL 1060 up to 140 cu ft, 2200 up to 265, 3000 up to 650, 4000 up to 1,000, 6000 up to 1,500 and 8000 up to 2,000 cu ft. Most-common LA install: WKL 2200 to 4000 in Beverly Hills and West Hollywood wine rooms. Common service: refrigerant leaks, controller faults, condensate overflow through the pull-down drain tube, compressor wear at year 5-7 typical.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>WKCE Series — Compact / Cabinet Models</h3>
-        <p class="model-list">WKCE 1060 · WKCE 2200</p>
-        <p>Cabinet-mount design, smaller capacity, fits inside wine cabinets and small closet cellars. Riveted-shut construction — the case is sealed, internal access is limited, and any DIY teardown voids whatever warranty remains. In 12+ year units the warranty has expired anyway, which is when WKCE legacy service usually starts. Breezaire does not rate WKCE units for any cubic-foot volume; they are meant for cabinets. Most common WKCE issue we see in LA: a unit that runs constantly because the enclosure it was installed in is more than it can handle, accelerating compressor wear. Solution is usually oversize replacement to a properly-sized WKL or raising the cellar setpoint to 58°F to reduce duty cycle.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>WKSL Series — Ductless Split (Newer)</h3>
-        <p class="model-list">WKSL 2200 · 4000</p>
-        <p>Two-piece ductless split system, evaporator inside the cellar, remote condenser up to 50 feet away, R-134a refrigerant, Sentry III+ controller. The WKSL replaced the older WKS split in June 2010. Most common service: refrigerant lineset leaks at flare connections (especially when installed by general contractors without dedicated WhisperKool or CellarPro training), indoor evaporator condensate drain issues. Important factory policy on these — Breezaire publishes "no returns on WKS or WKSL" units, meaning split-system service must happen in-field. EPA 608 Universal certification is federally required for any refrigerant work on these systems.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Older Models — WK, WKC, WKS (Discontinued)</h3>
-        <p class="model-list">WK · WKC · WKS</p>
-        <p>The WK and WKC were replaced by the same-size WKL and WKCE, and the WKS split (R-12, manual thermostat, used 1985 to May 2010) by the WKSL. Many LA cellars and wine cabinets still run units 15-20+ years old, and Breezaire does not take back units over 10 years old for factory service. Common failures: capacitor failure (predictable), condenser fan motor seizure, eventual compressor end-of-life that becomes the replacement-vs-repair decision point.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 COMMON FAILURES -->
-<section class="section section-gray">
-  <div class="container">
-    <p class="section-number">04, What goes wrong</p>
-    <h2 class="section-title">Breezaire failure patterns we see most often.</h2>
-
-    <p class="lead">The failure modes we see most on Breezaire units in LA service.</p>
-
-    <ul class="bullet-list">
-      <li><strong>Refrigerant leaks:</strong> Symptoms: sudden cooling loss, sometimes a faint refrigerant odor near the unit, oil residue visible at the coil. EPA 608 Universal work — leak isolation, repair if sealable, recharge. Coil replacement runs higher if the leak is unsealable. Typical $400-$700 total.</li>
-      <li><strong>Controller and sensor faults:</strong> The Sentry III+ controller flashes "Er" for a faulty sensor (the unit shuts off but can be run manually with the COOLER button), "E1" when the unit could not pull down a space above 75°F within 45 minutes, "OH" for an over-heat shutdown above 75°F, and "AL" when the temperature passes the alarm setting (62°F from the factory). Other symptoms: no response to the buttons, or constant running. OEM controller replacement runs $250-$380 with labor.</li>
-      <li><strong>Coil and tubing corrosion (long-term humidity exposure):</strong> Extended run times in humid conditions can corrode the refrigerant circuit. Units running constantly in LA heat are the most common candidates. Service is a major repair, often the replacement-vs-repair decision point.</li>
-      <li><strong>Drain tube issues:</strong> WKL and WKE units have a pull-down drain tube for excess condensate, and Breezaire notes that water from the unit means the cellar is letting in too much moisture. A drain line that does not run downhill or is blocked causes water backup into the cellar — urgent given the mold risk on cabinetry. Cleaning or re-routing the drain tube runs $120-$180 typical.</li>
-      <li><strong>Compressor wear (year 5-7 mark):</strong> Symptoms include hard starting, the unit running hot to touch, reduced cooling capacity. Replacement compressor work on a Breezaire often crosses the repair-vs-replace threshold against a new WKL install.</li>
-    </ul>
-  </div>
-</section>
-
-<ServiceRecentRepairs label="Breezaire" match={{ brand: 'Breezaire' }} />
-
-<!-- 06 LA CONTEXT -->
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">05, Where we see Breezaire in LA</p>
-    <h2 class="section-title">Breezaire installs across Greater Los Angeles.</h2>
-
-    <p>The Breezaire footprint in our service area skews mid-tier — fewer estate installs (those tend to go WhisperKool Platinum Split or CellarPro), more 200-500 cu ft mid-cellar applications. <strong>West Hollywood</strong> and <strong>Mid-Wilshire</strong> condos run WKL 2200 and 3000 units in smaller wine closets in the 200-300 cu ft range. <strong>Beverly Hills</strong> wine rooms 350-450 cu ft commonly install WKL 4000, with some WKSL ductless splits in newer estates. <strong>Pacific Palisades</strong> and <strong>Brentwood</strong> are where we see the highest concentration of older units in wine cabinets — these are aging out, mostly in replacement-candidate territory now.</p>
-
-    <p><strong>Studio City</strong> and <strong>Encino</strong> have a meaningful number of WKCE-equipped closet cellars from boutique builds 2005-2015. Mid-tier Hills neighborhoods (<strong>Hollywood Hills</strong>, <strong>Laurel Canyon</strong>) install WKL 6000 in larger custom cellars 600-800 cu ft. Across the board, Breezaire's strength is solid utility in the boutique-to-mid cellar size range, with predictable failure modes that we have the parts for.</p>
-  </div>
-</section>
-
-<!-- 07 RELATED -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">06, Related pages</p>
-    <h2 class="section-title">Specific Breezaire services and other wine cellar cooling brands.</h2>
-
+  <section class="section"><div class="wrap narrow">
+    <h2>Related pages</h2>
     <ul class="related-links">
-      <li><a href="/brands/breezaire-wine-cellar-repair/">Breezaire wine cellar repair (category-specific page)</a></li>
-      <li><a href="/services/wine-cellar-cooling-repair/">Wine cellar cooling repair (service hub, all brands)</a></li>
-      <li><a href="/commercial/refrigeration/wine-cellar-cooling-repair/">Commercial wine cellar cooling repair (restaurants, retail)</a></li>
-      <li><a href="/brands/whisperkool/">WhisperKool (premium peer brand)</a></li>
-      <li><a href="/brands/cellarpro/">CellarPro (California-engineered peer brand)</a></li>
+      <li><a href="/services/wine-cellar-cooling-repair/parts-diagram/">Wine cellar cooling parts diagram →</a></li>
+      <li><a href="/services/wine-cellar-cooling-repair/">Wine cellar cooling repair →</a></li>
+      <li><a href="/brands/cellarpro-wine-cellar-repair/">CellarPro repair →</a></li>
+      <li><a href="/brands/whisperkool/">WhisperKOOL repair →</a></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<!-- 08 FAQ -->
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">07, FAQ</p>
-    <h2 class="section-title">Breezaire repair, common questions.</h2>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>Breezaire wine cellar repair: questions we hear</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
 
-    <div class="faq-list">
-      {faqs.map(f => (
-        <details class="faq-item">
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="bottom-cta">
-  <div class="container">
-    <h2>Breezaire down in your LA wine cellar? Same-day service across Southern California.</h2>
-    <p>$89 diagnostic, applied toward the repair. Local repair for any-age Breezaire, including older WK and WKS units past Breezaire's 10-year factory return limit. EPA 608 Universal certified, BHGS #A49573, OEM and legacy parts on the truck.</p>
-    <div class="cta-row">
-      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
-      <a href="/contact/" class="btn-secondary">Book Online</a>
-    </div>
-  </div>
-</section>
-
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>Breezaire wine cellar acting up? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
 </Layout>
 
 <style>
-  .section { padding: 72px 24px; }
-  .section-gray { background: var(--gray); }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .container.narrow { max-width: 820px; }
-  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
-  h2.section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 20px; line-height: 1.2; color: var(--text); }
-  .lead { font-size: 1.05rem; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
-  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
-  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
-  .section a:hover { text-decoration: underline; }
-
-  .disambig-callout { background: #fff8e7; border: 1px solid #f0d070; border-left: 4px solid #d4a020; border-radius: 8px; padding: 22px 26px; }
-  .disambig-callout h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: #5a4000; }
-  .disambig-callout p { font-size: 0.96rem; color: #3a2a00; margin: 0 0 12px; line-height: 1.7; }
-  .disambig-callout p:last-child { margin: 0; }
-  .disambig-callout strong { color: #5a4000; }
-  .disambig-callout em { color: #5a4000; font-style: normal; font-weight: 600; }
-
-  .bullet-list { padding-left: 22px; margin: 16px 0; }
-  .bullet-list li { font-size: 1rem; line-height: 1.75; color: var(--text); margin-bottom: 12px; }
-  .bullet-list strong { color: var(--text); font-weight: 700; }
-
-  .appliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 32px; }
-  .appliance-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 24px 22px; }
-  .appliance-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
-  .appliance-card p { font-size: 0.92rem; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
-  .appliance-card p:last-child { margin: 0; }
-  .appliance-card .model-list { font-size: 0.82rem; color: var(--red); font-family: 'Courier New', monospace; margin: 0 0 12px; letter-spacing: 0.02em; }
-
-  .repair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 30px; }
-  .repair-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 26px 24px; }
-  .repair-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: var(--text); line-height: 1.35; }
-  .repair-card p { font-size: 0.92rem; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
-  .repair-card p:last-child { margin-bottom: 0; }
-  .repair-card strong { color: var(--text); font-weight: 700; }
-
-  .related-links { list-style: none; padding: 0; margin: 18px 0 0; }
-  .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .related-links li:last-child { border-bottom: none; }
-  .related-links a { color: var(--red); font-weight: 700; text-decoration: none; }
-
-  .faq-list { margin-top: 32px; }
-  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 12px; }
-  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 1rem; color: var(--text); list-style: none; }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
-  .faq-item[open] summary::before { content: "− "; }
-  .faq-item p { font-size: 0.95rem; color: var(--text); line-height: 1.75; margin: 14px 0 0; }
-
-  .bottom-cta { background: var(--black); color: #fff; padding: 72px 24px; text-align: center; }
-  .bottom-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 16px; color: #fff; line-height: 1.25; }
-  .bottom-cta p { color: #c9c9c9; margin: 0 0 30px; font-size: 1.02rem; line-height: 1.6; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--red); color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 700; text-decoration: none; }
-  .btn-secondary { background: transparent; color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 600; text-decoration: none; border: 2px solid rgba(255,255,255,0.35); }
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .model-card { background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 6px; } .model-card p { margin: 0; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
 </style>

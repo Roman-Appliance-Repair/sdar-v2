@@ -1,75 +1,32 @@
 ---
-import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
-import { CSLB_CREDENTIALS } from '../../data/credentials-schema';
-// Wave 42 stub rewrite #2 — WhisperKool brand pillar.
-// Scope: WhisperKool wine cellar cooling — full series coverage including
-// current SC Pro / Platinum Split / Slimline / Ceiling Mount / Extreme,
-// legacy XLT and original SC, plus Vinotheque-branded WhisperKool engines.
-// EPA 608 Universal emphasis (refrigerant work on R-134a, R-410a, R-513A
-// is regulated; only certified techs can legally perform it).
+// /brands/whisperkool/. Body rewritten 2026-12-30: plain language, prices aligned with the parts diagram guides.
 
 import Layout from '../../layouts/Layout.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
-import { MAIN_PHONE, toE164 } from '../../data/branches';
+import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
+import { mergeCredentials } from '../../data/credentials-schema';
+import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
+import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 
-const phone = MAIN_PHONE;
-const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
-const phoneHref = `tel:+1${phoneRaw}`;
+const title = "WhisperKOOL Wine Cellar Repair Los Angeles — Same Day";
+const description = "WhisperKOOL repair in Los Angeles, Orange County and all Southern California: SC Pro, Platinum, Slimline, splits. $89 diagnostic, waived with repair.";
 const canonical = "https://samedayappliance.repair/brands/whisperkool/";
 
-const title = "WhisperKool Appliance Repair Los Angeles — Same Day";
-const description = "WhisperKool wine cellar cooling repair across LA. SC Pro, Platinum Split, Slimline, Extreme, XLT legacy. EPA 608 Universal certified, $89 diagnostic.";
-
 const faqs = [
-  {
-    q: "Is WhisperKool worth repairing or should I replace?",
-    a: "Depends on the series and the age. Any SC Pro under 8 years is almost always a repair — current flagship, parts in stock, manufacturer support active. Platinum Split units with refrigerant leaks repair in the $400-$800 range against $4,000-$8,000 replacement, so repair wins. XLT-series units 12+ years old with compressor failure usually lose to replacement: a comprehensive XLT rebuild can run $1,200+ in parts, and a new SC Pro 4000 with fresh warranty and a current digital controller installs for $2,400-$3,500 depending on access. We lay out the math both ways and let you decide. We won't push a $1,200 repair on a 13-year-old unit."
-  },
-  {
-    q: "How long should a WhisperKool wine cellar cooling unit last?",
-    a: "Service-life expectations vary by series. Self-contained SC Pro and Slimline units typically run 12-15 years with annual maintenance, 8-10 years without. Platinum Split systems average 13-16 years — the two-piece architecture isolates the compressor from the cellar's thermal swings, which extends compressor life. Extreme-series units in harsher LA microclimates (uninsulated cellars, hot Hills exposure) come in lower at 10-12 years from compressor stress. XLT legacy units, which the SC Pro replaced, are now aging out; controller failure and, later, compressor end-of-life around year 10-12 are what we see most. Annual condenser cleaning is the single biggest factor in actual service life."
-  },
-  {
-    q: "Do you service legacy WhisperKool XLT and original SC Series units?",
-    a: "Yes — these are still in regular rotation across LA estates. We source replacement thermostats for XLT chassis and compatible compressor and fan-motor parts for older Extreme and SC units. On a 7-10 year XLT with controller failure, retrofit with a modern digital thermostat gives the unit another 3-5 years of life at a fraction of replacement cost. We tell you honestly when retrofit makes sense versus when the chassis is past its useful life."
-  },
-  {
-    q: "What does annual maintenance cost vs surprise repair?",
-    a: "Annual maintenance on a residential WhisperKool runs $185-$250 — condenser coil deep clean, drain line flush, refrigerant-charge check (no recharge unless leak suspected), control-board diagnostic read, blower bearing inspection. That single annual visit prevents the majority of the $400-$1,200 emergency calls we see across the LA service area: clogged condensers causing temperature climb, drain-line backups flooding cabinetry, blower bearings failing during the August heat wave when nobody can get a tech out same-day. In LA's microclimates — particularly the Hills neighborhoods with their summer 95°F+ stretches — annual maintenance is the highest-ROI line item in cellar ownership."
-  },
-  {
-    q: "My cellar is climbing temperature — is it always a major repair?",
-    a: "Roughly 40% of our WhisperKool service calls trace back to a clogged condenser coil, not a mechanical failure. Condensers installed in attic, garage, or mechanical-closet locations accumulate dust faster than most homeowners realize. Symptom — cellar warming despite the unit running — looks identical to refrigerant loss or compressor wear, but the diagnostic separates them in 15 minutes. Deep cleaning plus airflow verification is a $150-$250 service call with no parts, and it resolves the temperature climb. We don't oversell parts you don't need — if the unit is fine after cleaning, that's the diagnosis we report and the only fee you pay."
-  },
-    {
-      q: "Where can I find the official WhisperKool manual or warranty information?",
-      a: `The manual is on the WhisperKool website: search by the model number from the rating plate. For anything under warranty, contact WhisperKool first. We're an independent repair company, so call us once the warranty has ended.`
-    },
-  ];
+  {"q": "Do you repair WhisperKOOL in Orange County?", "a": "Yes, and in Los Angeles and our five other counties."},
+  {"q": "Do you give WhisperKOOL tech support?", "a": "We're an independent repair company, so we come and fix it. For questions about settings or warranty, WhisperKOOL's own support is the right call."},
+  {"q": "How often should a WhisperKOOL be serviced?", "a": "Once a year. Coils, drain, fans and a check of the temperature with our own probe, $185 to $250."},
+  {"q": "Can a regular air conditioning company fix it?", "a": "Some can. But a cellar has to stay cool and damp, and an air conditioner is built to dry the air. Ask if they've worked on cellar units."},
+  {"q": "Is an old WhisperKOOL worth repairing?", "a": "For a fan, a drain or a controller, yes. For a compressor, look at both prices first."},
+  {"q": "What does WhisperKOOL wine cellar repair cost?", "a": "The diagnostic is $89, waived when you go ahead. Typical ranges with parts and labor: cleaning service $185 to $250, temperature sensor $260 to $420, control board $320 to $640 and compressor $900 to $2,500. You get the exact price before we start."},
+  {"q": "Where can I find the official WhisperKOOL manual or warranty information?", "a": "On the WhisperKOOL website, by the model number from the label inside. Anything still under warranty should go to WhisperKOOL first. We're an independent repair company, so call us once it has ended."},
+];
 
 const schemaJsons = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": canonical + "#service",
-    "serviceType": "WhisperKool Wine Cellar Cooling Repair",
-    "name": "WhisperKool Wine Cellar Cooling Repair, Same Day Appliance Repair",
-    "url": canonical,
-    "description": "Same-day WhisperKool wine cellar cooling repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. SC Pro, Slimline LS, Extreme ti and tiR, Phantom, Platinum Split, Quantum, Ceiling Mount, and XLT legacy units. Refrigerant work performed under EPA 608 Universal certification (#1346255700410). $89 residential diagnostic, applied toward repair.",
-    "provider": {
-      "@type": "LocalBusiness",
-      "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "addressCountry": "US" },
-      "name": "Same Day Appliance Repair",
-      "url": "https://samedayappliance.repair/",
-      "telephone": toE164(phone),
-      "priceRange": "$$$",
-      "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
-      ],
-      "legalName": "HVAC 777 LLC",
-      "hasCredential": [ { "@type": "EducationalOccupationalCredential", "credentialCategory": "BHGS Registration #A49573", "recognizedBy": { "@type": "GovernmentOrganization", "name": "California Bureau of Household Goods and Services" } }, { "@type": "EducationalOccupationalCredential", "credentialCategory": "EPA 608 Universal Certification #1346255700410", "recognizedBy": { "@type": "GovernmentOrganization", "name": "U.S. Environmental Protection Agency" } }, ...CSLB_CREDENTIALS ]
-    },
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "WhisperKOOL Wine Cellar Repair",
+    "provider": { "@id": canonical + "#org" },
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Los Angeles County" },
       { "@type": "AdministrativeArea", "name": "Orange County" },
@@ -77,262 +34,156 @@ const schemaJsons = [
       { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
       { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
     ],
-    "brand": {
-      "@type": "Brand",
-      "name": "WhisperKool",
-      "sameAs": "https://www.whisperkool.com/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "price": "89.00",
-        "priceCurrency": "USD",
-        "description": "Residential diagnostic fee, applied toward repair"
-      }
-    }
+    "description": "WhisperKOOL repair in Los Angeles, Orange County and all Southern California: SC Pro, Platinum, Slimline, splits. $89 diagnostic, waived with repair.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g, '') } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
       { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
-      { "@type": "ListItem", "position": 3, "name": "WhisperKool", "item": canonical }
+      { "@type": "ListItem", "position": 3, "name": "WhisperKOOL Wine Cellar Repair", "item": canonical }
     ]
   }
-,
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "url": canonical,
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": [".intro-speakable", ".faq-item:first-of-type"]
-    }
-  }
 ];
+
+// Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
+// Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
+// SSOT: src/data/credentials-schema.ts + src/data/business-hours.ts.
+const wave46OrgSchema = mergeCredentials({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': canonical + '#org',
+  name: 'Same Day Appliance Repair',
+  url: canonical,
+  priceRange: '$$',
+  openingHoursSpecification: OPENING_HOURS_SCHEMA,
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County' },
+    { '@type': 'AdministrativeArea', name: 'Orange County' },
+    { '@type': 'AdministrativeArea', name: 'Ventura County' },
+    { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
+    { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
+  ],
+  location: BRANCH_LOCATIONS_GEO_NEUTRAL
+});
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>WhisperKOOL wine cellar trouble? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
 
-<Fragment slot="head-scripts">
-  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
-</Fragment>
+  <ServiceHero
+    section="brands"
+    slug="whisperkool"
+    logoSlug="whisperkool"
+    eyebrow={"WhisperKOOL · Wine Cellar Repair"}
+    title={"WhisperKOOL Wine Cellar Repair"}
+    subtitle={description}
+    heroImageTitle={"WhisperKOOL Wine Cellar Repair"}
+  />
 
-<ServiceHero
-  section="brands"
-  slug="whisperkool"
-  eyebrow="LA · Orange · Ventura · San Bernardino · Riverside Counties"
-  title="WhisperKool Wine Cellar Cooling Repair, Across Southern California"
-  subtitle="SC Pro · Platinum Split · Slimline LS · Ceiling Mount · Extreme ti · XLT legacy. Refrigerant work performed under EPA 608 Universal certification. BHGS #A49573, OEM parts on the truck. $89 diagnostic, same day across seven Southern California counties."
-  heroImageTitle="WhisperKool Wine Cellar Cooling Repair"
-  showBranches={true}
-/>
 
-<!-- 01 INTRO -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">01, About this service</p>
-    <h2 class="section-title">WhisperKool repair across LA — current models, legacy units, and the EPA 608 piece nobody talks about.</h2>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span class="crumbs-sep">›</span>
+  <a href="/brands/">Brands</a> <span class="crumbs-sep">›</span>
+  <span aria-current="page">Wine Cellar Repair</span>
+</nav>
+  <BrandBranchesGrid />
 
-    <p class="intro-speakable">WhisperKool has been building wine cellar cooling units for over thirty years at its factory in Stockton, California, and across our seven-county LA service area they're the most-installed premium cellar-cooling brand. We see them everywhere: SC Pro Series flagships in newer Beverly Hills and Bel Air wine rooms, Platinum Split systems in Malibu canyon estates with 1,500-bottle collections, Slimline and Ceiling Mount units in West Hollywood and Brentwood condos, and a long tail of XLT-series legacy units that are now reaching the typical end-of-component-life window.</p>
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
 
-    <p>One thing worth understanding before you call anyone: <strong>WhisperKool work involves regulated refrigerant.</strong> EPA 608 certification is federally required for any technician opening the refrigerant circuit. Our techs hold EPA 608 Universal (#1346255700410) plus BHGS Registration #A49573.</p>
+  <section class="section"><div class="wrap narrow">
+    <h2>There's water under the WhisperKOOL</h2>
+    <p>We had this one in Fullerton. A cellar unit pulls moisture out of the air, and that water has to go somewhere. When the drain clogs, it goes on your floor. That visit was a maintenance service, not a new machine.</p>
+    <p>If you see a puddle, look at the drain tube first. It should run downhill, with no kinks and nothing growing in it. Put a towel down and lift the bottom row of bottles if they're near it, because wet labels don't recover.</p>
+    <p>Where the water comes from is easy to see on our <a href="/services/wine-cellar-cooling-repair/parts-diagram/">interactive wine cellar cooling diagram</a>.</p>
+  </div></section>
 
-    <p>This page covers the full WhisperKool lineup we service, the failure patterns we see by series, the LA microclimate context that affects each, and honest repair-versus-replace economics by age and series.</p>
-  </div>
-</section>
-
-<!-- 02 SERIES — CURRENT -->
-<section class="section section-gray">
-  <div class="container">
-    <p class="section-number">02, Current series</p>
-    <h2 class="section-title">Current WhisperKool lineup we service.</h2>
-
-    <p class="lead">Five active product families plus the Vinotheque co-branded units. Each has its own failure tree and its own LA neighborhood concentration.</p>
-
-    <div class="appliance-grid">
-      <div class="appliance-card">
-        <h3>SC Pro Series — Self-Contained Flagship</h3>
-        <p class="model-list">SC Pro 2000 · 3000 · 4000 · 8000</p>
-        <p>Through-wall self-contained units, a direct replacement for the legacy XLT line, rated by WhisperKool from about 300 to 2,000 cu ft. Digital controller on the front of the unit, centrifugal blower, built-in condensate evaporator (up to 3 ounces of condensate per hour, with an Auto/Off switch). Most-common service on 5+ year units: control board glitches after power events (LA blackouts during fire-season Public Safety Power Shutoffs are a recurring trigger), condensate evaporator failure, blower fan bearing whine — early-warning audible, $80-$110 fix if caught before the bearing seizes.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Platinum Split — Premium Two-Piece</h3>
-        <p class="model-list">Mini Platinum Split · Platinum Split 4000 · 8000 · Twin</p>
-        <p>Most common in Beverly Hills, Malibu, and Bel Air estates with 1,500-4,000 cubic-foot cellars. Indoor evaporator + outdoor condenser, with the noisy condenser outside the cellar. Most common service: refrigerant leak at lineset flare connections (especially on installs done by general HVAC contractors without dedicated WhisperKool training), indoor evaporator condensate drain clog (urgent — water plus humidity in a wine cellar is mold risk on cabinetry), outdoor condenser fan motor failure from sun and heat exposure on rooftop installs.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Slimline + Ceiling Mount</h3>
-        <p class="model-list">Slimline LS · Ceiling Mount 4000</p>
-        <p>Most common in Westwood, Brentwood, and West Hollywood condos with smaller cellars. Common ceiling-mount issues: compressor vibration transmitting through ceiling joists (isolators degrade around year 6-8), drain-line freeze on undersized Mini Ceiling Mount installs, filter neglect leading to coil freeze-up. Annual maintenance prevents the freeze-up failure entirely.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Extreme Series — High-Capacity Stainless</h3>
-        <p class="model-list">Extreme ti 3500 · 5000 · 8000 · Extreme tiR (fully ducted)</p>
-        <p>Used in harder installations: warm spaces, larger cellars, hot-climate installs. On the ti the controller and display sit on the front face of the unit; the tiR is the fully ducted version. High-stress operation tends to age the compressor faster than self-contained or split alternatives; we typically see compressor wear at 8-10 years on Extreme units installed in genuinely uninsulated cellar spaces, longer if the cellar envelope is properly insulated and the ambient is moderate.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Ducted SC — Multi-Room</h3>
-        <p class="model-list">Phantom · Extreme tiR (fully ducted)</p>
-        <p>Self-contained units with duct connections, used to cool tasting rooms and adjacent storage from a single mechanical closet. Service tree mostly tracks the standard SC Pro plus duct-side issues: insulated duct sleeve degradation at year 7-10, supply-grille condensate dripping from improperly insulated runs, balancing-damper drift causing room-to-room temperature variance.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Vinotheque Co-Branded</h3>
-        <p class="model-list">Same internals as standard WhisperKool, badged Vinotheque</p>
-        <p>Vinotheque sources WhisperKool engines for their boutique-cabinet cellars and brands them as their own. We service these identically to standard WhisperKool — same compressor, same control logic, same failure modes. Common in Vinotheque-built cellar installations across West Hollywood and Beverly Hills.</p>
-      </div>
+  <section class="section alt"><div class="wrap">
+    <h2>WhisperKOOL units we work on</h2>
+    <div class="model-grid">
+      <div class="model-card"><h3>SC Pro</h3><p>2000 to 8000, through the wall.</p></div>
+      <div class="model-card"><h3>Slimline and Ceiling Mount</h3><p>For condos and tight spots. The filter up there is easy to forget.</p></div>
+      <div class="model-card"><h3>Platinum splits</h3><p>A quiet box in the cellar and the loud half outside.</p></div>
+      <div class="model-card"><h3>Extreme and Phantom</h3><p>For warm places and ducted cellars.</p></div>
+      <div class="model-card"><h3>Older XLT</h3><p>No longer made. The SC Pro replaces it, but a thermostat or a fan can often still be changed.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- 03 LEGACY -->
-<section class="section">
-  <div class="container">
-    <p class="section-number">03, Legacy units still in service</p>
-    <h2 class="section-title">XLT and original-series WhisperKool — discontinued, but still serviceable.</h2>
+  <section class="section"><div class="wrap narrow">
+    <h2>What usually goes wrong</h2>
+    <p><b>Not cold enough.</b> Dust, a hot room behind it, or a fan.</p>
+    <p><b>Ice on the coil.</b> Turn it off for a day and let it melt. If the ice comes back, call.</p>
+    <p><b>It isn't whispering anymore.</b> A fan bearing or a loose mount.</p>
+    <p><b>Turns off and on every few minutes.</b> The sensor is in the wrong spot, or the unit is overheating.</p>
+    <p><b>Dead display.</b> The breaker, then the controller.</p>
+  </div></section>
 
-    <p class="lead">Plenty of LA cellars still run discontinued WhisperKool units. We keep parts in inventory for the most common ones because they keep showing up on the schedule.</p>
+  <ServiceRecentRepairs label="WhisperKOOL wine cellar" match={{ brand: "WhisperKool", include: /wine/i, commercial: false }} />
 
-    <ul class="bullet-list">
-      <li><strong>XLT Series:</strong> Replaced by the SC Pro, which WhisperKool sells as a direct replacement for legacy XLT units. Thermostat failure is a common call. Two service paths on a thermostat-only failure: OEM replacement, or retrofit with a modern digital thermostat that gives you another 3-5 years on an otherwise-fine chassis. Compressor end-of-life on XLT units typically arrives at year 10-12 in LA, and that's the point where the repair-versus-replace conversation usually tips toward replacement.</li>
-      <li><strong>Older Extreme units:</strong> Coastal corrosion on these is the real end-of-life event — Malibu units especially. We can repair, but the chassis is the cost-driver after 10 years.</li>
-      <li><strong>Older SC units:</strong> Self-contained units from before the SC Pro. Same architecture concept as current SC Pro, simpler control. Compressor and fan-motor service still feasible.</li>
-    </ul>
-  </div>
-</section>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>What WhisperKOOL wine cellar repair costs</h2>
+    <p>The $89 diagnostic is waived when you approve the repair. Ranges include parts and labor.</p>
+    <table class="price-table"><thead><tr><th>Repair</th><th>Typical range (parts + labor)</th></tr></thead>
+    <tbody>
+      <tr><td>Leak detection</td><td>$180–$280</td></tr>
+      <tr><td>Cleaning service</td><td>$185–$250</td></tr>
+      <tr><td>Condensate pump</td><td>$220–$380</td></tr>
+      <tr><td>Temperature sensor</td><td>$260–$420</td></tr>
+      <tr><td>Fan motor</td><td>$280–$520</td></tr>
+      <tr><td>Control board</td><td>$320–$640</td></tr>
+      <tr><td>Refrigerant recovery and recharge</td><td>$400–$900</td></tr>
+      <tr><td>Compressor</td><td>$900–$2,500</td></tr>
+    </tbody></table>
+    <p class="small">You get the exact price before any work starts. We use genuine OEM parts matched by model and serial number.</p>
+  </div></section>
 
-<!-- 04 COMMON FAILURES -->
-<section class="section section-gray">
-  <div class="container">
-    <p class="section-number">04, What goes wrong</p>
-    <h2 class="section-title">WhisperKool failure patterns we see across LA.</h2>
-
-    <ul class="bullet-list">
-      <li><strong>Cellar climbing temperature (most common):</strong> First diagnostic is always the condenser coil. About 40% of our WhisperKool service calls resolve at deep clean plus airflow check, no parts. $150-$250 service call. We don't oversell — if the unit is fine after cleaning, that's the report.</li>
-      <li><strong>Refrigerant leak (split systems):</strong> Visible signs — rising cellar temps with the unit clearly running, ice formation on the lineset. EPA 608 work: pressure test, leak isolation, repair, recharge. Most common cause is improper installation flare connections by non-certified contractors, or lineset damage during home renovation work years after the original install.</li>
-      <li><strong>Controller faults:</strong> SC Pro controllers can act up after power surges; XLT units lose the thermostat outright. Replacement runs $280-$450 with labor; XLT retrofit option mentioned above.</li>
-      <li><strong>Condensate drain issues:</strong> Water backing up into the cellar or pooling near the unit. Causes: drain line clog, condensate evaporator failure on SC Pro, pump failure if a pump is in the install. Urgent — water plus wine cellar humidity creates mold conditions on cabinetry quickly.</li>
-      <li><strong>Compressor end-of-life:</strong> Year 10-15 on most series. We quote both the compressor replacement and a brand-new SC Pro install before you authorize anything; on 12-plus-year units, customers often choose the new unit because of the warranty reset and newer controller.</li>
-    </ul>
-  </div>
-</section>
-
-<ServiceRecentRepairs label="WhisperKool" match={{ brand: 'WhisperKool' }} />
-
-<!-- 06 LA CONTEXT -->
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">05, Where we see WhisperKool in LA</p>
-    <h2 class="section-title">WhisperKool installs across the LA wine country.</h2>
-
-    <p>The WhisperKool footprint across our service area concentrates by neighborhood. <strong>Beverly Hills</strong> and <strong>Bel Air</strong> are dominated by Platinum Split units in 1,500-4,000 cu ft wine rooms, with SC Pro 4000 and 8000 self-contained units showing up in newer construction. <strong>Malibu</strong> canyon estates lean toward Extreme ti series — the higher capacity matters against summer canyon heat. <strong>Pacific Palisades</strong> runs smaller boutique cellars, mostly Slimline and Ceiling Mount range. <strong>Hollywood Hills</strong> still has a meaningful number of vintage 1990s-2000s cellars with original pre-Pro SC Series units; these are increasingly replacement candidates rather than repair targets.</p>
-
-    <p><strong>West Hollywood</strong> and Mid-Wilshire condos lean toward the smaller end — Ceiling Mount and Slimline units are popular for the under-1,000 cu ft cellars common in luxury condo conversions. <strong>Brentwood</strong> splits between Platinum Split installs in newer estates and XLT legacy units in 1990s-2010s estate construction.</p>
-
-    <p>LA microclimates matter for sizing and for service cadence. The Hills neighborhoods see 95°F+ summer stretches that demand oversized capacity to maintain 55°F cellar setpoints; coastal Malibu sees salt-air corrosion on outdoor split condensers; inland Hollywood Hills sees the highest dust load on condenser coils because of canyon-airflow patterns. We size, install, and maintain with the specific microclimate in mind.</p>
-  </div>
-</section>
-
-<!-- 07 RELATED -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">06, Related pages</p>
-    <h2 class="section-title">Specific WhisperKool services and other premium cellar-cooling brands.</h2>
-
+  <section class="section"><div class="wrap narrow">
+    <h2>Related pages</h2>
     <ul class="related-links">
-      <li><a href="/brands/whisperkool-wine-cellar-repair/">WhisperKool wine cellar repair (category-specific page)</a></li>
-      <li><a href="/services/wine-cellar-cooling-repair/">Wine cellar cooling repair (service hub, all brands)</a></li>
-      <li><a href="/commercial/refrigeration/wine-cellar-cooling-repair/">Commercial wine cellar cooling repair (restaurants, retail)</a></li>
-      <li><a href="/brands/cellarpro/">CellarPro (peer premium cellar-cooling brand)</a></li>
-      <li><a href="/brands/breezaire/">Breezaire (peer premium cellar-cooling brand)</a></li>
+      <li><a href="/services/wine-cellar-cooling-repair/parts-diagram/">Wine cellar cooling parts diagram →</a></li>
+      <li><a href="/services/wine-cellar-cooling-repair/">Wine cellar cooling repair →</a></li>
+      <li><a href="/brands/cellarpro-wine-cellar-repair/">CellarPro repair →</a></li>
+      <li><a href="/brands/breezaire/">Breezaire repair →</a></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<!-- 08 FAQ -->
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">07, FAQ</p>
-    <h2 class="section-title">WhisperKool repair, common questions.</h2>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>WhisperKOOL wine cellar repair: questions we hear</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
 
-    <div class="faq-list">
-      {faqs.map(f => (
-        <details class="faq-item">
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="bottom-cta">
-  <div class="container">
-    <h2>WhisperKool acting up? Same-day service across Southern California.</h2>
-    <p>$89 diagnostic, applied toward the repair. SC Pro · Platinum Split · Slimline LS · Ceiling Mount · Extreme ti · XLT legacy. EPA 608 Universal certified for refrigerant work, BHGS #A49573, OEM parts on the truck.</p>
-    <div class="cta-row">
-      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
-      <a href="/contact/" class="btn-secondary">Book Online</a>
-    </div>
-  </div>
-</section>
-
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>WhisperKOOL wine cellar acting up? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
 </Layout>
 
 <style>
-  .section { padding: 72px 24px; }
-  .section-gray { background: var(--gray); }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .container.narrow { max-width: 820px; }
-  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
-  h2.section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 20px; line-height: 1.2; color: var(--text); }
-  .lead { font-size: 1.05rem; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
-  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
-  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
-  .section a:hover { text-decoration: underline; }
-
-  .bullet-list { padding-left: 22px; margin: 16px 0; }
-  .bullet-list li { font-size: 1rem; line-height: 1.75; color: var(--text); margin-bottom: 10px; }
-  .bullet-list strong { color: var(--text); font-weight: 700; }
-
-  .appliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 32px; }
-  .appliance-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 24px 22px; }
-  .appliance-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
-  .appliance-card p { font-size: 0.92rem; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
-  .appliance-card p:last-child { margin: 0; }
-  .appliance-card .model-list { font-size: 0.82rem; color: var(--red); font-family: 'Courier New', monospace; margin: 0 0 12px; letter-spacing: 0.02em; }
-
-  .repair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 30px; }
-  .repair-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 26px 24px; }
-  .repair-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: var(--text); line-height: 1.35; }
-  .repair-card p { font-size: 0.92rem; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
-  .repair-card p:last-child { margin-bottom: 0; }
-  .repair-card strong { color: var(--text); font-weight: 700; }
-
-  .related-links { list-style: none; padding: 0; margin: 18px 0 0; }
-  .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .related-links li:last-child { border-bottom: none; }
-  .related-links a { color: var(--red); font-weight: 700; text-decoration: none; }
-
-  .faq-list { margin-top: 32px; }
-  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 12px; }
-  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 1rem; color: var(--text); list-style: none; }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
-  .faq-item[open] summary::before { content: "− "; }
-  .faq-item p { font-size: 0.95rem; color: var(--text); line-height: 1.75; margin: 14px 0 0; }
-
-  .bottom-cta { background: var(--black); color: #fff; padding: 72px 24px; text-align: center; }
-  .bottom-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 16px; color: #fff; line-height: 1.25; }
-  .bottom-cta p { color: #c9c9c9; margin: 0 0 30px; font-size: 1.02rem; line-height: 1.6; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--red); color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 700; text-decoration: none; }
-  .btn-secondary { background: transparent; color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 600; text-decoration: none; border: 2px solid rgba(255,255,255,0.35); }
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .model-card { background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 6px; } .model-card p { margin: 0; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
 </style>

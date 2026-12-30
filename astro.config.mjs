@@ -376,6 +376,10 @@ export default defineConfig({
     // or deprecated-URL cleanup — intentional, do not remove.
     '/brands/blomberg/': '/services/refrigerator-repair/',
     '/brands/commercial-and-household/': '/brands/',
+    // 2026-12-30: one page per wine cellar brand; the page Google ranked higher survives (GSC Aug-Dec 2026).
+    '/brands/cellarpro/': '/brands/cellarpro-wine-cellar-repair/',
+    '/brands/whisperkool-wine-cellar-repair/': '/brands/whisperkool/',
+    '/brands/breezaire-wine-cellar-repair/': '/brands/breezaire/',
     '/brands/hotpoint/': '/services/refrigerator-repair/',
     '/brands/magic-chef/': '/services/refrigerator-repair/',
     '/brands/roper/': '/services/washer-repair/',
