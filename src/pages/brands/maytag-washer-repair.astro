@@ -1,90 +1,31 @@
 ---
-import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
-// src/pages/brands/maytag-washer-repair.astro
-// Tier 3 combo page, Maytag washer repair (~50 GSC imp/3mo across 5 queries; "maytag washer
-// repair" 20 imp pos 28 leads, "maytag washing machine repair" 4 imp pos 2.5 already top-3).
-// Built from SERP research 2026-04-30. Tone reference: whirlpool-washer-repair.astro (shared
-// Whirlpool platform, Bravos mirrors Cabrio, Maxima mirrors Duet) + maytag.astro hub voice.
-// Voice discipline: Whirlpool-platform parts cross-reference as service-quality differentiator,
-// Bravos / Maxima / Centennial / Commercial-Grade Residential line distinction, "built to last"
-// reputation honestly framed, F-code parity with Whirlpool. NO fabricated client names.
+// /brands/maytag-washer-repair/. Body rewritten 2026-12-30: plain language, prices aligned with the parts diagram guides.
 
 import Layout from '../../layouts/Layout.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
-import { MAIN_PHONE, toE164 } from '../../data/branches';
+import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
 import { mergeCredentials } from '../../data/credentials-schema';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
 import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 
-const phone = MAIN_PHONE;
-const phoneRaw = MAIN_PHONE.replace(/\D/g, '');
-const phoneHref = `tel:+1${phoneRaw}`;
+const title = "Maytag Washer Repair Los Angeles — Same Day";
+const description = "Maytag washer repair in Southern California: Bravos, Centennial and front load. Overfills, won't spin, won't drain. $89 diagnostic, waived with repair.";
 const canonical = "https://samedayappliance.repair/brands/maytag-washer-repair/";
 
-const title = "Maytag Washer Repair Los Angeles — Same Day";
-const description = "Maytag washer repair across 7 Southern California counties. $89 dx. BHGS #A49573, EPA 608 (#1346255700410).";
-
 const faqs = [
-  {
-    q: "What's the difference between Maytag Bravos, Maxima, and Centennial washers?",
-    a: "Three Maytag washer families on the shared Whirlpool platform. Bravos is the top-load HE family, most are impeller-driven (no agitator), with electronic controls. MVWB-series model numbers. Service tree mirrors Whirlpool Cabrio: lid lock (year 3-6), drain pump (year 6-9), drive belt + shift actuator (year 5-8), suspension rod kit (year 9+ for unbalanced loads), main control board (year 8-12). Maxima is the front-load family, MHW-series. Service tree mirrors Whirlpool Duet: drain pump (year 5-8), door boot (year 8-10), bearing + drum seal (year 8-12, $585-$880 with seal), main control board (CCU). Centennial is the entry-tier top-load, simpler architecture, drive-belt transmission, more mechanical-feeling. Centennial is actually the most reliable Maytag washer through year 10+ because it has fewer electronic components to fail. Commercial-Grade Residential models (MVWP) sit at the top of the line with heavier-duty components."
-  },
-  {
-    q: "What do the F-codes on my Maytag washer mean?",
-    a: "Most Maytag washers from the last decade show two-part codes, and Maytag publishes what they mean; Whirlpool washers on the same platform use the same set. F5 E2, the lid lock (top-load) or door lock (front-load) will not engage; check for something blocking the lock first, lock replacement runs $145-$215. F9 E1, long drain; drain pump, drain hose, or drain filter clog ($145-$385). F6 E2, a fault between the appliance control unit and the user interface or the wiring between them ($345-$680). F1 E1, Maytag's first step is to unplug the washer for 5 minutes to reset the control; if the code returns, the main control needs testing ($345-$525 if it has failed). Older Maytag front-loaders show two-digit codes instead: F20 water inlet, F21 drain, F22 door lock. If your display shows F01, F02, F11, or F26, have the model number ready when you call, because the meaning depends on the control generation. About 70% of lid-lock and door-lock codes resolve at lock replacement."
-  },
-  {
-    q: "Are Maytag washers really \"built to last\"?",
-    a: "Honest answer. Maytag's marketing positioning around durability is partially true, the heavier-duty Commercial-Grade Residential models (MVWP) actually do use commercial-grade components and run longer than equivalent Whirlpool-branded entry-tier units. The Bravos top-load and Maxima front-load consumer lines are more typical mid-tier appliances, reliable, but not standout, and very similar to Whirlpool Cabrio and Duet equivalents because they share the same platform. Across all Maytag washers, the \"built to last\" claim is closer to true on the higher-spec models and closer to ordinary on the entry-tier Bravos / Maxima / Centennial. Our techs see Maytag laundry every week, the Commercial-Grade Residential MVWP washers do hold up notably better than average through year 12-15 with normal maintenance."
-  },
-  {
-    q: "Why does my Maytag washer keep stopping mid-cycle?",
-    a: "Three common causes, in diagnostic order. (1) Lid lock fault on Bravos top-load or door lock fault on Maxima front-load, washer believes lid/door has opened and stops the cycle for safety. F5 E2 error code if displayed; sometimes silent. About 50% of mid-cycle stoppage. (2) Drain pump issue, washer can't drain fully and stalls before spin. F9 E1 error code typically shown. About 30% of cases. (3) Unbalanced load detection, washer enters extended re-balance attempts and times out. About 15% of cases. Diagnostic order: visual lid/door inspection, drain pump filter clean (10-minute, no-parts fix on ~40% of these calls), redistribute load. About 30% resolve at the homeowner-troubleshooting layer at no parts cost."
-  },
-  {
-    q: "How much does Maytag washer repair cost in LA?",
-    a: "Diagnostic is $89, applied toward the repair when work is approved. Maytag pricing matches Whirlpool because of the shared platform: lid switch / lid lock (Bravos top-load) $145-$215; drain pump $245-$385; water inlet valve $185-$285; drive belt + shift actuator (Bravos) $185-$345; suspension rod kit (Bravos year 9+) $245-$385; door boot (Maxima front-load) $285-$425; bearing + drum seal (Maxima year 8-12) $585-$880; control panel / keypad assembly $285-$445; main control board (CCU) $345-$525; F6 E2 control-to-user-interface diagnostic and replacement $345-$680. Commercial-Grade Residential MVWP premium uplift: 10-15% above standard band because of heavier-duty components."
-  },
-  {
-    q: "Do you service Maytag washers in Sherman Oaks, Irvine, the Inland Empire, and other parts of Southern California?",
-    a: "Yes, Maytag washers have solid distribution across our seven-county service area, with concentrations in production-builder homes throughout the Inland Empire (Rancho Cucamonga, Fontana, Ontario), Sherman Oaks and the broader San Fernando Valley single-family market, plus the older Westside neighborhoods (Westwood, parts of Brentwood) where Maytag's reliability reputation has driven buying decisions. Pasadena and Glendale see strong Maxima front-load installations in renovation kitchens. Orange County (Newport Beach, Irvine, Costa Mesa, Tustin) tracks similar mixed patterns. The branch dispatch grid in the hero CTA shows the closest dispatch territory for any address, same parts on truck as Whirlpool, same diagnostic procedures."
-  },
-
-  {
-    q: "Why won't my Maytag washer drain or spin?",
-    a: "On a Maytag washer that won't drain or spin, the cause depends on the family. On a Bravos top-loader, a failed lid switch or lid lock stops the spin by design ($145–$215), and a clogged or failed drain pump stops the drain ($245–$385) — a sock or coin caught in the pump is a frequent no-parts find. On a Maxima front-loader, the drain pump and a worn door latch are the usual suspects. The F-codes diagnose identically to Whirlpool: a door-circuit code points at the latch, a drain timeout at the pump. Our techs at Same Day Appliance Repair check the lid switch or latch and the pump and drain path before quoting. $89 residential diagnostic, waived with repair."
-  },
-  {
-    q: "Why is my Maytag washer leaking or loud during the spin cycle?",
-    a: "A Maytag Maxima front-loader that leaks at the door almost always needs a door boot (bellows seal), $285–$425, a wear item that tears or traps debris. A loud grinding or rumble on spin points at the drum bearing and seal set (Maxima year 8–12) — caught early it's a contained repair, left to run it can damage the drum. On a Bravos top-loader, banging and walking during spin is usually a worn suspension-rod kit ($245–$385, year 9+) failing to control an unbalanced load. Our techs at Same Day Appliance Repair check the boot, bearing, and suspension before quoting. $89 residential diagnostic, waived with repair."
-  },
-    {
-      q: "Where can I find the official Maytag manual or warranty information?",
-      a: `The manual is on the Maytag website: search by the model number from the rating plate. For anything under warranty, contact Maytag first. We're an independent repair company, so call us once the warranty has ended.`
-    },
-  ];
+  {"q": "Why won't my Maytag washer spin?", "a": "Water still in the tub, a lid that doesn't lock or a stuck shifter, in that order. The lock runs $260 to $440."},
+  {"q": "Does the Maytag 10-year warranty cover my repair?", "a": "It covers certain parts, usually the motor and the wash basket, and not the labor. Pumps, locks and boards aren't on that list. Check your booklet to be sure."},
+  {"q": "Why is my Maytag washer so loud?", "a": "On spin, the rods or the bearing. While draining, something hard is in the pump."},
+  {"q": "Is an old Maytag washer worth repairing?", "a": "Often, yes. The old ones are simple. If the gearcase goes, that's when we'd stop."},
+  {"q": "What does Maytag washer repair cost?", "a": "The diagnostic is $89, waived when you go ahead. Typical ranges with parts and labor: water inlet valve $260 to $380, keypad $285 to $445, drain pump $380 to $540 and drum bearing and seal $585 to $880. You get the exact price before we start."},
+  {"q": "Where can I find the official Maytag manual or warranty information?", "a": "On the Maytag website, by the model number from the label inside. Anything still under warranty should go to Maytag first. We're an independent repair company, so call us once it has ended."},
+];
 
 const schemaJsons = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": canonical + "#service",
-    "serviceType": "Maytag Washer Repair",
-    "name": "Maytag Washer Repair, Same Day Appliance Repair",
-    "url": canonical,
-    "description": "Same-day Maytag washer repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Bravos top-load (MVWB-series) + Maxima front-load (MHW-series) + Centennial entry-tier + Commercial-Grade Residential premium (MVWP). Factory-trained on shared Whirlpool platform, F5 E2 / F9 E1 / F6 E2 error code diagnostics, Bravos lid lock + suspension rod, Maxima door boot + bearing service. Same parts on truck as Whirlpool washers. $89 residential diagnostic, applied toward repair.",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Same Day Appliance Repair",
-      "url": "https://samedayappliance.repair/",
-      "telephone": toE164(phone),
-      "priceRange": "$$",
-      "address": { "@type": "PostalAddress", "addressLocality": "West Hollywood", "addressRegion": "CA", "postalCode": "90048", "addressCountry": "US" },
-      "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
-      ]
-    },
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "Maytag Washer Repair",
+    "provider": { "@id": canonical + "#org" },
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Los Angeles County" },
       { "@type": "AdministrativeArea", "name": "Orange County" },
@@ -92,34 +33,16 @@ const schemaJsons = [
       { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
       { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
     ],
-    "brand": {
-      "@type": "Brand",
-      "name": "Maytag",
-      "sameAs": "https://www.maytag.com/laundry/washers.html"
-    },
-    "offers": {
-      "@type": "Offer",
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "price": "89.00",
-        "priceCurrency": "USD",
-        "description": "Residential diagnostic fee, applied toward repair"
-      }
-    }
+    "description": "Maytag washer repair in Southern California: Bravos, Centennial and front load. Overfills, won't spin, won't drain. $89 diagnostic, waived with repair.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g, '') } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
       { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
       { "@type": "ListItem", "position": 3, "name": "Maytag", "item": "https://samedayappliance.repair/brands/maytag/" },
-      { "@type": "ListItem", "position": 4, "name": "Washer Repair", "item": canonical }
+      { "@type": "ListItem", "position": 4, "name": "Maytag Washer Repair", "item": canonical }
     ]
   }
 ];
@@ -147,39 +70,19 @@ const wave46OrgSchema = mergeCredentials({
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>Maytag washer trouble? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
 
-<Fragment slot="head-scripts">
-  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />
-  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
-</Fragment>
-
-<ServiceHero
-  logoSlug="maytag"
-  section="brands"
-  slug="maytag-washer-repair"
-  eyebrow="Maytag Washer Service · Bravos Top-Load + Maxima Front-Load · LA Home Repair · Same Day"
-  title="Maytag Washer Repair, Across Southern California"
-  subtitle="Bravos top-load (MVWB) · Maxima front-load (MHW) · Centennial · Commercial-Grade Residential (MVWP). Whirlpool-platform parts on every truck. F5 E2 / F9 E1 / F6 E2 diagnostics. $89 diagnostic, same day across seven Southern California counties."
-  heroImageTitle="Maytag Washer Repair"
-  showBranches={true}
-/>
-
-<!-- 01 INTRO -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">01, About Maytag washer repair</p>
-    <h2 class="section-title">Maytag washers, Whirlpool platform, distinct positioning, four product families.</h2>
-
-    <p><strong>When a Maytag washer fails in an LA home, our techs at Same Day Appliance Repair trace it to the same patterns as Whirlpool, because Maytag runs on the Whirlpool platform: on Bravos top-loaders, a lid switch or lid lock that stops the spin ($145–$215) and a clogged drain pump ($245–$385); on Maxima front-loaders, a worn door boot ($285–$425) and, at year 8–12, a drum bearing and seal set; and the two-part F-codes (F5 E2 lock, F9 E1 long drain), which read the same as on Whirlpool.</strong> The Commercial-Grade Residential MVWP models do use heavier-duty parts and outlast the entry tier, and we'll tell you honestly which tier you have. We carry Bravos and Maxima parts on the truck and service them across Sherman Oaks, Irvine, the Inland Empire, and the Westside. $89 residential diagnostic, waived with repair. BHGS #A49573, EPA 608 Universal certified (#1346255700410).</p>
-    <p class="batch2-info-guides" style="margin:16px 0 0; padding:12px 16px; background:#fafafa; border-left:3px solid #C8102E; border-radius:4px; font-size:0.95rem;"><strong style="color:#666; font-weight:600;">Related diagnostic guides:</strong> <a href="/services/washer-repair/maytag-error-codes/" style="color:#C8102E; font-weight:600; text-decoration:none;">Maytag washer error codes explained</a> · <a href="/services/washer-repair/maytag-not-draining/" style="color:#C8102E; font-weight:600; text-decoration:none;">Maytag washer not draining walkthrough</a> · <a href="/services/washer-repair/maytag-parts-diagram/" style="color:#C8102E; font-weight:600; text-decoration:none;">Maytag top-load parts diagram (interactive)</a></p>
-
-    <p>Maytag laundry is the brand's strongest category and one of the highest-volume washer brands in our seven-county Southern California service area. Maytag has been part of the Whirlpool Corporation family since 2006, which means engineering, parts, and supply chain run through Whirlpool's manufacturing infrastructure. Maytag washers and Whirlpool washers share platforms across most model generations, Bravos top-load mirrors Whirlpool Cabrio almost exactly, Maxima front-load mirrors Whirlpool Duet, Centennial mirrors entry-tier Whirlpool top-load. Same parts on our trucks, same diagnostic procedures.</p>
-
-    <p>Two Maytag-specific service realities shape every diagnostic call. First, the <strong>"built to last" reputation is partially true</strong>: the Commercial-Grade Residential models (MVWP washers) actually do use heavier-duty components and outlast equivalent Whirlpool-branded entry-tier units; the standard Bravos / Maxima / Centennial consumer models are typical mid-tier appliances mirroring their Whirlpool counterparts. We tell customers honestly which tier they have. Second, <strong>F-code error diagnostics on Maytag washers are identical to Whirlpool</strong>: F5 E2, F7 E1, F8 E1, F9 E1 and the rest of the two-part codes mean the same thing on both brands. A tech who knows Whirlpool washer codes already knows Maytag.</p>
-
-    <p>This page covers Maytag washer repair across Bravos, Maxima, Centennial, and Commercial-Grade Residential families. Every service call gets a $89 residential diagnostic (applied toward the repair when work is approved), OEM parts where we can, and an honest written quote before any work begins.</p>
-  </div>
-</section>
+  <ServiceHero
+    section="brands"
+    slug="maytag-washer-repair"
+    logoSlug="maytag"
+    eyebrow={"Maytag · Washer Repair"}
+    title={"Maytag Washer Repair"}
+    subtitle={description}
+    heroImageTitle={"Maytag Washer Repair"}
+  />
 
 
 <nav class="crumbs" aria-label="Breadcrumb">
@@ -188,251 +91,112 @@ const wave46OrgSchema = mergeCredentials({
   <a href="/brands/maytag/">Maytag</a> <span class="crumbs-sep">›</span>
   <span aria-current="page">Washer Repair</span>
 </nav>
-<!-- 02 COMMON PROBLEMS -->
-<section class="section section-gray">
-  <div class="container">
-    <p class="section-number">02, Common Maytag washer problems</p>
-    <h2 class="section-title">What goes wrong on Maytag washers, and how we diagnose it.</h2>
+  <BrandBranchesGrid />
 
-    <p class="lead">Five problem categories account for most Maytag washer service calls. Each has a typical year-window and a diagnostic order that gets to root cause efficiently.</p>
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
 
-    <p>Ranked by how often our techs see them: on Bravos top-loaders the lid switch/lid lock leads (the washer won't spin by design when it fails), followed by drain pump and inlet-valve faults; on Maxima front-loaders the door boot and drain pump lead, then door latch. Suspension rods (Bravos year 9+) and the drum bearing (Maxima year 8–12) are behind a loud or off-balance spin. The drum bearing and main control board are the higher-ticket repairs we reach last.</p>
+  <section class="section"><div class="wrap narrow">
+    <h2>The Maytag that kept filling to the brim</h2>
+    <p>In Whittier a Maytag top loader finished its wash, put itself into soak and filled to the top. You'd blame the water valve. Here's how to tell: a bad valve drips even with the plug pulled. This one only did it in the middle of a cycle, so the main board was giving the wrong orders. We replaced it.</p>
+    <p>If yours is overfilling right now, turn off both taps. Everything else can wait.</p>
+    <p>The <a href="/services/washer-repair/maytag-parts-diagram/">interactive Maytag washer diagram</a> shows what's under the lid and under the tub.</p>
+  </div></section>
 
-    <div class="appliance-grid">
-      <div class="appliance-card">
-        <h3>Won't start or stops mid-cycle</h3>
-        <p>Bravos: lid lock / lid switch fault is the #1 cause (year 3-6 typical, F5 E2 if displayed). Maxima: door lock / door boot tear preventing latch engagement. Diagnostic: visual lid/door inspection, switch ohms-out test, harness check. ~50% of mid-cycle stoppage traces here.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Won't drain (F9 E1)</h3>
-        <p>Drain pump filter debris (coins, hair, lint) is the most common cause, clearing the filter is a 10-minute, no-parts fix on ~40% of these calls. Pump replacement when impeller has worn or motor has failed: $245-$385. Drain hose blockage or kink the rest.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Won't spin or won't enter spin</h3>
-        <p>Bravos: lid lock fault (~50%), shift actuator wear (~30%, year 5-8), drive belt slipping or broken (~15%), main control board (~5%). Maxima: door lock fault (~40%), incomplete drain, F9 E1 (~30%), control board (~20%), motor or MCU (~10%).</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Excessive vibration / unbalanced loads</h3>
-        <p>Bravos (year 9+): suspension rod kit wear is the standard cause, basket starts walking. Replacement $245-$385. Maxima (year 8+): bearing wear or shock absorber wear; bearing replacement is the major repair ($585-$880 with seal as paired set).</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Leaking water</h3>
-        <p>Bravos top-load: tub seal, water inlet valve, or drain pump seal failure. Maxima front-load: door boot tear (most common, year 8-10), drain pump seal, dispenser hose. Diagnostic: dye test or paper-towel trace to isolate origin during a fill cycle.</p>
-      </div>
-      <div class="appliance-card">
-        <h3>Won't agitate or wash</h3>
-        <p>Bravos: drive belt broken or shift actuator failed (motor runs but agitator/impeller doesn't move). Belt + actuator service $185-$345. Maxima: motor or MCU fault (less common); drum spins free but no wash cycle execution. Centennial: drive coupler failure year 6-9, common entry-tier wear item.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 ERROR CODES -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">03, Maytag washer error codes decoded</p>
-    <h2 class="section-title">Identical to Whirlpool, same platform, same diagnostic tree.</h2>
-
-    <p>Maytag washer codes depend on the control generation. Current models show the two-part codes Maytag publishes (F5 E2 lid or door lock, F9 E1 long drain, F6 E2 control or user-interface fault). Older Maytag front-loaders use three two-digit codes. We match the code to the model's tech sheet before ordering parts:</p>
-
-    <div class="error-table">
-      <div class="error-row"><strong>F20 (older front-load)</strong>, Water inlet problem. Supply valves, fill hoses, inlet screens, then the inlet valve.</div>
-      <div class="error-row"><strong>F21 (older front-load)</strong>, Drain problem. Pump filter, drain hose, then the drain pump.</div>
-      <div class="error-row"><strong>F22 (older front-load)</strong>, Door lock problem. Something caught in the door, then the door lock assembly.</div>
-      <div class="error-row"><strong>F1 E1</strong>, Maytag's first step is to unplug the washer for 5 minutes; if it returns, the main control needs testing.</div>
-      <div class="error-row"><strong>F8 E1 / LF</strong>, Long fill. Water supply, hoses, inlet screens, then the inlet valve.</div>
-      <div class="error-row"><strong>Sud / Sd</strong>, Excess suds detected. Switch to HE detergent and reduce dose.</div>
-      <div class="error-row"><strong>UL</strong>, Unbalanced load. Redistribute and restart; persistent UL = suspension rod or shock absorber wear.</div>
-      <div class="error-row"><strong>Lid Lock / dL / dU</strong>, Lid lock or door lock fault. Bravos lid lock or Maxima door lock assembly.</div>
-    </div>
-
-    <p>Reset procedure for any Maytag washer error: kill the breaker for a full 10 minutes (longer than most appliances need to fully discharge filter capacitors). About 10-15% of error codes clear at this step at no parts cost. If the code returns, that's the diagnostic.</p>
-  </div>
-</section>
-
-<!-- 04 MODELS -->
-<section class="section section-gray">
-  <div class="container">
-    <p class="section-number">04, Maytag washer models we service most often</p>
-    <h2 class="section-title">Bravos, Maxima, Centennial, Commercial-Grade Residential families.</h2>
-
-    <p class="lead">A representative sample of Maytag washer model families our techs service routinely.</p>
-
+  <section class="section alt"><div class="wrap">
+    <h2>Maytag washers we work on</h2>
     <div class="model-grid">
-      <div class="model-card">
-        <h3>Bravos Top-Load (HE impeller)</h3>
-        <p class="model-list">MVWB835DW · MVWX655DW · MVWB755DW · MVWB965HC · MVWB825JW · MVWX700XW</p>
-        <p>Bravos HE top-load family. MVWB-series. Lid lock and suspension rod dominate service mix. Mirrors Whirlpool Cabrio service tree exactly.</p>
-      </div>
-      <div class="model-card">
-        <h3>Maxima Front-Load</h3>
-        <p class="model-list">MHW8630HW · MHW6630HW · MHW5630HW · MHW8200FC · MHW3505FW · MHW7000XG</p>
-        <p>Maxima front-load family. MHW-series. Drain pump, door boot, bearing service. Year 8-12 bearing typical for retention. Mirrors Whirlpool Duet.</p>
-      </div>
-      <div class="model-card">
-        <h3>Centennial Entry-Tier Top-Load</h3>
-        <p class="model-list">MVWC465HW · MVWC565FW · MVWC400XW · MVWC555DW · MVWC565JW</p>
-        <p>Entry-tier Centennial. Simpler architecture, drive-belt transmission, more mechanical-feeling. Most reliable Maytag washer through year 10+ because fewer electronic components.</p>
-      </div>
-      <div class="model-card">
-        <h3>Commercial-Grade Residential Premium</h3>
-        <p class="model-list">MVWP575GW · MVWP576KW · MVWP585GW · MVWP586GW</p>
-        <p>Heavier-duty consumer-marketed models. MVWP washers use commercial-grade components (heavier motor, tougher transmission). Year 12-15 typical service life with normal maintenance, the "built to last" claim is closer to true here.</p>
-      </div>
-      <div class="model-card">
-        <h3>Legacy Direct-Drive Top-Load</h3>
-        <p class="model-list">MVWX500XW · MAH9700AWW · MAH8700AWW · MAH4000AWW</p>
-        <p>Pre-Bravos direct-drive top-loaders still in heavy service in older homes. Mechanical-feeling controls, agitator-based wash. Drive coupler and motor coupling dominate service tree on these.</p>
-      </div>
-      <div class="model-card">
-        <h3>Maytag Commercial Laundry</h3>
-        <p class="model-list">MFR50PD · MAH22PD · MAH22PR · MAT12PD</p>
-        <p>True commercial Maytag for laundromats, multi-family housing, on-premise laundry. Different service tree, coin / card systems, heavier-duty motors, longer programming. Specialty work; we dispatch commercial-trained techs.</p>
-      </div>
+      <div class="model-card"><h3>Top load with an agitator</h3><p>MVWC and Centennial models. Heavy, simple, worth fixing.</p></div>
+      <div class="model-card"><h3>Bravos and other HE top load</h3><p>Wash plate instead of an agitator. The lid lock and the rods do the suffering.</p></div>
+      <div class="model-card"><h3>Front load and Maxima</h3><p>MHW models. The rubber boot and the pump filter need a look now and then.</p></div>
+      <div class="model-card"><h3>Older Maytags</h3><p>If it has outlived two dryers, we'll do our best to keep it going.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- 05 PRICING -->
-<section class="section">
-  <div class="container">
-    <p class="section-number">05, Pricing</p>
-    <h2 class="section-title">What Maytag washer repair costs in Southern California.</h2>
+  <section class="section"><div class="wrap narrow">
+    <h2>Maytag codes and what to do</h2>
+    <table class="price-table"><thead><tr><th>Code</th><th>What it points at</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>F9E1, Ld</td><td>Slow or no drain</td><td>Check the hose for a kink</td></tr>
+      <tr><td>F8E1, LF</td><td>Slow fill</td><td>Taps and hose screens</td></tr>
+      <tr><td>F5E1, F5E2, F5E3</td><td>The lid lock</td><td>Close the lid hard once. Then call</td></tr>
+      <tr><td>F7E1</td><td>The motor, belt or shifter</td><td>Call us</td></tr>
+      <tr><td>uL, Ub</td><td>Load on one side</td><td>Move it around</td></tr>
+      <tr><td>Sd, Sud</td><td>Too much soap</td><td>Run a rinse</td></tr>
+    </tbody></table>
+    <h3>And the faults without a code</h3>
+    <p><b>Won't drain.</b> A sock or a coin in the pump. In Hacienda Heights the pump was finished and we replaced it.</p>
+    <p><b>Washes, never spins.</b> The shifter, if the lid clicks shut.</p>
+    <p><b>Bangs like a drum.</b> Suspension rods. They're changed as a set.</p>
+    <p><b>Leaks at the front, front load.</b> A torn boot or something caught in the door.</p>
+  </div></section>
 
-    <p class="lead">Diagnostic is $89, applied toward the repair. Maytag washer pricing matches Whirlpool exactly because of the shared platform. Labor and parts quoted in writing before any work begins.</p>
+  <ServiceRecentRepairs label="Maytag washer" match={{ brand: "Maytag", include: /^(wash|laundry)/i, commercial: false }} />
 
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-label">Diagnostic</div>
-        <div class="price-amount">$89</div>
-        <div class="price-desc">Waived when you approve repair</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Lid lock (Bravos)</div>
-        <div class="price-amount">$145–$215</div>
-        <div class="price-desc">#1 Bravos service item · F5 E2 fix</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Drain pump</div>
-        <div class="price-amount">$245–$385</div>
-        <div class="price-desc">F9 E1 / F21 long-drain · won't drain</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Water inlet valve</div>
-        <div class="price-amount">$185–$285</div>
-        <div class="price-desc">LF / F8 E1 / F20 long-fill · won't fill</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Door boot (Maxima)</div>
-        <div class="price-amount">$285–$425</div>
-        <div class="price-desc">Front-load tear · mold ingress</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Suspension rod kit (Bravos)</div>
-        <div class="price-amount">$245–$385</div>
-        <div class="price-desc">Year 9+ unbalanced / walking basket</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Main control board (CCU)</div>
-        <div class="price-amount">$345–$525</div>
-        <div class="price-desc">F1 E1 / F6 E2 fault</div>
-      </div>
-      <div class="price-card">
-        <div class="price-label">Bearing + drum seal (Maxima)</div>
-        <div class="price-amount">$585–$880</div>
-        <div class="price-desc">Year 8-12 grinding noise · paired set</div>
-      </div>
-    </div>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>What Maytag washer repair costs</h2>
+    <p>The $89 diagnostic is waived when you approve the repair. Ranges include parts and labor.</p>
+    <table class="price-table"><thead><tr><th>Repair</th><th>Typical range (parts + labor)</th></tr></thead>
+    <tbody>
+      <tr><td>Belt and shifter service</td><td>$185–$345</td></tr>
+      <tr><td>Water inlet valve</td><td>$260–$380</td></tr>
+      <tr><td>Lid or door lock</td><td>$260–$440</td></tr>
+      <tr><td>Door boot, front load</td><td>$285–$425</td></tr>
+      <tr><td>Keypad</td><td>$285–$445</td></tr>
+      <tr><td>Drive motor</td><td>$340–$620</td></tr>
+      <tr><td>Drain pump</td><td>$380–$540</td></tr>
+      <tr><td>Suspension rods or shocks</td><td>$440–$640</td></tr>
+      <tr><td>Control board</td><td>$580–$880</td></tr>
+      <tr><td>Drum bearing and seal</td><td>$585–$880</td></tr>
+    </tbody></table>
+    <p class="small">You get the exact price before any work starts. We use genuine OEM parts matched by model and serial number.</p>
+  </div></section>
 
-    <p class="price-note">Centennial entry-tier repairs price at the lower end of each band given simpler architecture. Commercial-Grade Residential MVWP premium uplift: 10-15% above standard band on heavier-duty parts. Maytag commercial laundry (MFR coin-op, MAH multi-family) is priced separately under our commercial service rates.</p>
-  </div>
-</section>
+  <section class="section"><div class="wrap narrow">
+    <h2>Related pages</h2>
+    <ul class="related-links">
+      <li><a href="/services/washer-repair/maytag-parts-diagram/">Maytag washer parts diagram →</a></li>
+      <li><a href="/services/washer-repair/maytag-error-codes/">Maytag washer error codes →</a></li>
+      <li><a href="/services/washer-repair/maytag-not-draining/">Maytag washer not draining →</a></li>
+      <li><a href="/services/washer-repair/wont-spin/">Washer won't spin →</a></li>
+      <li><a href="/services/washer-repair/">Washer repair →</a></li>
+      <li><a href="/brands/maytag/">All Maytag appliance repair →</a></li>
+    </ul>
+  </div></section>
 
-<ServiceRecentRepairs label="Maytag washer" match={{ brand: 'Maytag', include: /washer/i, exclude: /dishwasher|hood/i }} />
+  <section class="section alt"><div class="wrap narrow">
+    <h2>Maytag washer repair: questions we hear</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
 
-<!-- 07 FAQ -->
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">06, FAQ</p>
-    <h2 class="section-title">Maytag washer repair, common questions.</h2>
-
-    <div class="faq-list">
-      {faqs.map(f => (
-        <details class="faq-item">
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- 08 BOTTOM CTA -->
-<section class="bottom-cta">
-  <div class="container">
-    <h2>Maytag washer down? Same-day service across Southern California.</h2>
-    <p>$89 diagnostic, applied toward the repair. Bravos top-load · Maxima front-load · Centennial · Commercial-Grade Residential. F-code diagnostics handled honestly. Whirlpool-platform parts on every truck.</p>
-    <div class="cta-row">
-      <a href={phoneHref} class="btn-primary">☎ Call {phone}</a>
-      <a href="/contact/" class="btn-secondary">Book Online</a>
-    </div>
-    <p class="cta-related">Looking for the full Maytag brand? <a href="/brands/maytag-washer-repair/">Maytag appliance repair hub →</a></p>
-  </div>
-</section>
-
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>Maytag washer acting up? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
 </Layout>
 
 <style>
-  .section { padding: 72px 24px; }
-  .section-gray { background: var(--gray); }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .container.narrow { max-width: 820px; }
-  .section-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
-  h2.section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 20px; line-height: 1.2; color: var(--text); }
-  .lead { font-size: 1.05rem; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
-  .section p { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: var(--text); }
-  .section a { color: var(--red); font-weight: 600; text-decoration: none; }
-  .section a:hover { text-decoration: underline; }
-
-  .appliance-grid, .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 32px; }
-  .appliance-card, .model-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 24px 22px; }
-  .appliance-card h3, .model-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text); }
-  .appliance-card p, .model-card p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.65; }
-  .model-card .model-list { font-size: 0.82rem; color: var(--red); font-family: 'Courier New', monospace; margin: 0 0 12px; letter-spacing: 0.02em; }
-
-  .error-table { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-top: 28px; }
-  .error-row { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; line-height: 1.6; color: var(--text); }
-  .error-row:last-child { border-bottom: none; }
-  .error-row strong { display: inline-block; min-width: 130px; color: var(--red); font-family: 'Courier New', monospace; font-weight: 700; }
-
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; }
-  .price-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 26px 22px; text-align: center; }
-  .price-card .price-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
-  .price-card .price-amount { font-size: 1.55rem; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 10px; }
-  .price-card .price-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
-  .price-note { margin-top: 24px; font-size: 0.95rem; color: var(--text); line-height: 1.7; }
-
-  .repair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 30px; }
-  .repair-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 26px 24px; }
-  .repair-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: var(--text); line-height: 1.35; }
-  .repair-card p { font-size: 0.92rem; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
-  .repair-card p:last-child { margin-bottom: 0; }
-  .repair-card strong { color: var(--text); font-weight: 700; }
-
-  .faq-list { margin-top: 32px; }
-  .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 12px; }
-  .faq-item summary { font-weight: 700; cursor: pointer; font-size: 1rem; color: var(--text); list-style: none; }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before { content: "+ "; color: var(--red); font-weight: 800; margin-right: 6px; }
-  .faq-item[open] summary::before { content: "− "; }
-  .faq-item p { font-size: 0.95rem; color: var(--text); line-height: 1.75; margin: 14px 0 0; }
-
-  .bottom-cta { background: var(--black); color: #fff; padding: 72px 24px; text-align: center; }
-  .bottom-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 16px; color: #fff; line-height: 1.25; }
-  .bottom-cta p { color: #c9c9c9; margin: 0 0 30px; font-size: 1.02rem; line-height: 1.6; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--red); color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 700; text-decoration: none; }
-  .btn-secondary { background: transparent; color: #fff; padding: 16px 34px; border-radius: 5px; font-size: 1rem; font-weight: 600; text-decoration: none; border: 2px solid rgba(255,255,255,0.35); }
-  .cta-related { margin-top: 28px !important; font-size: 0.92rem !important; color: #c9c9c9 !important; }
-  .cta-related a { color: var(--red); }
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .model-card { background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 6px; } .model-card p { margin: 0; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
 </style>
