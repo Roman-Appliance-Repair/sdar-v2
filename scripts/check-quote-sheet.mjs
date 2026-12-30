@@ -607,7 +607,8 @@ for (const file of SHEET_SOURCES) {
   // → 1189 /services/wall-oven-repair/gaggenau-parts-diagram/ (2026-12-28).
   // → 1191 /services/refrigerator-repair/hisense-parts-diagram/ + /brands/hisense-refrigerator-repair/ (2026-12-28).
   // → 1188 three duplicate wine cellar brand pages merged: cellarpro, whisperkool, breezaire (2026-12-30).
-  check('dist contains the expected 1188 rendered pages', real.length === 1188, `found ${real.length}`);
+  // → 1189 /services/wine-cellar-cooling-repair/split-system-parts-diagram/ interactive guide (2026-12-30).
+  check('dist contains the expected 1189 rendered pages', real.length === 1189, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;

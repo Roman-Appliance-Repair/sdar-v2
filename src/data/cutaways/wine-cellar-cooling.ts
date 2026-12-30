@@ -188,7 +188,7 @@ export const wineCellarCooling: CutawayData = {
       c: 'Heat · you can check',
       n: 'Condenser coil',
       b: 'Dumps the heat into the room behind the cellar.',
-      w: 'Dust on the coil or a hot, closed room behind it: long run times. Cleaning $145 to $220.',
+      w: 'Dust on the coil or a hot, closed room behind it: long run times. Cleaning $185 to $250.',
     },
   },
   brew: [

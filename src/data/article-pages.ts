@@ -117,6 +117,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/outdoor/grill-repair/lynx-parts-diagram/',
   '/services/outdoor-refrigerator-repair/parts-diagram/',
   '/services/wine-cellar-cooling-repair/parts-diagram/',
+  '/services/wine-cellar-cooling-repair/split-system-parts-diagram/',
   '/outdoor/pizza-oven-repair/parts-diagram/',
   '/services/washer-repair/roper-parts-diagram/',
   '/services/refrigerator-repair/magic-chef-parts-diagram/',
