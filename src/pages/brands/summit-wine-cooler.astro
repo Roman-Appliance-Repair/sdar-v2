@@ -1,281 +1,190 @@
 ---
-import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
-// Phase 2 Cluster 4 #1 — Summit wine cooler pillar.
-// Brand: Felix Storch Inc, Bronx NY, founded 1968. Specialty in commercial-
-// grade built-in wine coolers + residential. SCR commercial-grade,
-// SWC undercounter, VC Vinotique luxury sub-line. Restaurants, hotels,
-// hospitals, labs, serious LA wine collectors.
-// Residential pricing ($89). NEW schema pattern via mergeCredentials().
+// /brands/summit-wine-cooler/. Body rewritten 2026-12-30: plain language, prices aligned with the parts diagram guides.
 
 import Layout from '../../layouts/Layout.astro';
-import { toE164 } from '../../data/branches';
 import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
 import { mergeCredentials } from '../../data/credentials-schema';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
-
-const phone = '(323) 870-4790';
-const phoneRaw = phone.replace(/\D/g, '');
-const phoneHref = `tel:+1${phoneRaw}`;
-const canonical = "https://samedayappliance.repair/brands/summit-wine-cooler/";
+import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 
 const title = "Summit Wine Cooler Repair Los Angeles — Same Day";
-const description = "Summit wine cooler repair across LA. Commercial SCR and undercounter SWC wine cellars. Felix Storch Inc, a Bronx family company. EPA 608, $89 dx.";
+const description = "Summit wine cooler repair in Southern California: under-counter, tall and restaurant models. Warm zones, fans, leaks. $89 diagnostic, waived with repair.";
+const canonical = "https://samedayappliance.repair/brands/summit-wine-cooler/";
 
 const faqs = [
-  { q: "Same-day Summit service in LA?", a: "Yes for diagnostic and most common repairs. Same-day visits when a technician is available — call early for the best chance. Common service items — door gaskets, evaporator and condenser fan motors, electronic control components on SCR Series, lock and alarm components on commercial-grade configurations — typically ride on the truck. Less common items may add 1-5 business days for parts ordering through Felix Storch parts distribution. We confirm availability during the diagnostic and tell you the realistic timeline before scheduling labor." },
-  { q: "Which Summit tier do I have, and how does it affect the repair-vs-replace decision?", a: "Three tiers, three different math results. Commercial SCR Series wine cellars ($1500-3000 retail when new) — repair almost always makes sense, even on 10+ year-old units. The build quality and parts ecosystem support meaningful service life. Consumer SWC Series (undercounter, $600-1000 retail) — repair viable when the quote comes in under $400. Past that, replacement math gets close. Entry-level Summit ($300-500 retail) — replacement usually wins, even on a $200 repair, because the unit's remaining service life expectancy is short. We identify your tier during the diagnostic by model number and serial-plate verification, then frame the math honestly before you commit to anything. We don't push $400 repairs on $300 units." },
-  { q: "Is Summit's commercial-grade certification meaningful for residential service?", a: "Yes, in two ways. First, Summit markets its SCR wine cellars as commercial units, and on those repair usually makes more sense than on an entry-level cooler. Second, restaurants, hotels and labs that need commercially approved equipment should check the approvals listed for their specific model. We service both contexts (residential + commercial deployments of the same equipment) and adjust the diagnostic approach accordingly." },
-  { q: "Do you carry Summit OEM parts on the truck?", a: "Common service parts ride on every wine cooler truck: door gaskets in standard configurations, evaporator and condenser fan motors, common control board components, lock and alarm assemblies for commercial models, drain heaters, and thermostat replacements. SCR Series-specific parts (digital display modules, specific gasket profiles for commercial built-ins) come through Felix Storch parts distribution, typically 1-7 business days. Less-stocked parts may take longer (2-3 weeks) — we confirm availability before scheduling labor." },
-  { q: "Can you handle restaurant and hospitality service contracts?", a: "Yes. Multi-unit accounts (restaurants with multiple Summit wine units, hotels with bar refrigeration spread across the property, lab facilities with sample storage requirements) get a named account manager and net-30 invoicing after the first visit. Quarterly preventative maintenance contracts cover door gasket inspection, condenser cleaning, refrigerant-charge verification under EPA 608, lock and alarm system testing on commercial models, and documentation for health-department or compliance records. We coordinate scheduling with operational hours to minimize disruption." },
-  { q: "How long should a Summit commercial-grade wine cooler last?", a: "SCR Series commercial-grade — 10-15 years with routine maintenance, sometimes longer in mild operating environments. Heavier-gauge construction and better compressor sourcing translate to longer service life than typical residential wine coolers. The biggest variable is condenser cleanliness and door-cycle frequency — restaurants that keep up with quarterly cleaning routinely run SCR Series past 12 years; units that get neglected on maintenance show end-of-life closer to 8 years. SWC consumer Series typically 7-10 years, entry-tier Summit 5-7 years. Annual maintenance is the highest-ROI service line item on commercial-grade models." }
+  {"q": "Can you still get parts for a Summit wine cooler?", "a": "For many models, yes. We check yours by the model and serial number before we order anything."},
+  {"q": "How do I test the door seal?", "a": "Close the door on a dollar bill and pull. If it slides out with no effort, the seal is done there."},
+  {"q": "Do you repair Summit beverage centers?", "a": "Yes, they're built the same way."},
+  {"q": "Is a Summit wine cooler worth repairing?", "a": "Usually, if it fits an odd space or it's one of the tall ones. We'll give you both numbers."},
+  {"q": "What does Summit wine cooler repair cost?", "a": "The diagnostic is $89, waived when you go ahead. Typical ranges with parts and labor: temperature sensor $260 to $340, fan motor $320 to $480, door gasket $340 to $480 and compressor $900 to $1,400. You get the exact price before we start."},
+  {"q": "Where can I find the official Summit manual or warranty information?", "a": "On the Summit website, by the model number from the label inside. Anything still under warranty should go to Summit first. We're an independent repair company, so call us once it has ended."},
 ];
 
-const localBusinessSchema = mergeCredentials({
-  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': canonical + '#business',
+const schemaJsons = [
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "Summit Wine Cooler Repair",
+    "provider": { "@id": canonical + "#org" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "description": "Summit wine cooler repair in Southern California: under-counter, tall and restaurant models. Warm zones, fans, leaks. $89 diagnostic, waived with repair.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g, '') } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
+      { "@type": "ListItem", "position": 3, "name": "Summit Wine Cooler Repair", "item": canonical }
+    ]
+  }
+];
+
+// Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
+// Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
+// SSOT: src/data/credentials-schema.ts + src/data/business-hours.ts.
+const wave46OrgSchema = mergeCredentials({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': canonical + '#org',
   name: 'Same Day Appliance Repair',
-  url: canonical, telephone: toE164(phone), email: 'support@samedayappliance.repair', priceRange: '$$',
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '18:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '00:00', closes: '00:00' }
-  ],
+  url: canonical,
+  priceRange: '$$',
+  openingHoursSpecification: OPENING_HOURS_SCHEMA,
   areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Los Angeles County' }, { '@type': 'AdministrativeArea', name: 'Orange County' },
-    { '@type': 'AdministrativeArea', name: 'Ventura County' }, { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County' },
+    { '@type': 'AdministrativeArea', name: 'Orange County' },
+    { '@type': 'AdministrativeArea', name: 'Ventura County' },
+    { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
     { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
   ],
   location: BRANCH_LOCATIONS_GEO_NEUTRAL
-
 });
-
-const serviceSchema = {
-  '@context': 'https://schema.org', '@type': 'Service', '@id': canonical + '#service',
-  serviceType: 'Summit Wine Cooler Repair',
-  name: 'Summit Wine Cooler Repair, Same Day Appliance Repair',
-  url: canonical,
-  description: 'Same-day Summit wine cooler repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. SCR Series commercial wine cellars, SWC undercounter wine cellars and compact Summit wine coolers for homes, restaurants, hotels and labs. Felix Storch Inc OEM parts. EPA 608 Universal certified (#1346255700410), BHGS #A49573. $89 residential diagnostic, applied toward repair.',
-  provider: { '@id': canonical + '#business' },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Los Angeles County' }, { '@type': 'AdministrativeArea', name: 'Orange County' },
-    { '@type': 'AdministrativeArea', name: 'Ventura County' }, { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
-    { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
-  ],
-  brand: { '@type': 'Brand', name: 'Summit', sameAs: 'https://www.summitappliance.com/' },
-  offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', price: '89.00', priceCurrency: 'USD', description: 'Residential diagnostic fee, applied toward repair' } }
-};
-
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samedayappliance.repair/' },
-  { '@type': 'ListItem', position: 2, name: 'Brands', item: 'https://samedayappliance.repair/brands/' },
-  { '@type': 'ListItem', position: 3, name: 'Summit', item: canonical }
-]};
-const speakableSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "url": canonical,
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".intro-speakable", ".faq-item:first-of-type"]
-  }
-};
-const schemaJsons = [localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema, speakableSchema];
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
-<Fragment slot="head-scripts">
-  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
-</Fragment>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>Summit wine cooler trouble? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
 
-<ServiceHero
-  logoSlug="summit"
-  section="brands"
-  slug="summit-wine-cooler"
-  eyebrow="Wine Cooler · Commercial-Grade · Felix Storch, Bronx NY"
-  title="Summit Wine Cooler Repair, Across Southern California"
-  subtitle="SCR commercial wine cellars · SWC undercounter wine cellars. Felix Storch Inc, a Bronx family company. EPA 608 Universal certified, BHGS #A49573. $89 residential diagnostic, waived with repair."
-  heroImageTitle="Summit Wine Cooler Repair"
-  showBranches={true}
-/>
+  <ServiceHero
+    section="brands"
+    slug="summit-wine-cooler"
+    logoSlug="summit"
+    eyebrow={"Summit · Wine Cooler Repair"}
+    title={"Summit Wine Cooler Repair"}
+    subtitle={description}
+    heroImageTitle={"Summit Wine Cooler Repair"}
+  />
 
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">01, About this service</p>
-    <h2>The commercial-grade specialist in the wine cooler category</h2>
-    <p class="intro-speakable">
-      Summit Appliance is the trade name for Felix Storch Inc, a Bronx, NY family company that has been building specialty
-      compact appliances for decades. The brand sits in a different position than typical wine cooler manufacturers — instead
-      of competing in the mass-market commodity tier, Summit offers commercial wine cellars
-      for use in restaurants, hotels, hospitals, laboratories, and serious residential wine collector contexts.
-      The SCR Series commercial wine cellars, from compact units to 24-inch-wide models, are the Summit units, and they show up regularly across
-      LA's serious wine and hospitality scenes.
-    </p>
-    <p>
-      The pricing structure is straightforward: $89 residential diagnostic, waived when you approve the repair. EPA 608
-      Universal certified for refrigerant work, BHGS Registration #A49573. The commercial-grade angle matters
-      for repair-vs-replace math — SCR Series units in the $1500-3000 retail tier deserve repair where consumer-tier wine
-      coolers might not. We frame the math honestly during the diagnostic and identify your specific tier before recommending
-      anything.
-    </p>
-  </div>
-</section>
 
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">02, Series and product coverage</p>
-    <h2>What we service across the Summit lineup</h2>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span class="crumbs-sep">›</span>
+  <a href="/brands/">Brands</a> <span class="crumbs-sep">›</span>
+  <span aria-current="page">Wine Cooler Repair</span>
+</nav>
+  <BrandBranchesGrid />
 
-    <h3>SCR Series — commercial wine cellars</h3>
-    <p>
-      Summit's commercial wine cellar line, from compact units to 24-inch-wide models, found in restaurant
-      back-bars and serious residential cellar rooms, locks and alarms on some configurations, digital
-      temperature display and electronic controls. Capacity varies by model,
-      and the units are used heavily in Hollywood and West Hollywood restaurants, Beverly Hills hotel bars, hospital food service for
-      pharma sample storage, and residential collectors who want commercial-grade reliability without the premium-luxury price
-      tag of EuroCave or Sub-Zero. Service items cluster around door gaskets, fan motors, control electronics, and the
-      lock/alarm assemblies on commercial deployments.
-    </p>
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
 
-    <h3>SWC Series — undercounter consumer wine coolers</h3>
-    <p>
-      Summit's consumer-tier built-in wine coolers — undercounter installations in residential kitchens, smaller capacity than
-      SCR Series, simpler control systems. Build quality is solid for the consumer tier — Summit
-      doesn't really make disposable wine coolers — but service-life expectations and repair value math shift compared to the
-      commercial-grade SCR. We service these regularly, and the diagnostic approach is similar to other consumer wine cooler
-      brands. Repair viable when the quote comes in under $400; past that, replacement math gets close.
-    </p>
+  <section class="section"><div class="wrap narrow">
+    <h2>A Summit can live two very different lives</h2>
+    <p>One sits in a condo kitchen, 15 or 18 inches wide, in a gap nothing else fits. The other is a tall one in a restaurant that gets opened a hundred times a night. Same brand, different problems.</p>
+    <p>In the condo it's mostly heat: the cooler is boxed in and the vent is covered. In the restaurant it's the door, because the seal gives up long before the machine does.</p>
+    <p>You can check both with your hands. For the rest there's our <a href="/services/wine-cooler-repair/parts-diagram/">interactive wine cooler diagram</a>.</p>
+  </div></section>
 
-    <h3>Other Summit wine models</h3>
-    <p>
-      Summit also sells wine storage outside the two series above, including larger cabinets
-      and in some configurations, dual-zone temperature control. Less common than SCR or SWC in LA market but present in higher-end
-      builds where the homeowner wanted commercial-grade reliability with residential-luxury aesthetics. Service approach is
-      similar to SCR Series; parts come through Felix Storch with occasional longer lead times for less-stocked items.
-    </p>
-
-    <h3>Entry-tier Summit consumer line</h3>
-    <p>
-      Smaller capacity, simpler construction, lower price point ($300-500 retail). We service these but frame the
-      repair-vs-replace math honestly during the diagnostic — for entry-tier units, replacement usually wins the math
-      decision over significant repair costs. The single fairest approach is to identify the tier during diagnostic and tell the
-      customer where their unit falls before they commit to parts cost.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">03, Common failure patterns</p>
-    <h2>What we look at first on a Summit call</h2>
-    <ul class="bullet-list">
-      <li><strong>Door gasket compression set on commercial-grade SCR.</strong> SCR Series doors cycle hundreds of times per service shift in restaurant deployments. After 4-6 years on heavy commercial use, gaskets compress permanently and lose seal. Symptom is icing on the evaporator from moisture infiltration plus a cabinet struggling to hold setpoint. Replacement gaskets stocked for common SCR configurations.</li>
-      <li><strong>Condenser fouling — LA dust and grease.</strong> Restaurants and kitchen environments fou condenser coils faster than the manufacturer's specification anticipates. Symptom is a unit running constantly with warm cabinet and hot exterior near the compressor. About 30-35% of "not cooling" Summit calls trace to a clogged condenser, no parts needed, just a deep clean and re-test.</li>
-      <li><strong>Evaporator fan motor wear.</strong> Year 8-12 cluster shows fan bearing wear or motor failure. Symptom is uneven cabinet cooling, warm spots in the upper or rear bottle positions. Replacement through Felix Storch parts.</li>
-      <li><strong>Control board fade on SCR digital displays.</strong> Newer SCR Series units with digital temperature display and electronic controls show capacitor aging after 8-12 years of duty. Symptom is intermittent display issues, temperature setpoint drift, or controls not responding. We diagnose carefully — control board replacement is meaningful labor and parts cost, and we don't swap on suspicion.</li>
-      <li><strong>Lock and alarm components on commercial models.</strong> Restaurant and hospitality SCR Series often have keyed lock and temperature alarm features. Lock cylinders wear over years of daily use; alarm contacts can develop intermittent connection issues. Replacement parts available through Felix Storch for common configurations.</li>
-      <li><strong>Compressor end-of-life on heavy-cycled commercial units.</strong> Year 12-15 cluster on SCR Series in restaurant duty. We frame the math honestly: compressor swap on a commercial-grade SCR runs $600-1200 typical with EPA 608 refrigerant work, against $1500-2500 replacement for an equivalent new unit. Math usually favors repair on units under 14 years; closer call past that.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">04, Where we work most on Summit</p>
-    <h2>The LA Summit footprint our techs know best</h2>
-    <p><strong>Hollywood, West Hollywood, and Beverly Hills restaurants with serious wine programs.</strong> SCR Series commercial-grade built-ins anchor wine storage in restaurant back-bars and server stations. Service approach respects operational hours — work between meal services or during slow afternoon blocks.</p>
-    <p><strong>Boutique hotels with bar programs.</strong> Beverly Hills, West Hollywood, Santa Monica boutique properties with serious F&B programs use Summit SCR in bar back configurations. Service approach matches restaurant work — careful around the bar staff, COI on file, scheduling around guest service hours.</p>
-    <p><strong>Hospital and pharmacy facilities.</strong> Cedars-Sinai network, UCLA Medical, and independent pharmacies use SCR Series for controlled-temperature pharma sample storage. Service is more careful work — facility engineering coordination, badge access protocols.</p>
-    <p><strong>Serious residential wine collectors.</strong> Bel Air, Beverly Hills, and Newport Beach homeowners who chose Summit specifically for the commercial-grade reliability without the premium-luxury price of EuroCave or Sub-Zero. Service approach standard residential — but we recognize the customer chose this brand for build-quality reasons.</p>
-  </div>
-</section>
-
-<ServiceRecentRepairs label="Summit" match={{ brand: 'Summit' }} />
-
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">05, Why us, specifically</p>
-    <h2>What makes us a fit for Summit service</h2>
-    <ul class="bullet-list">
-      <li><strong>EPA 608 Universal certification (#1346255700410).</strong> Required for refrigerant work on Summit's commercial-grade and consumer wine coolers. We perform refrigerant work legally and document for service records.</li>
-      <li><strong>BHGS Registration #A49573.</strong> California state coverage for appliance repair and adjacent HVAC scope.</li>
-      <li><strong>Honest tier identification and repair-vs-replace math.</strong> We identify your Summit tier during the diagnostic (SCR commercial vs SWC consumer vs entry-tier) and frame the repair-vs-replace math honestly. We don't push repairs on disposable units, and we don't undersell repair value on commercial-grade SCR.</li>
-      <li><strong>Felix Storch OEM parts only.</strong> No aftermarket substitutions on commercial-grade units.</li>
-      <li><strong>$89 residential diagnostic, waived with repair.</strong> Transparent flat fee.</li>
-      <li><strong>Restaurant and hospitality service contracts.</strong> Multi-unit accounts get named account management, net-30 invoicing, and quarterly preventative maintenance. COI on request.</li>
-      <li><strong>$1M general liability insured.</strong></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">06, Frequently asked questions</p>
-    <h2>The questions we get most on Summit calls</h2>
-    <div class="faq-list">
-      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+  <section class="section alt"><div class="wrap">
+    <h2>Summit wine coolers we work on</h2>
+    <div class="model-grid">
+      <div class="model-card"><h3>Under-counter</h3><p>15, 18 and 24 inches wide.</p></div>
+      <div class="model-card"><h3>Tall cellars</h3><p>SCR and SWC models.</p></div>
+      <div class="model-card"><h3>Two-zone</h3><p>One for red, one for white, and each has its own sensor.</p></div>
+      <div class="model-card"><h3>In a restaurant or a bar</h3><p>We come before you open if we can. The diagnostic on business equipment is priced separately, so mention it when you call.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">07, Other wine cooler brands we cover</p>
-    <h2>Summit service in context</h2>
-    <ul class="cross-links">
-      <li><a href="/brands/eurocave/">EuroCave wine cellars</a> — French luxury, $5-25K range</li>
-      <li><a href="/brands/le-cache/">Le Cache wine cabinets</a> — American hardwood specialist</li>
-      <li><a href="/brands/whisperkool/">WhisperKool wine cellar cooling</a></li>
-      <li><a href="/brands/cellarpro/">CellarPro wine cellar cooling</a></li>
-      <li><a href="/brands/breezaire/">Breezaire wine cellar cooling</a></li>
-      <li><a href="/services/wine-cooler-repair/">Wine cooler repair (all brands)</a></li>
+  <section class="section"><div class="wrap narrow">
+    <h2>What usually goes wrong</h2>
+    <p><b>Too warm at the top, cold at the bottom.</b> The fan that mixes the air has stopped.</p>
+    <p><b>Frost on the back wall.</b> Warm air is getting in past the seal.</p>
+    <p><b>Swings up and down all day.</b> The seal, the sensor, or a door that's opened too often.</p>
+    <p><b>Buzzes and rattles.</b> A loose bottle first. Then the feet. Then the fan.</p>
+    <p><b>Won't start.</b> The outlet, the relay, the board.</p>
+  </div></section>
+
+  <ServiceRecentRepairs label="Summit wine cooler" match={{ brand: "Summit", include: /wine|beverage/i, commercial: false }} />
+
+  <section class="section alt"><div class="wrap narrow">
+    <h2>What Summit wine cooler repair costs</h2>
+    <p>The $89 diagnostic is waived when you approve the repair. Ranges include parts and labor.</p>
+    <table class="price-table"><thead><tr><th>Repair</th><th>Typical range (parts + labor)</th></tr></thead>
+    <tbody>
+      <tr><td>Condenser cleaning</td><td>$120–$180</td></tr>
+      <tr><td>Temperature sensor</td><td>$260–$340</td></tr>
+      <tr><td>Start relay and capacitor</td><td>$280–$400</td></tr>
+      <tr><td>Zone damper</td><td>$280–$420</td></tr>
+      <tr><td>Fan motor</td><td>$320–$480</td></tr>
+      <tr><td>Display board</td><td>$320–$480</td></tr>
+      <tr><td>Door gasket</td><td>$340–$480</td></tr>
+      <tr><td>Leak repair and recharge</td><td>$385–$785</td></tr>
+      <tr><td>Main control board</td><td>$460–$680</td></tr>
+      <tr><td>Compressor</td><td>$900–$1,400</td></tr>
+    </tbody></table>
+    <p class="small">You get the exact price before any work starts. We use genuine OEM parts matched by model and serial number.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>Related pages</h2>
+    <ul class="related-links">
+      <li><a href="/services/wine-cooler-repair/parts-diagram/">Wine cooler parts diagram →</a></li>
+      <li><a href="/services/wine-cooler-repair/not-cooling/">Wine cooler not cooling →</a></li>
+      <li><a href="/services/wine-cooler-repair/door-seal-issues/">Wine cooler door seal →</a></li>
+      <li><a href="/services/wine-cooler-repair/temperature-fluctuating/">Temperature goes up and down →</a></li>
+      <li><a href="/services/wine-cooler-repair/">Wine cooler repair →</a></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<section class="bottom-cta">
-  <div class="container narrow">
-    <h2>Same-day Summit service across Southern California</h2>
-    <p>$89 residential diagnostic, waived with repair. EPA 608 Universal certified, BHGS #A49573.</p>
-    <div class="cta-row">
-      <a href={phoneHref} class="btn-red">Call {phone}</a>
-      <a href="/contact/" class="btn-outline">Request service →</a>
-    </div>
-  </div>
-</section>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>Summit wine cooler repair: questions we hear</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
+
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>Summit wine cooler acting up? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
 </Layout>
 
 <style>
-  .section { padding: 64px 24px; }
-  .section-gray { background: var(--gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .container.narrow { max-width: 820px; margin: 0 auto; }
-  .section-number { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
-  h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.2; margin: 0 0 20px; color: var(--text); letter-spacing: -.01em; }
-  h3 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; color: var(--text); }
-  p { font-size: 16px; line-height: 1.7; color: var(--text); margin: 0 0 14px; }
-  strong { font-weight: 700; }
-  a { color: var(--red); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .bullet-list { list-style: none; padding: 0; margin: 16px 0; }
-  .bullet-list li { position: relative; padding: 12px 0 12px 22px; font-size: 15.5px; line-height: 1.65; border-bottom: 1px solid var(--border); }
-  .bullet-list li:last-child { border-bottom: none; }
-  .bullet-list li::before { content: "▸"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .repair-cards { display: grid; gap: 20px; margin-top: 20px; }
-  .repair-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; }
-  .repair-quote { font-style: italic; color: var(--red); font-weight: 600; margin: 0 0 12px; font-size: 15px; }
-  .repair-card p:last-child { margin-bottom: 0; }
-  .faq-list { margin-top: 20px; }
-  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-item summary { cursor: pointer; font-weight: 700; font-size: 16px; color: var(--text); padding: 4px 0; }
-  .faq-item summary:hover { color: var(--red); }
-  .faq-item p { margin: 12px 0 4px; font-size: 15.5px; color: var(--text); }
-  .cross-links { list-style: none; padding: 0; margin: 16px 0 0; }
-  .cross-links li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
-  .cross-links li:last-child { border-bottom: none; }
-  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
-  .bottom-cta h2 { color: #fff; }
-  .bottom-cta p { color: rgba(255,255,255,.85); max-width: 640px; margin: 0 auto 24px; }
-  .bottom-cta a { color: #fff; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn-red { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; text-decoration: none; }
-  .btn-outline { border: 1.5px solid rgba(255,255,255,.3); color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .model-card { background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 6px; } .model-card p { margin: 0; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
 </style>

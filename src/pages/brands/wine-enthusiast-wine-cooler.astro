@@ -1,288 +1,191 @@
 ---
-import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
-// Phase 2 Cluster 4 #3 — Wine Enthusiast wine cooler pillar.
-// Brand: Wine Enthusiast Companies, NY, founded 1979. Started as wine
-// accessories catalog, expanded to wine coolers. Dual-tier reality:
-// Silent Series (thermoelectric) + wood-cabinet units + VinoView (premium
-// $1500-3000) PLUS entry-tier mass-market disposable. Honest tier split.
-// Critical technical angle: Silent Series uses thermoelectric Peltier
-// modules (no compressor) — different repair approach than typical
-// compressor wine coolers.
-// Residential pricing ($89). NEW schema pattern via mergeCredentials().
+// /brands/wine-enthusiast-wine-cooler/. Body rewritten 2026-12-30: plain language, prices aligned with the parts diagram guides.
 
 import Layout from '../../layouts/Layout.astro';
-import { toE164 } from '../../data/branches';
 import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceRecentRepairs from '../../components/ServiceRecentRepairs.astro';
+import BrandBranchesGrid from '../../components/BrandBranchesGrid.astro';
+import { MAIN_PHONE, MAIN_PHONE_TEL } from '../../data/branches';
 import { mergeCredentials } from '../../data/credentials-schema';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
+import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 
-const phone = '(323) 870-4790';
-const phoneRaw = phone.replace(/\D/g, '');
-const phoneHref = `tel:+1${phoneRaw}`;
+const title = "Wine Enthusiast Wine Cooler Repair Los Angeles — Same Day";
+const description = "Wine Enthusiast wine fridge repair in Southern California: Silent, VinoView, wood cabinets. Not cooling, fans, boards. $89 diagnostic, waived with repair.";
 const canonical = "https://samedayappliance.repair/brands/wine-enthusiast-wine-cooler/";
 
-const title = "Wine Enthusiast Wine Cooler Repair LA — Same Day";
-const description = "Wine Enthusiast wine cooler repair across LA. Silent thermoelectric, VinoView and wood-cabinet models. Higher-end vs entry-tier honest split. EPA 608, $89 dx.";
-
 const faqs = [
-  { q: "Is my Wine Enthusiast cooler the premium tier or the entry-tier?", a: "Critical question, and the answer changes the repair-vs-replace math significantly. Larger compressor models and wood-cabinet units are the higher-end tier — repair almost always makes sense, even on 8+ year-old units. Small entry-tier Wine Enthusiast wine coolers, including many compact thermoelectric units — replacement usually wins the math, even on repairs under $200, because the unit's remaining service life expectancy is short. We identify your specific Series during the diagnostic by model number and frame the math honestly before you commit to anything. The brand markets itself as single tier; the underlying reality is two-tier with very different service equations." },
-  { q: "How does Silent Series repair differ from typical wine coolers?", a: "Silent Series uses thermoelectric Peltier module cooling instead of conventional compressor refrigeration. No compressor, no refrigerant, no EPA 608 work — entirely different system. The Peltier modules are solid-state heat pumps that move heat from inside the cabinet to outside through the temperature differential. Failure modes are different: Peltier module degradation over 10+ years, heat-sink fan motor wear, controller board fade. The diagnostic approach is electrical and thermal rather than refrigeration. Service life of Silent Series typically 10-15 years; replacement Peltier modules and fan assemblies are sourceable through Wine Enthusiast parts. The trade-off is quiet operation (no compressor noise — Silent Series is genuinely quiet) at the cost of thermal capacity (works best with smaller cabinets and moderate ambient temperature)." },
-  { q: "Same-day Wine Enthusiast service in LA?", a: "Yes for diagnostic and most common repairs. Same-day visits when a technician is available — call early for the best chance. Common service items — door gaskets, condenser fan motors (compressor units), Peltier modules and heat-sink fans (Silent Series), control boards, and cabinet door seals — typically ride on the truck for premium-tier configurations. Less common items may add 1-5 business days for parts ordering through Wine Enthusiast parts distribution." },
-  { q: "Do you carry Wine Enthusiast OEM parts on the truck?", a: "Common service parts for premium-tier units ride on every wine cooler truck: door gaskets in standard configurations, evaporator and condenser fan motors for compressor models, common control board components, and Peltier module replacements for Silent Series. Premium-specific items — wood-cabinet units cabinet hardware, VinoView display configurations parts — come through Wine Enthusiast parts distribution, typically 1-7 business days. Entry-tier mass-market parts: typically not stocked because we don't recommend repair on those units anyway (replacement math wins). We confirm availability before scheduling labor." },
-  { q: "What's your diagnostic fee for Wine Enthusiast?", a: "$89 residential diagnostic, waived when you approve the repair. The diagnostic covers tier identification (Silent / wood-cabinet / VinoView / entry-tier), full system assessment (refrigerant work under EPA 608 for compressor models, electrical/thermal for Silent Series), door seal integrity, exterior cabinet condition, and a written quote with parts cost, labor estimate, and realistic timeline before any work begins. Tier identification is the first step and shapes everything else." },
-  { q: "Is a wood-cabinet wine cooler worth the premium over standard wine coolers?", a: "For aesthetic value, yes — wood cabinets with premium finishes and the build quality reads as furniture rather than appliance. The cabinet itself is durable and outlasts the cooling unit inside (similar to Le Cache cabinet philosophy). For service value: wood-cabinet is repairable as a cabinet (door alignment, gasket replacement, finish maintenance) and serviceable as cooling system (compressor, fan motors, control board). The combined service-life expectation runs 12-18 years with maintenance — meaningfully longer than entry-tier alternatives. Repair value math typically favors repair on wood-cabinet units under 12 years old. Past that, depending on extent of failure and cabinet condition, replacement consideration begins." }
+  {"q": "Do you sell Wine Enthusiast parts?", "a": "We don't sell loose parts. We find the right one by your model and serial number and install it. If the part is no longer made, we tell you before you spend money."},
+  {"q": "Why is my Wine Enthusiast wine fridge not cooling?", "a": "Check the room temperature first, then the vents. After that, a fan at $320 to $480 or a board at $460 to $680 are common repairs."},
+  {"q": "Should I move the bottles before you come?", "a": "If it's warm inside, yes, to a dark cool closet. Keep them lying down. A day or two there won't hurt them."},
+  {"q": "Is a Wine Enthusiast wine fridge worth repairing?", "a": "A wood cabinet or a big one, yes. A small silent one with a dead module often costs less to replace, and we'll say so."},
+  {"q": "What does Wine Enthusiast wine cooler repair cost?", "a": "The diagnostic is $89, waived when you go ahead. Typical ranges with parts and labor: temperature sensor $260 to $340, fan motor $320 to $480, door gasket $340 to $480 and compressor $900 to $1,400. You get the exact price before we start."},
+  {"q": "Where can I find the official Wine Enthusiast manual or warranty information?", "a": "On the Wine Enthusiast website, by the model number from the label inside. Anything still under warranty should go to Wine Enthusiast first. We're an independent repair company, so call us once it has ended."},
 ];
 
-const localBusinessSchema = mergeCredentials({
-  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': canonical + '#business',
+const schemaJsons = [
+  { "@context": "https://schema.org", "@type": "Service", "serviceType": "Wine Enthusiast Wine Cooler Repair",
+    "provider": { "@id": canonical + "#org" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Los Angeles County" },
+      { "@type": "AdministrativeArea", "name": "Orange County" },
+      { "@type": "AdministrativeArea", "name": "Ventura County" },
+      { "@type": "AdministrativeArea", "name": "Santa Barbara County" }, { "@type": "AdministrativeArea", "name": "San Bernardino County" },
+      { "@type": "AdministrativeArea", "name": "Riverside County" }, { "@type": "AdministrativeArea", "name": "San Diego County" }
+    ],
+    "description": "Wine Enthusiast wine fridge repair in Southern California: Silent, VinoView, wood cabinets. Not cooling, fans, boards. $89 diagnostic, waived with repair.",
+    "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "price": "89.00", "priceCurrency": "USD", "description": "Residential diagnostic fee, waived with repair" } }
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g, '') } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samedayappliance.repair/" },
+      { "@type": "ListItem", "position": 2, "name": "Brands", "item": "https://samedayappliance.repair/brands/" },
+      { "@type": "ListItem", "position": 3, "name": "Wine Enthusiast Wine Cooler Repair", "item": canonical }
+    ]
+  }
+];
+
+// Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
+// Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
+// SSOT: src/data/credentials-schema.ts + src/data/business-hours.ts.
+const wave46OrgSchema = mergeCredentials({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': canonical + '#org',
   name: 'Same Day Appliance Repair',
-  url: canonical, telephone: toE164(phone), email: 'support@samedayappliance.repair', priceRange: '$$',
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '08:00', closes: '18:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '00:00', closes: '00:00' }
-  ],
+  url: canonical,
+  priceRange: '$$',
+  openingHoursSpecification: OPENING_HOURS_SCHEMA,
   areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Los Angeles County' }, { '@type': 'AdministrativeArea', name: 'Orange County' },
-    { '@type': 'AdministrativeArea', name: 'Ventura County' }, { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
+    { '@type': 'AdministrativeArea', name: 'Los Angeles County' },
+    { '@type': 'AdministrativeArea', name: 'Orange County' },
+    { '@type': 'AdministrativeArea', name: 'Ventura County' },
+    { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
     { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
   ],
   location: BRANCH_LOCATIONS_GEO_NEUTRAL
-
 });
-
-const serviceSchema = {
-  '@context': 'https://schema.org', '@type': 'Service', '@id': canonical + '#service',
-  serviceType: 'Wine Enthusiast Wine Cooler Repair',
-  name: 'Wine Enthusiast Wine Cooler Repair, Same Day Appliance Repair',
-  url: canonical,
-  description: 'Same-day Wine Enthusiast wine cooler repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Silent thermoelectric coolers, VinoView, wood-cabinet units, and entry-tier consumer line. Honest tier-identification and repair-vs-replace math during diagnostic. EPA 608 Universal certified (#1346255700410), BHGS #A49573. $89 residential diagnostic, applied toward repair.',
-  provider: { '@id': canonical + '#business' },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Los Angeles County' }, { '@type': 'AdministrativeArea', name: 'Orange County' },
-    { '@type': 'AdministrativeArea', name: 'Ventura County' }, { '@type': 'AdministrativeArea', name: 'Santa Barbara County' }, { '@type': 'AdministrativeArea', name: 'San Bernardino County' },
-    { '@type': 'AdministrativeArea', name: 'Riverside County' }, { '@type': 'AdministrativeArea', name: 'San Diego County' }
-  ],
-  brand: { '@type': 'Brand', name: 'Wine Enthusiast', sameAs: 'https://www.wineenthusiast.com/' },
-  offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', price: '89.00', priceCurrency: 'USD', description: 'Residential diagnostic fee, applied toward repair' } }
-};
-
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samedayappliance.repair/' },
-  { '@type': 'ListItem', position: 2, name: 'Brands', item: 'https://samedayappliance.repair/brands/' },
-  { '@type': 'ListItem', position: 3, name: 'Wine Enthusiast', item: canonical }
-]};
-const speakableSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "url": canonical,
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [".intro-speakable", ".faq-item:first-of-type"]
-  }
-};
-const schemaJsons = [localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema, speakableSchema];
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
-<Fragment slot="head-scripts">
-  {schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}
-</Fragment>
+  <Fragment slot="head-scripts">
+  <script type="application/ld+json" set:html={JSON.stringify(wave46OrgSchema)} />{schemaJsons.map((schema) => (<script type="application/ld+json" set:html={JSON.stringify(schema)} />))}</Fragment>
+  <div class="call-banner"><div class="wrap"><span>Wine Enthusiast wine cooler trouble? Same-day across all 7 Southern California counties:</span><a href={`tel:${MAIN_PHONE_TEL}`} class="phone-lg">{MAIN_PHONE}</a></div></div>
 
-<ServiceHero
-  logoSlug="wine-enthusiast"
-  section="brands"
-  slug="wine-enthusiast-wine-cooler"
-  eyebrow="Wine Cooler · Premium + Mass-Market Dual Tier"
-  title="Wine Enthusiast Wine Cooler Repair, Across Southern California"
-  subtitle="Silent thermoelectric · VinoView · wood-cabinet units, plus entry-tier consumer. Honest tier identification and repair-vs-replace math during diagnostic. EPA 608 Universal certified, BHGS #A49573. $89 residential diagnostic, waived with repair."
-  heroImageTitle="Wine Enthusiast Wine Cooler Repair"
-  showBranches={true}
-/>
+  <ServiceHero
+    section="brands"
+    slug="wine-enthusiast-wine-cooler"
+    logoSlug="wine-enthusiast"
+    eyebrow={"Wine Enthusiast · Wine Cooler Repair"}
+    title={"Wine Enthusiast Wine Cooler Repair"}
+    subtitle={description}
+    heroImageTitle={"Wine Enthusiast Wine Cooler Repair"}
+  />
 
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">01, About this service</p>
-    <h2>The dual-tier wine cooler brand with distinct service equations</h2>
-    <p class="intro-speakable">
-      Wine Enthusiast Companies started in 1979 as a wine accessories catalog — corkscrews, decanters, glassware, storage
-      accessories — and added wine coolers sold under its own name. The brand carries a unique
-      structural reality in the wine cooler category: it sells at two distinct tiers with very different
-      service value equations. Larger compressor and wood-cabinet units compete with serious wine cooler brands and serve serious
-      Beverly Hills and Bel Air wine collectors. Small entry-tier units compete with warehouse-club
-      and Amazon wine coolers. The brand markets itself as a single Wine Enthusiast experience; the service reality is two
-      different conversations.
-    </p>
-    <p>
-      Pricing structure: $89 residential diagnostic, waived when you approve the repair. EPA 608 Universal certified for
-      refrigerant work on compressor models, BHGS Registration #A49573. The first thing we do during the
-      diagnostic is identify which tier and which series your specific Wine Enthusiast unit is — that determines the
-      repair-vs-replace math and the entire service approach.
-    </p>
-  </div>
-</section>
 
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">02, Series and product coverage</p>
-    <h2>What we service across the Wine Enthusiast lineup</h2>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span class="crumbs-sep">›</span>
+  <a href="/brands/">Brands</a> <span class="crumbs-sep">›</span>
+  <span aria-current="page">Wine Cooler Repair</span>
+</nav>
+  <BrandBranchesGrid />
 
-    <h3>Silent Series — thermoelectric premium</h3>
-    <p>
-      Wine Enthusiast's thermoelectric line — uses Peltier solid-state heat pumps instead of conventional compressor
-      refrigeration. No compressor, no refrigerant. The trade-off is genuinely quiet operation (the brand name accurately
-      describes the experience — Silent Series is the quietest wine cooler in most LA homes) at the cost of thermal capacity
-      (works best with smaller cabinets and moderate ambient temperature). Service approach is electrical and thermal — Peltier
-      module diagnostics, heat-sink fan motor service, controller board work. Different parts catalog than compressor models.
-      Service life typically 10-15 years with good operating environment.
-    </p>
+  <section class="trust-bar"><div class="wrap"><span>BHGS #A49573 · Insured</span><span>Same-day in 7 Southern California counties</span><span>Residential diagnostic $89 · waived with repair</span></div></section>
 
-    <h3>Wood-cabinet units</h3>
-    <p>
-      Wood cabinetry built to look like furniture rather
-      than appliance. Common in LA dining rooms, home libraries, and open-plan kitchen integrations where the wine cooler
-      doubles as a furniture piece. Capacity varies by configuration; typical range 30-150 bottles. The cabinet itself is
-      durable and outlasts the cooling unit inside (similar to Le Cache philosophy). Service items include cabinet hardware
-      (hinges, latches, finish protection during access), gasket replacement, and cooling system service (compressor, fan
-      motors, control board). Combined service life expectation 12-18 years with maintenance.
-    </p>
+  <section class="section"><div class="wrap narrow">
+    <h2>Put your ear to it</h2>
+    <p>Do you hear a hum that starts and stops, like a refrigerator? Then your Wine Enthusiast fridge has a compressor. Only a soft fan that never stops? Then it's thermoelectric. It matters, because the two break in different ways, and one of them has a limit nobody mentions in the store.</p>
+    <p>A thermoelectric cooler can only get about 20 to 25 degrees colder than the room. If your kitchen is 85, it'll sit in the low sixties and that's the best it can do. Nothing is broken. It needs a cooler room.</p>
+    <p>If yours has a compressor, our <a href="/services/wine-cooler-repair/parts-diagram/">interactive wine cooler diagram</a> shows what's inside.</p>
+  </div></section>
 
-    <h3>VinoView Series — luxury display</h3>
-    <p>
-      Wine Enthusiast's luxury display configurations — large glass front doors, premium lighting, and often specialty shelving
-      designed to showcase the wine collection visually. Common in design-forward homes and high-end residential wine bars.
-      Capacity varies. Service approach is conventional wine cooler diagnostic with extra care on the glass-front display
-      panel and premium lighting components.
-    </p>
-
-    <h3>Entry-tier consumer wine coolers</h3>
-    <p>
-      Mass-market line — distributed through warehouse clubs, Amazon, and big-box retail. Build quality matches the price
-      point ($300-500 retail). We service these but frame the repair-vs-replace math honestly during the diagnostic — for
-      entry-tier units, replacement usually wins the math decision over significant repair costs because remaining service
-      life expectancy is short and the unit's residual value low. The fairest approach is to identify the tier first and tell the
-      customer what they have before they commit to parts cost.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">03, Common failure patterns</p>
-    <h2>What we look at first on a Wine Enthusiast call</h2>
-    <ul class="bullet-list">
-      <li><strong>Tier identification — first step, every time.</strong> Silent Series, wood-cabinet, VinoView, or entry-tier? The diagnostic identifies this by model number and serial-plate verification before anything else, because the service approach diverges meaningfully between tiers and technologies (thermoelectric vs compressor).</li>
-      <li><strong>Silent Series — Peltier module degradation after 10+ years.</strong> Thermoelectric cooling efficiency reduces gradually as Peltier modules age. Symptom is cabinet temperature drift — unit can't quite hold setpoint, especially in warmer ambient conditions. Diagnostic is electrical and thermal rather than refrigeration. Replacement Peltier modules sourced through Wine Enthusiast parts.</li>
-      <li><strong>Silent Series — heat-sink fan motor wear.</strong> The fan motor moving air across the heat-sink on the warm side of the Peltier module wears with use. Symptom is similar to Peltier degradation but distinguishable on diagnostic. Replacement motors stocked for common configurations.</li>
-      <li><strong>wood-cabinet + VinoView (compressor models) — condenser fouling.</strong> LA dust environment fous condensers at typical 6-8 week intervals on units in busy kitchens or dining rooms. Symptom is unit running constantly with warm cabinet. About 30% of "not cooling" calls on these series resolve at condenser cleaning, no parts needed.</li>
-      <li><strong>Door gasket compression set after 5-7 years.</strong> Common across all tiers. Symptom is icing on the evaporator from moisture infiltration or unit struggling to hold setpoint. Replacement gaskets stocked for common configurations across Silent / wood-cabinet / VinoView Series.</li>
-      <li><strong>Control board fade after 8-12 years.</strong> Newer units with digital displays and electronic temperature controls show capacitor aging. Symptom is intermittent display issues or setpoint drift. Diagnostic confirms before swap; we don't replace control boards on suspicion.</li>
-      <li><strong>Cabinet door alignment drift on wood-cabinet.</strong> Heavy hardwood doors cycle thousands of times over the life of the cabinet and hinges develop play. Symptom is door not closing cleanly to gasket, leading to seal failure. Hinge adjustment or replacement restores alignment.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">04, Where we work most on Wine Enthusiast</p>
-    <h2>The LA Wine Enthusiast footprint our techs know best</h2>
-    <p><strong>Beverly Hills wine collector homes — premium tier deployments.</strong> Silent Series, wood-cabinet units, and VinoView Series in serious residential wine collector homes. The serious collectors who chose Wine Enthusiast specifically for quiet operation (Silent Series) or for cabinet aesthetics (wood-cabinet, VinoView). Service approach standard residential — careful access, surrounding architecture protection, customer-specific scheduling.</p>
-    <p><strong>Bel Air and Pacific Palisades home libraries and dining rooms.</strong> wood-cabinet units and VinoView in design-forward home builds where the wine cooler is part of the room aesthetic. Service work respects the surrounding furnishings.</p>
-    <p><strong>Hollywood Hills and Studio City modern homes — Silent Series in kitchen integrations.</strong> Silent Series's quiet operation is valued in open-plan kitchen and living designs where compressor noise would be objectionable. Common LA market segment.</p>
-    <p><strong>Entry-tier mass-market deployments across all LA areas.</strong> Apartment kitchens, smaller condo installations, secondary residences. Honest framing on repair-vs-replace math; we don't waste customer money pushing repairs on disposable units.</p>
-  </div>
-</section>
-
-<ServiceRecentRepairs label="Wine Enthusiast" match={{ brand: 'Wine Enthusiast' }} />
-
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">05, Why us, specifically</p>
-    <h2>What makes us a fit for Wine Enthusiast service</h2>
-    <ul class="bullet-list">
-      <li><strong>Honest tier identification and repair-vs-replace math.</strong> Silent / wood-cabinet / VinoView (premium tier) vs entry-tier — completely different service equations. We identify your unit and frame the math before you commit to anything.</li>
-      <li><strong>Thermoelectric Silent Series experience.</strong> Different repair approach than compressor wine coolers — Peltier module diagnostics, heat-sink fan service, controller work. Many appliance shops don't service thermoelectric wine coolers; we do.</li>
-      <li><strong>EPA 608 Universal certification (#1346255700410).</strong> Required for refrigerant work on wood-cabinet and VinoView (compressor models). Silent Series is electrical-only — no EPA scope, but we have it for the rest of the lineup.</li>
-      <li><strong>BHGS Registration #A49573.</strong> California state coverage.</li>
-      <li><strong>Wine Enthusiast OEM parts only on premium tier.</strong> No aftermarket substitutions on Silent Series Peltier modules, wood-cabinet cabinet hardware, or VinoView display components.</li>
-      <li><strong>$89 residential diagnostic, waived with repair.</strong> Tier identification is the first thing we do, and we tell the customer the math honestly before any commitment.</li>
-      <li><strong>$1M general liability insured.</strong></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <p class="section-number">06, Frequently asked questions</p>
-    <h2>The questions we get most on Wine Enthusiast calls</h2>
-    <div class="faq-list">
-      {faqs.map(f => (<details class="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+  <section class="section alt"><div class="wrap">
+    <h2>Wine Enthusiast units we work on</h2>
+    <div class="model-grid">
+      <div class="model-card"><h3>Silent models</h3><p>Thermoelectric. A cooling module and two fans.</p></div>
+      <div class="model-card"><h3>Compressor models</h3><p>Stronger, a little louder, fine in a warm house.</p></div>
+      <div class="model-card"><h3>VinoView</h3><p>Bottles lie label out behind the glass.</p></div>
+      <div class="model-card"><h3>Wood cabinets</h3><p>Furniture with a cooling unit in it. We protect the finish.</p></div>
+      <div class="model-card"><h3>Two-zone</h3><p>If one half is wrong, tell us which.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<section class="section section-gray">
-  <div class="container narrow">
-    <p class="section-number">07, Other wine cooler brands we cover</p>
-    <h2>Wine Enthusiast service in context</h2>
-    <ul class="cross-links">
-      <li><a href="/brands/eurocave/">EuroCave wine cellars</a> — French luxury alternative</li>
-      <li><a href="/brands/le-cache/">Le Cache wine cabinets</a> — American hardwood specialist</li>
-      <li><a href="/brands/vinotemp/">Vinotemp wine cooler + cellar</a> — California specialty company</li>
-      <li><a href="/brands/summit-wine-cooler/">Summit wine cooler</a> — commercial-grade Felix Storch</li>
-      <li><a href="/brands/whisperkool/">WhisperKool wine cellar cooling</a></li>
-      <li><a href="/brands/cellarpro/">CellarPro wine cellar cooling</a></li>
-      <li><a href="/brands/breezaire/">Breezaire wine cellar cooling</a></li>
-      <li><a href="/services/wine-cooler-repair/">Wine cooler repair (all brands)</a></li>
+  <section class="section"><div class="wrap narrow">
+    <h2>What usually goes wrong</h2>
+    <p><b>Fan runs, wine is warm.</b> On a silent model, the module or its fan. On the others, dust or the start relay.</p>
+    <p><b>Fan got loud.</b> Dust, then worn bearings. Better to change it before it stops.</p>
+    <p><b>Display is blank.</b> The outlet, the power supply, the board.</p>
+    <p><b>Reads 55, feels like 65.</b> Put a thermometer in a glass of water inside and leave it overnight. If they disagree, it's the sensor.</p>
+    <p><b>Door doesn't close by itself.</b> The hinge or the seal.</p>
+  </div></section>
+
+  <ServiceRecentRepairs label="Wine Enthusiast wine cooler" match={{ brand: "Wine Enthusiast", include: /wine|beverage/i, commercial: false }} />
+
+  <section class="section alt"><div class="wrap narrow">
+    <h2>What Wine Enthusiast wine cooler repair costs</h2>
+    <p>The $89 diagnostic is waived when you approve the repair. Ranges include parts and labor.</p>
+    <table class="price-table"><thead><tr><th>Repair</th><th>Typical range (parts + labor)</th></tr></thead>
+    <tbody>
+      <tr><td>Condenser cleaning</td><td>$120–$180</td></tr>
+      <tr><td>Temperature sensor</td><td>$260–$340</td></tr>
+      <tr><td>Start relay and capacitor</td><td>$280–$400</td></tr>
+      <tr><td>Zone damper</td><td>$280–$420</td></tr>
+      <tr><td>Fan motor</td><td>$320–$480</td></tr>
+      <tr><td>Display board</td><td>$320–$480</td></tr>
+      <tr><td>Door gasket</td><td>$340–$480</td></tr>
+      <tr><td>Leak repair and recharge</td><td>$385–$785</td></tr>
+      <tr><td>Main control board</td><td>$460–$680</td></tr>
+      <tr><td>Compressor</td><td>$900–$1,400</td></tr>
+    </tbody></table>
+    <p class="small">You get the exact price before any work starts. We use genuine OEM parts matched by model and serial number.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>Related pages</h2>
+    <ul class="related-links">
+      <li><a href="/services/wine-cooler-repair/parts-diagram/">Wine cooler parts diagram →</a></li>
+      <li><a href="/services/wine-cooler-repair/not-cooling/">Wine cooler not cooling →</a></li>
+      <li><a href="/services/wine-cooler-repair/temperature-fluctuating/">Temperature goes up and down →</a></li>
+      <li><a href="/services/wine-cooler-repair/door-seal-issues/">Wine cooler door seal →</a></li>
+      <li><a href="/services/wine-cooler-repair/">Wine cooler repair →</a></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<section class="bottom-cta">
-  <div class="container narrow">
-    <h2>Same-day Wine Enthusiast service across Southern California</h2>
-    <p>$89 residential diagnostic, waived with repair. EPA 608 Universal certified, BHGS #A49573.</p>
-    <div class="cta-row">
-      <a href={phoneHref} class="btn-red">Call {phone}</a>
-      <a href="/contact/" class="btn-outline">Request service →</a>
-    </div>
-  </div>
-</section>
+  <section class="section alt"><div class="wrap narrow">
+    <h2>Wine Enthusiast wine cooler repair: questions we hear</h2>
+    {faqs.map(f => (<details class="faq"><summary>{f.q}</summary><p set:html={f.a}></p></details>))}
+  </div></section>
+
+  <section id="book" class="cta-bottom"><div class="wrap">
+    <h2>Wine Enthusiast wine cooler acting up? Call the branch closest to you.</h2>
+    <p>Same-day appliance repair across Los Angeles, Orange, Ventura, Santa Barbara, San Bernardino, Riverside, and San Diego counties. Residential diagnostic $89, waived with repair.</p>
+  </div></section>
 </Layout>
 
 <style>
-  .section { padding: 64px 24px; }
-  .section-gray { background: var(--gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .container.narrow { max-width: 820px; margin: 0 auto; }
-  .section-number { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
-  h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.2; margin: 0 0 20px; color: var(--text); letter-spacing: -.01em; }
-  h3 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; color: var(--text); }
-  p { font-size: 16px; line-height: 1.7; color: var(--text); margin: 0 0 14px; }
-  strong { font-weight: 700; }
-  a { color: var(--red); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .bullet-list { list-style: none; padding: 0; margin: 16px 0; }
-  .bullet-list li { position: relative; padding: 12px 0 12px 22px; font-size: 15.5px; line-height: 1.65; border-bottom: 1px solid var(--border); }
-  .bullet-list li:last-child { border-bottom: none; }
-  .bullet-list li::before { content: "▸"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .repair-cards { display: grid; gap: 20px; margin-top: 20px; }
-  .repair-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; }
-  .repair-quote { font-style: italic; color: var(--red); font-weight: 600; margin: 0 0 12px; font-size: 15px; }
-  .repair-card p:last-child { margin-bottom: 0; }
-  .faq-list { margin-top: 20px; }
-  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-item summary { cursor: pointer; font-weight: 700; font-size: 16px; color: var(--text); padding: 4px 0; }
-  .faq-item summary:hover { color: var(--red); }
-  .faq-item p { margin: 12px 0 4px; font-size: 15.5px; color: var(--text); }
-  .cross-links { list-style: none; padding: 0; margin: 16px 0 0; }
-  .cross-links li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
-  .cross-links li:last-child { border-bottom: none; }
-  .bottom-cta { background: var(--black); color: #fff; padding: 64px 24px; text-align: center; }
-  .bottom-cta h2 { color: #fff; }
-  .bottom-cta p { color: rgba(255,255,255,.85); max-width: 640px; margin: 0 auto 24px; }
-  .bottom-cta a { color: #fff; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn-red { background: var(--red); color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; text-decoration: none; }
-  .btn-outline { border: 1.5px solid rgba(255,255,255,.3); color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  body { color: var(--text); } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; } .wrap.narrow { max-width: 820px; }
+  h2 { font-size: 1.8rem; margin: 0 0 16px; color: var(--black); }
+  h3 { font-size: 1.2rem; margin: 0 0 10px; color: var(--black); }
+  h4 { font-size: 1.02rem; margin: 0 0 6px; color: var(--black); }
+  p { line-height: 1.65; margin: 0 0 14px; }
+  .call-banner { background: var(--red); color: #fff; padding: 10px 0; }
+  .call-banner .wrap { display:flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .call-banner .phone-lg { color:#fff; font-weight: 800; text-decoration: underline; font-size: 1.05rem; }
+  .trust-bar { background: var(--red); color: #fff; padding: 14px 0; }
+  .trust-bar .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; }
+  .section { padding: 56px 0; } .section.alt { background: var(--gray); }
+  .fail-block { background: #fff; border-left: 3px solid var(--red); padding: 20px 22px; margin: 16px 0; }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
+  .price-table th, .price-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  .price-table th { background: var(--black); color: #fff; font-weight: 700; font-size: 0.95rem; }
+  .small { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .model-card { background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 6px; } .model-card p { margin: 0; }
+  .related-links { list-style: none; padding: 0; } .related-links li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .related-links a { color: var(--red); font-weight: 600; text-decoration: none; } .related-links a:hover { text-decoration: underline; }
+  .faq { background: #fff; border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; }
+  .faq summary { font-weight: 700; cursor: pointer; padding: 4px 0; } .faq p { margin: 8px 0 0; }
+  .cta-bottom { background: var(--black); color: #fff; padding: 48px 0; } .cta-bottom h2 { color: #fff; } .cta-bottom p { color: #c9c9c9; }
+  @media (max-width: 820px) { h2 { font-size: 1.45rem; }  .trust-bar .wrap { gap: 14px; font-size: 0.85rem; } }
 </style>

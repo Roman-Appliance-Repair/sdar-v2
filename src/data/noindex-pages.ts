@@ -31,7 +31,6 @@ export const NOINDEX_PAGES = new Set<string>([
   '/brands/bluestar-refrigerator-repair/',
   '/brands/bosch-microwave-repair/',
   '/brands/bosch-range-hood-repair/',
-  '/brands/breezaire-wine-cellar-repair/',
   '/brands/broan-range-hood-repair/',
   '/brands/bull-grill-repair/',
   '/brands/captiveaire-hood-repair/',
