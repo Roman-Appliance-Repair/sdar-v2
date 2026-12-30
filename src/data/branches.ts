@@ -297,7 +297,7 @@ export const BRANCHES: Branch[] = [
     gbpStatus: 'unverified',
     phone: '(626) 376-4458',
     phoneStatus: 'active',
-    email: 'pasadena@samedayappliance.repair',
+    email: 'pasadena-info@samedayappliance.repair',
     internalAddress: {
       street: '1205 Columbia Pl',
       city: 'Pasadena',
