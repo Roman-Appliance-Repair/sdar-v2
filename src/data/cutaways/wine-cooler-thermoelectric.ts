@@ -1,7 +1,7 @@
 // Freestanding thermoelectric (Peltier) wine cooler, Wine Enthusiast Silent class.
 // Two generated pictures: the front with the door open and the back with the cover and the hot-side
 // heat sink off. Prices from /brands/wine-enthusiast-wine-cooler/ and the compressor wine cooler guide;
-// module labor from /price-list/wine-cooler-repair-cost/; the power supply has no published range. $89 diagnostic.
+// module labor as on /price-list/wine-cooler-repair-cost/; the power supply has no published range. $89 diagnostic.
 // Room limit: Wine Enthusiast 12- and 18-bottle manuals (77°F maximum, below 75°F recommended).
 import type { CutawayData } from './types';
 
