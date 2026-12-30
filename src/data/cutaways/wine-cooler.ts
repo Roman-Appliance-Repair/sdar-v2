@@ -115,7 +115,7 @@ export const wineCooler: CutawayData = {
       c: 'Zones · technician',
       n: 'Zone divider',
       b: 'Separates the two zones; a damper or second fan sets each.',
-      w: 'One zone right, the other wrong: the damper or a zone sensor. Damper $280 to $420, NTC sensor $260 to $340.',
+      w: 'One zone right, the other wrong: the damper or a zone sensor. Damper $385 to $585, NTC sensor $260 to $340.',
     },
     gasket: {
       c: 'Seal · you can check',
@@ -175,7 +175,7 @@ export const wineCooler: CutawayData = {
       c: 'Heat · you can check',
       n: 'Condenser coil',
       b: 'Gets rid of the heat pulled out of the cabinet.',
-      w: 'Dust and pet hair are the usual cause of a warm unit. Cleaning $120 to $180.',
+      w: 'Dust and pet hair are the usual cause of a warm unit. Cleaning $145 to $185.',
     },
     pan: {
       c: 'Drain · you can check',

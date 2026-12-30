@@ -114,6 +114,7 @@ export const ARTICLE_GUIDE_PATHS: ReadonlySet<string> = new Set([
   '/commercial/refrigeration/true-parts-diagram/',
   '/commercial/refrigeration/prep-table-parts-diagram/',
   '/services/wine-cooler-repair/parts-diagram/',
+  '/services/wine-cooler-repair/thermoelectric-parts-diagram/',
   '/outdoor/grill-repair/lynx-parts-diagram/',
   '/services/outdoor-refrigerator-repair/parts-diagram/',
   '/services/wine-cellar-cooling-repair/parts-diagram/',
