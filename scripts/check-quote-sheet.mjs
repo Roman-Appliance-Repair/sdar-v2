@@ -609,7 +609,8 @@ for (const file of SHEET_SOURCES) {
   // → 1188 three duplicate wine cellar brand pages merged: cellarpro, whisperkool, breezaire (2026-12-30).
   // → 1189 /services/wine-cellar-cooling-repair/split-system-parts-diagram/ interactive guide (2026-12-30).
   // → 1190 /services/wine-cooler-repair/thermoelectric-parts-diagram/ interactive guide (2026-12-30).
-  check('dist contains the expected 1190 rendered pages', real.length === 1190, `found ${real.length}`);
+  // → 1189 hood fire-suppression-issues page removed, 301 to the hood hub (owner: not our work, 2026-12-31).
+  check('dist contains the expected 1189 rendered pages', real.length === 1189, `found ${real.length}`);
   check('redirect stubs are still emitted', stubs.length > 0, `${stubs.length}`);
 
   const dialogCount = (b) => (b.match(/<dialog\b[^>]*\bid="quote-sheet"/g) || []).length;

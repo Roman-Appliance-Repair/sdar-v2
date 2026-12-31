@@ -380,6 +380,8 @@ export default defineConfig({
     '/brands/cellarpro/': '/brands/cellarpro-wine-cellar-repair/',
     '/brands/whisperkool-wine-cellar-repair/': '/brands/whisperkool/',
     '/brands/breezaire-wine-cellar-repair/': '/brands/breezaire/',
+    // 2026-12-31: fire suppression is not our work (owner).
+    '/commercial/exhaust-hood-repair/fire-suppression-issues/': '/commercial/exhaust-hood-repair/',
     '/brands/hotpoint/': '/services/refrigerator-repair/',
     '/brands/magic-chef/': '/services/refrigerator-repair/',
     '/brands/roper/': '/services/washer-repair/',

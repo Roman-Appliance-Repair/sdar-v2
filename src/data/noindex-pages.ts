@@ -203,7 +203,6 @@ export const NOINDEX_PAGES = new Set<string>([
   '/commercial/dishwasher-repair/rack-conveyor-dishwasher-repair/',
   '/commercial/dishwasher-repair/undercounter-dishwasher-repair/',
   '/commercial/exhaust-hood-repair/fan-not-working/',
-  '/commercial/exhaust-hood-repair/fire-suppression-issues/',
   '/commercial/food-processor-repair/blade-issues/',
   '/commercial/food-processor-repair/brands/',
   '/commercial/food-processor-repair/brands/hobart/',
