@@ -162,7 +162,7 @@ export const exhaustHood: CutawayData = {
       c: 'Roof fan · technician',
       n: 'Fan motor',
       b: 'Drives the wheel through the belt.',
-      w: 'Burned or seized: $280 to $650.',
+      w: 'Burned or seized: $560 to $1,720.',
     },
     belt: {
       c: 'Roof fan · technician',
