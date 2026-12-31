@@ -106,7 +106,7 @@ export const outdoorFridge: CutawayData = {
       c: 'Controls · you can check',
       n: 'Temperature dial',
       b: 'Sets how cold the cabinet runs.',
-      w: 'Check it wasn\'t bumped. A failed sensor or thermostat runs $145 to $225; a control board on premium models $480 to $680.',
+      w: 'Check it wasn\'t bumped. A failed sensor or thermostat runs $220 to $340; a control board on premium models $480 to $680.',
     },
     shelves: {
       c: 'Load · you can check',
@@ -124,7 +124,7 @@ export const outdoorFridge: CutawayData = {
       c: 'Seal · you can check',
       n: 'Door gasket',
       b: 'Magnetic seal around the door.',
-      w: 'Sun and heat crack it. Replacement $180 to $280.',
+      w: 'Sun and heat crack it. Replacement $260 to $440.',
     },
     door: {
       c: 'Seal · you can check',
@@ -172,7 +172,7 @@ export const outdoorFridge: CutawayData = {
       c: 'Drain · you can check',
       n: 'Drain pan and tube',
       b: 'Carry defrost water out of the unit.',
-      w: 'A clogged tube backs water into the cabinet. Clearing $145 to $215.',
+      w: 'A clogged tube backs water into the cabinet. Clearing $180 to $280.',
     },
     gfci: {
       c: 'Power · you can check',

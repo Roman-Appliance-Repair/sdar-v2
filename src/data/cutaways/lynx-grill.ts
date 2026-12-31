@@ -159,7 +159,7 @@ export const lynxGrill: CutawayData = {
       c: 'Gas · technician',
       n: 'Pressure regulator',
       b: 'Drops the supply pressure to what the burners need.',
-      w: 'Low, lazy flames on every burner point here. Inline regulator $120 to $240.',
+      w: 'Low, lazy flames on every burner point here. Inline regulator $180 to $360.',
     },
     shutoff: {
       c: 'Gas · you can check',

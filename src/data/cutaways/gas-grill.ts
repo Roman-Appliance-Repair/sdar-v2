@@ -109,7 +109,7 @@ export const gasGrill: CutawayData = {
       c: 'Gas · technician',
       n: 'Pressure regulator',
       b: 'Drops the supply pressure to what the burners are built for. Natural gas and propane grills use different regulators and orifices.',
-      w: 'Propane regulators have a safety that drops to a trickle if a valve was open when the tank was turned on. Reset: all knobs off, tank off, wait, tank on slowly, then light. Inline regulator replacement usually $120 to $240.',
+      w: 'Propane regulators have a safety that drops to a trickle if a valve was open when the tank was turned on. Reset: all knobs off, tank off, wait, tank on slowly, then light. Inline regulator replacement usually $180 to $360.',
     },
     manifold: {
       c: 'Gas',

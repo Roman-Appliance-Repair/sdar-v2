@@ -156,13 +156,13 @@ export const whirlpoolTrashCompactor: CutawayData = {
       c: 'Drawer · technician',
       n: 'Drawer and latch',
       b: 'A safety switch won\'t let it run with the drawer open.',
-      w: 'Latch $185 to $285; drawer switch $145 to $245.',
+      w: 'Latch $185 to $285; drawer switch $215 to $340.',
     },
     key: {
       c: 'Controls · you can check',
       n: 'Key switch',
       b: 'Locks the compactor so children can\'t start it.',
-      w: 'Turn it to On first. Worn switch: $125 to $185.',
+      w: 'Turn it to On first. Worn switch: $215 to $340.',
     },
     toekick: {
       c: 'Cabinet',
@@ -174,7 +174,7 @@ export const whirlpoolTrashCompactor: CutawayData = {
       c: 'Controls · technician',
       n: 'Control box',
       b: 'Key switch, start switch and the wiring behind them.',
-      w: 'A failed start switch: $145 to $185.',
+      w: 'A failed start switch: $215 to $340.',
     },
     start: {
       c: 'Controls · you can check',
@@ -204,7 +204,7 @@ export const whirlpoolTrashCompactor: CutawayData = {
       c: 'Drive · technician',
       n: 'Drive motor',
       b: 'Turns the chain that turns both screws.',
-      w: 'Hums, trips or burns: $345 to $525.',
+      w: 'Hums, trips or burns: $500 to $780.',
     },
     chain: {
       c: 'Drive · technician',
@@ -234,7 +234,7 @@ export const whirlpoolTrashCompactor: CutawayData = {
       c: 'Controls · technician',
       n: 'Directional switch',
       b: 'Reverses the motor when the ram hits bottom or the top limit.',
-      w: 'Ram goes down and stops: $145 to $245.',
+      w: 'Ram goes down and stops: $215 to $340.',
     },
     cord: {
       c: 'Power · you can check',
@@ -283,7 +283,7 @@ export const whirlpoolTrashCompactor: CutawayData = {
     {
       t: `Then the ${t('controls', 'start switch')}.`,
       glow: ['controls'], view: 'cabinet',
-      s: '$145 to $185.',
+      s: '$215 to $340.',
     },
     {
       t: `Then the ${t('chain', 'chain')} and ${t('sprockets', 'sprockets')}.`,
@@ -293,7 +293,7 @@ export const whirlpoolTrashCompactor: CutawayData = {
     {
       t: `Last the ${t('motor', 'motor')}.`,
       glow: ['motor'], view: 'drive',
-      s: '$345 to $525.',
+      s: '$500 to $780.',
     },
   ],
   done: {
