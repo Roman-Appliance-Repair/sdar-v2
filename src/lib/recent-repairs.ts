@@ -54,7 +54,19 @@ export function slugForArea(area: string): string {
   return '';
 }
 
-const LIVE: LiveRepair[] = (LIVE_REPAIRS as LiveRepair[]).filter((r) => r.symptom && r.work && r.appliance);
+// The nightly summary sometimes talks about its own source ("The post does not say whether…").
+// Customers must not read that: such sentences are dropped, and a card left without a problem or
+// a work line is not shown.
+const SOURCE_TALK = /\b(the|this) (social )?(post|caption|video|transcript|listing) (does|did|do|says|said|describes|mentions|states|shows|only|is|was)\b/i;
+const customerText = (s?: string): string =>
+  (s ?? '').split(/(?<=[.!?])\s+/).filter((x) => !SOURCE_TALK.test(x)).join(' ').trim();
+
+const LIVE: LiveRepair[] = (LIVE_REPAIRS as LiveRepair[]).map((r) => ({
+  ...r,
+  symptom: customerText(r.symptom),
+  work: customerText(r.work),
+  ...(r.finding ? { finding: customerText(r.finding) } : {}),
+})).filter((r) => r.symptom && r.work && r.appliance);
 const liveJobs = new Set(LIVE.map((r) => r.fixarJob));
 
 const MERGED: Record<string, RecentRepair[]> = {};
