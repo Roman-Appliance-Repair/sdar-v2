@@ -667,6 +667,8 @@ function viewPhotos(): string {
 function priceShown(): string {
   if (!state.where) return '';
   if (state.where === 'commercial' && state.appliance === 'walk_in') return data.price.walkIn;
+  // A cellar cooling unit shares the wine cooler tile but has the walk-in visit fee (owner 31.12.2026).
+  if (state.appliance === 'wine_cooler' && /cellar|whisperkool|breezaire|wine-guardian/.test(location.pathname)) return data.price.walkIn;
   return data.price[state.where];
 }
 

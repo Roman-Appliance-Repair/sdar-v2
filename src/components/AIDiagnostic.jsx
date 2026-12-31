@@ -221,7 +221,8 @@ export default function AIDiagnostic({
   const appliances = APPLIANCES_BY_CATEGORY[form.category] || [];
   const brands = BRANDS_BY_APPLIANCE[form.appliance] || ["Other"];
   const symptoms = SYMPTOMS_BY_APPLIANCE[form.appliance] || DEFAULT_SYMPTOMS;
-  const fee = DIAGNOSTIC_FEE[form.category] || "$89";
+  // Cellar cooling units are a $199 visit (owner 31.12.2026); these three brands make nothing else.
+  const fee = ["WhisperKool", "CellarPro", "Breezaire"].includes(form.brand) ? "$199" : DIAGNOSTIC_FEE[form.category] || "$89";
   const serviceUrl = SERVICE_URLS[form.appliance];
 
   const totalSteps = 5;

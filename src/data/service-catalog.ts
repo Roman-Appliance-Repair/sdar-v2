@@ -91,7 +91,7 @@ export const SUB_CATALOGS: SubCatalog[] = [
   },
 
   // ─────────────────────────────────────────────────
-  // 3. Cold Storage Commercial Refrigeration — 7 services, $120 diagnostic ($199 walk-ins)
+  // 3. Cold Storage Commercial Refrigeration — 7 services, $120 diagnostic ($199 walk-ins and wine cellars)
   // ─────────────────────────────────────────────────
   {
     id: 'catalog-cold-storage',
@@ -103,7 +103,7 @@ export const SUB_CATALOGS: SubCatalog[] = [
       { id: 'commercial-freezer-repair',      name: 'Commercial Freezer Repair',            description: 'Compressor, defrost system, evaporator, fan motor, and door seal repair on reach-in and chest commercial freezers.', priceTier: '$120' },
       { id: 'showcase-refrigerator-repair',   name: 'Showcase/Display Refrigerator Repair', description: 'Compressor, condenser, fan motor, thermostat, and lighting repair on glass-door display and grab-and-go cases.', priceTier: '$120' },
       { id: 'bar-refrigerator-repair',        name: 'Bar Refrigerator Repair',              description: 'Compressor, condenser, thermostat, fan motor, and gasket repair on back-bar coolers, beer dispensers, and undercounter bar units.', priceTier: '$120' },
-      { id: 'wine-cellar-cooling-repair',     name: 'Wine Cellar Cooling Repair',           description: 'Compressor, fan motor, thermostat, condenser coil, and humidity control on residential and commercial wine cellar systems.', priceTier: '$120' }
+      { id: 'wine-cellar-cooling-repair',     name: 'Wine Cellar Cooling Repair',           description: 'Compressor, fan motor, thermostat, condenser coil, and humidity control on residential and commercial wine cellar systems.', priceTier: '$199' }
     ]
   },
 

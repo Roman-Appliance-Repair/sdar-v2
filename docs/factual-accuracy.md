@@ -203,6 +203,7 @@ Sunday questions отвечаем «closed for in-person, but phones 24/7». Н�
 |---|---|---|
 | Residential diagnostic | **$89** | Все `residential` pages — refrigerator, washer, dryer, oven, etc. **И ВСЕ `/outdoor/` страницы** (grills, patio heaters, pizza ovens, smokers, fireplaces, wine cellars, outdoor kitchens — включая brand-страницы premium/commercial-grade оборудования). |
 | Commercial diagnostic | **$120** | Только `/commercial/` pages — walk-in cooler, ice machines, commercial refrigeration, и пр. коммерческая кухня |
+| Wine cellar diagnostic | **$199** | Винные погреба: сплиты и through-wall блоки (WhisperKOOL, CellarPro, Breezaire, Wine Guardian), дома и в ресторанах, включая `/outdoor/wine-cellar-*` (решение владельца 2026-12-31). Винные шкафы и кулеры остаются $89 |
 | Marine diagnostic | **$120** | Все `/marine/` страницы (судовые холодильники, кондиционеры, камбуз; хаб, сервисные и гео-страницы марин). В шторке расчёта — commercial-тир через `quote-context.ts` (pageType `marine`) |
 | Both waived с repair | да | Упоминать явно: "fee waived when you approve the repair" |
 
@@ -250,3 +251,7 @@ Sunday questions отвечаем «closed for in-person, but phones 24/7». Н�
 - Заказ другой марки или типа — сказать об этом прямо в тексте.
 - **Блоки «Recent repairs» на страницах брендов, услуг, коммерции, outdoor и округов (2026-12-27):** карточки руками в страницу не пишем. Ставим `<ServiceRecentRepairs label="LG" match={{ brand: 'LG' }} />`; компонент сам берёт настоящие заказы из `src/data/recent-repairs.ts`, `recent-repairs-extra.ts` и ночной ленты. Нет подходящего заказа — блока нет.
 - **Прайс-листы (2026-12-27):** карточки с расчётом подписаны как «Worked examples», построенные из наших диапазонов цен. Не выдаём их за чеки клиентов.
+
+## 13. Пожаротушение вытяжек — не наша работа (решение владельца 2026-12-31)
+
+Плавкие вставки (fusible links), pull station, форсунки, перезарядка и сертификация — только подрядчик с лицензией California State Fire Marshal. Цен на это не публикуем и в состав наших работ не пишем. Наше: вентилятор, привод, заслонки, приток, управление, чистка.

@@ -2,7 +2,7 @@
 // Two generated pictures: the cellar with the unit on the wall (served x 0–1024, y 40–1024) and the
 // unit on the bench with its cover off (1200 grid, served x 0–1200, y 80–780). Prices from
 // /services/wine-cellar-cooling-repair/ and /services/wine-cellar-repair/, the higher range where two
-// pages differ (owner ruling 2026-12-23); $89 diagnostic.
+// pages differ (owner ruling 2026-12-23); $199 diagnostic.
 import type { CutawayData } from './types';
 
 const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;

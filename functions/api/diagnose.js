@@ -137,14 +137,15 @@ export async function onRequestPost(context) {
     const sector = payload.sector === 'commercial' ? 'commercial' : 'residential';
     const equipmentLabel = sanitize(payload.equipmentLabel || payload.equipment || 'appliance');
     const category = sanitize(payload.category || '');
-    const diagnosticFee = ['restaurant', 'cold', 'ice'].includes(category) ? '$120' : '$89';
     const brand = sanitize(payload.brand || '');
+    const diagnosticFee = ['WhisperKool', 'CellarPro', 'Breezaire'].includes(brand) ? '$199'
+      : ['restaurant', 'cold', 'ice'].includes(category) ? '$120' : '$89';
     const model = sanitize(payload.model || '');
 
     // Pricing context based on sector
     const priceContext = sector === 'commercial'
-      ? 'Commercial repairs: $200–$800 typical range (refrigeration $300–$1200, ice machines $250–$700, fryers $200–$500, commercial dishwashers $250–$600). Diagnostic $120 — waived with repair.'
-      : 'Residential repairs: refrigerators $200–$450 ($300–$700+ for Sub-Zero/Wolf/Thermador built-ins), washers/dryers $150–$350 ($200–$450 Miele/Bosch), ovens/ranges $175–$420 ($250–$500+ Wolf/Viking/Thermador), dishwashers $150–$320 ($200–$450 Miele). Diagnostic $89 — waived with repair.';
+      ? 'Commercial repairs: $200–$800 typical range (refrigeration $300–$1200, ice machines $250–$700, fryers $200–$500, commercial dishwashers $250–$600). Diagnostic ' + diagnosticFee + ' — waived with repair.'
+      : 'Residential repairs: refrigerators $200–$450 ($300–$700+ for Sub-Zero/Wolf/Thermador built-ins), washers/dryers $150–$350 ($200–$450 Miele/Bosch), ovens/ranges $175–$420 ($250–$500+ Wolf/Viking/Thermador), dishwashers $150–$320 ($200–$450 Miele). Diagnostic ' + diagnosticFee + ' — waived with repair.';
 
     const systemPrompt = `You are a senior appliance repair technician at Same Day Appliance Repair, Los Angeles.
 BHGS #A49573, EPA 608 Universal certified.

@@ -2,7 +2,7 @@
 // Two generated pictures: the evaporator inside the cellar and the condensing unit outside, housings off.
 // Pump-down sequence, 26°F frost protection and five-minute restart delay: WhisperKOOL Platinum Split
 // technician manuals. Oil-return slope, insulated suction line, yearly drain cleaning: Wine Guardian split
-// manuals. Prices from /services/wine-cellar-cooling-repair/ and /services/wine-cellar-repair/; $89 diagnostic.
+// manuals. Prices from /services/wine-cellar-cooling-repair/ and /services/wine-cellar-repair/; $199 diagnostic.
 import type { CutawayData } from './types';
 
 const t = (part: string, word: string) => `<i class="t" data-part="${part}">${word}</i>`;

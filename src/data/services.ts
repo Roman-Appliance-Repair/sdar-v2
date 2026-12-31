@@ -274,7 +274,7 @@ export const services: Service[] = [
     tier: 'tier3',
     icon: '🍾',
     priceFrom: 199,
-    diagnosticFee: 89,
+    diagnosticFee: 199,
     description: 'Same-day wine cellar cooling unit repair — temperature control, humidity issues.',
     commonIssues: [
       'Wine cellar not cooling',
