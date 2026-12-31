@@ -200,7 +200,7 @@ export const convectionOven: CutawayData = {
       c: 'Gas · technician',
       n: 'Burner and igniter',
       b: 'Heats the air under the cavity.',
-      w: 'Pitted igniter: $280 to $440.',
+      w: 'Pitted igniter: $340 to $560.',
     },
   },
   brew: [
