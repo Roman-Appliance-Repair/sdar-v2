@@ -7,20 +7,35 @@ import { MAIN_PHONE } from '../../data/branches';
 import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
 
-const title = "Cooktop Repair Cost LA: $150–$400 ($89 Fee Waived)";
-const description = "Cooktop repair labor in LA: gas $150–$340, electric $150–$320, induction $200–$400. Parts quoted before any work. $89 diagnostic, waived with repair.";
-const schemaJson = `{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How much does cooktop repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor costs for cooktop repair in Los Angeles typically run $150-$360 depending on the type and failure. Gas burner ignition issues are the most common call and often run $150-$280. Induction cooktop repairs run $200-$400. Parts are quoted separately after diagnosis." } },
-      { "@type": "Question", "name": "How much does induction cooktop repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for induction cooktop repair runs $200-$400 depending on the failure. Induction units use electronic control boards and induction coils that require specialized diagnosis. Parts are quoted separately after diagnosis. Miele and Gaggenau induction cooktops run $280-$560 or more in labor." } },
-      { "@type": "Question", "name": "Why do you quote labor and parts separately?", "acceptedAnswer": { "@type": "Answer", "text": "Many appliance repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single number before diagnosis. We quote separately. A gas burner igniter replacement and a cracked glass panel are completely different jobs with very different costs. You see exactly what your repair requires." } },
-      { "@type": "Question", "name": "Are parts included in the cooktop repair price?", "acceptedAnswer": { "@type": "Answer", "text": "No. The prices listed are labor costs only. Parts are quoted separately after we diagnose the specific failure. OEM parts are used wherever available. You see the full quote before we start." } },
-      { "@type": "Question", "name": "What is the $89 diagnostic fee?", "acceptedAnswer": { "@type": "Answer", "text": "We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work. If you decide not to repair, you pay $89 and we leave." } },
-      { "@type": "Question", "name": "What warranty do you provide on cooktop repair in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "90 days on parts and labor. Same issue within 90 days and we come back at no charge. OEM parts wherever available." } }
-    ]
-  }`;
+const title = "Cooktop Repair Cost LA: $200–$720, Parts Included";
+const description = "Cooktop repair cost in LA with parts and labor: gas electrode $260–$440, electric element $300–$540, glass top $600–$1,100, induction from $200. $89 diagnostic.";
+const faqs = [
+  {
+    "q": "How much does cooktop repair cost in Los Angeles?",
+    "a": "Most repairs run $200 to $720 with parts and labor. A gas electrode is $260 to $440, an electric element $300 to $540, a glass top $600 to $1,100. The $89 diagnostic is waived when you approve the repair."
+  },
+  {
+    "q": "Are parts included in these prices?",
+    "a": "Yes. Every range on this page is parts and labor together. You hear the exact price for your model before we start."
+  },
+  {
+    "q": "Can a cracked glass cooktop be repaired?",
+    "a": "No, glass can't be patched safely. It has to be replaced, at $600 to $1,100 on electric and $685 to $1,400 on induction. Send us the model number and we'll check that the glass is still made."
+  },
+  {
+    "q": "Is it worth repairing a cooktop?",
+    "a": "Usually, because it's cut into your counter and a new one may need a different hole. The hard case is broken glass on a basic model. Then compare both prices."
+  },
+  {
+    "q": "Why does my gas cooktop keep clicking?",
+    "a": "Water or grease in a switch under a knob. Dry it and give it a day. If it's still clicking, the switch runs $260 to $440."
+  }
+];
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+});
 
 // Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
 // Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
@@ -164,7 +179,8 @@ const wave46OrgSchema = mergeCredentials({
     .hero-bg picture, .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% center; display: block; }
     .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.76) 38%, rgba(10,10,10,0.5) 72%, rgba(10,10,10,0.34) 100%); }
     .hero-inner { position: relative; z-index: 2; }
-  </style>
+      .section p a, .price-table td a { color: var(--red); font-weight: 600; }
+</style>
 
 <section class="hero">
   <div class="hero-bg">
@@ -184,7 +200,7 @@ const wave46OrgSchema = mergeCredentials({
     <div>
       <p class="hero-eyebrow">Price List &middot; Los Angeles &middot; 2026</p>
       <h1>Cooktop Repair Cost in Los Angeles</h1>
-      <p class="hero-sub">Labor rates for gas, electric, and induction cooktops &mdash; built-in surface only, no oven. Parts quoted separately after diagnosis. Induction repair requires specialized knowledge &mdash; not every appliance tech works on these.</p>
+      <p class="hero-sub">Full prices, with parts and labor together. Find your problem in the table, see the range, and decide if it&rsquo;s worth a call.</p>
       <div class="hero-ctas">
         <a href="tel:+14243250520" class="btn-red">&#9990; (424) 325-0520</a>
         <a href="/book/" class="btn-outline">Book Online</a>
@@ -194,18 +210,18 @@ const wave46OrgSchema = mergeCredentials({
       </div>
     </div>
     <div class="price-box">
-      <div class="price-box-label">Typical Labor Range</div>
-      <div class="price-main">$150&ndash;$400</div>
-      <div class="price-note">by cooktop type &middot; labor only</div>
+      <div class="price-box-label">Typical Repair</div>
+      <div class="price-main">$200&ndash;$720</div>
+      <div class="price-note">parts and labor</div>
       <div class="price-items">
-        <div class="pi"><span class="pi-label">Diagnostic fee</span><span class="pi-val">$89</span></div>
-        <div class="pi"><span class="pi-label">Gas cooktop</span><span class="pi-val">$150&ndash;$340</span></div>
-        <div class="pi"><span class="pi-label">Electric cooktop</span><span class="pi-val">$150&ndash;$320</span></div>
-        <div class="pi"><span class="pi-label">Induction cooktop</span><span class="pi-val">$200&ndash;$400</span></div>
-        <div class="pi"><span class="pi-label">Wolf / Miele / Gaggenau</span><span class="pi-val">$280&ndash;$560+</span></div>
+        <div class="pi"><span class="pi-label">Diagnostic</span><span class="pi-val">$89, waived</span></div>
+        <div class="pi"><span class="pi-label">Gas electrode</span><span class="pi-val">$260&ndash;$440</span></div>
+        <div class="pi"><span class="pi-label">Electric element</span><span class="pi-val">$300&ndash;$540</span></div>
+        <div class="pi"><span class="pi-label">Spark module</span><span class="pi-val">$380&ndash;$580</span></div>
+        <div class="pi"><span class="pi-label">Glass top</span><span class="pi-val">$600&ndash;$1,100</span></div>
         <div class="pi"><span class="pi-label">Warranty</span><span class="pi-val">90 days</span></div>
       </div>
-      <div class="parts-note">All prices are <strong>labor only</strong>. Parts quoted separately after diagnosis.</div>
+      <div class="parts-note">The $89 is <strong>waived when you approve the repair</strong>. You hear the exact price before we start.</div>
     </div>
   </div>
 </section>
@@ -222,167 +238,112 @@ const wave46OrgSchema = mergeCredentials({
 
 <section class="section">
   <div class="container">
-    <p class="sl">How Our Pricing Works</p>
-    <h2>Three cooktop types &mdash; three very different repair profiles</h2>
+    <p class="sl">The short answer</p>
+    <h2>Most cooktop repairs cost $200 to $720.</h2>
     <div class="body-text">
-      <p>Cooktops come in three fundamentally different technologies, and the repair profile for each is completely different. A gas cooktop burner ignition failure, an electric smooth-top element replacement, and an induction cooktop control board failure are unrelated jobs with different part costs, different labor times, and different technician skill requirements. Flat-rate BlueBook pricing bundles them all into one number before diagnosis.</p>
-      <p>We diagnose first, then quote. The $89 diagnostic fee covers identifying exactly which component failed on your specific cooktop type. After diagnosis you get labor and the OEM part as separate numbers. You approve before we start anything.</p>
-      <p>Induction cooktops specifically require technicians who understand power electronics and induction coil systems &mdash; not just general appliance knowledge. LA has seen a significant increase in induction cooktop installations over the last several years, particularly in newer construction and kitchen renovations in Brentwood, West Hollywood, and Silver Lake. Our technicians are trained on the major induction brands sold in the LA market.</p>
-    </div>
-
-    <div class="type-grid">
-      <div class="type-card">
-        <h3>&#128293; Gas cooktops</h3>
-        <p>Surface-only gas burner units. Ignition failures are the most common call &mdash; often from boilover. Gas supply pressure check and post-repair leak test included. OEM sealed burner components for luxury brands.</p>
-      </div>
-      <div class="type-card">
-        <h3>&#9889; Electric smooth-top</h3>
-        <p>Radiant element units under glass. Element failures, infinite switch failures, cracked glass panels. Glass panel cost is quoted separately &mdash; it can sometimes approach the value of the cooktop itself.</p>
-      </div>
-      <div class="type-card">
-        <h3>&#128267; Induction cooktops</h3>
-        <p>Electronic coil units requiring power electronics knowledge. Control board failures, induction coil failures, touch panel issues. More complex to diagnose correctly. Not all appliance techs work on induction.</p>
-      </div>
-    </div>
-
-    <div class="transparency-block">
-      <div class="tr-card them">
-        <h3>Flat-Rate BlueBook pricing</h3>
-        <ul class="tr-list">
-          <li>Single price before diagnosis</li>
-          <li>Gas, electric, induction all priced the same</li>
-          <li>Glass panel cost bundled in upfront</li>
-          <li>Gas safety check as add-on</li>
-          <li>You don&rsquo;t know what the part costs</li>
-        </ul>
-      </div>
-      <div class="tr-card us">
-        <h3>Our approach &mdash; labor + parts separate</h3>
-        <ul class="tr-list">
-          <li>Diagnose first, cooktop type matters</li>
-          <li>Gas igniter vs. induction board &mdash; different prices</li>
-          <li>Glass panel cost quoted before proceeding</li>
-          <li>Gas pressure check and leak test included</li>
-          <li>$89 diagnostic applied to the total</li>
-        </ul>
-      </div>
+      <p>That&rsquo;s parts and labor together. A burner part is at the bottom, a control board at the top. Glass and induction power boards cost more. The visit is $89, and it&rsquo;s waived if you go ahead.</p>
+      <p>The price depends on which kind you have. Flames mean gas. A red glow under glass means electric. If the glass itself barely gets hot and only some pots work, it&rsquo;s induction.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-gray">
   <div class="container">
-    <p class="sl">Labor Rates by Repair Type &mdash; Los Angeles 2026</p>
-    <h2>What cooktop repair labor costs in Los Angeles</h2>
-    <p class="lead">All prices are labor only. Parts quoted separately after diagnosis. $89 diagnostic applied to repair total when you approve the work.</p>
+    <p class="sl">Prices by repair &middot; 2026</p>
+    <h2>Cooktop repair prices by type</h2>
+    <p class="lead">Typical ranges for the common brands. The exact price depends on your model.</p>
     <div class="price-table-wrap">
       <table class="price-table">
         <thead>
-          <tr><th>Repair Type</th><th>Labor Range</th><th>What&rsquo;s Typically Involved</th></tr>
+          <tr><th>Repair</th><th>Parts + labor</th><th>What to know</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><div class="repair-type">Gas burner won&rsquo;t ignite <span class="gas-badge">GAS · MOST COMMON</span></div><div class="repair-desc">One or more surface burners won&rsquo;t light</div></td>
-            <td><div class="price-labor">$150&ndash;$280</div><div class="price-parts-note">+ igniter if needed (often none)</div></td>
-            <td>Spark igniter, spark electrode, boilover cleaning. Gas pressure check included. All burners tested before leaving.</td>
+            <td><div class="repair-type">Gas: burner</div><div class="repair-desc">Uneven or weak flame</div></td>
+            <td><div class="price-labor">$200&ndash;$440</div></td>
+            <td>Clean the ports first. If the metal is warped, it needs a new one.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Gas burner flame uneven or too low <span class="gas-badge">GAS</span></div><div class="repair-desc">Weak flame, goes out, won&rsquo;t hold at low setting</div></td>
-            <td><div class="price-labor">$175&ndash;$340</div><div class="price-parts-note">+ valve or cap if needed</div></td>
-            <td>Burner cap misalignment (often free fix), gas valve, orifice cleaning, sealed burner assembly on luxury brands</td>
+            <td><div class="repair-type">Gas: electrode or ignition switch</div><div class="repair-desc">Won't light, or clicks nonstop</div></td>
+            <td><div class="price-labor">$260&ndash;$440</div></td>
+            <td>Dry it out for a day after a spill.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Gas all burners clicking constantly <span class="gas-badge">GAS</span></div><div class="repair-desc">Non-stop clicking even when all burners off</div></td>
-            <td><div class="price-labor">$150&ndash;$280</div><div class="price-parts-note">+ module if failed</div></td>
-            <td>Ignition module short from moisture, igniter switch failure. Usually resolves with drying or is a simple switch replacement.</td>
+            <td><div class="repair-type">Gas: spark module</div><div class="repair-desc">No burner clicks</div></td>
+            <td><div class="price-labor">$380&ndash;$580</div></td>
+            <td>Check the breaker first.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Electric radiant element not heating</div><div class="repair-desc">One or more zones dead on smooth-top electric cooktop</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ element or switch</div></td>
-            <td>Radiant element replacement, infinite switch (heat control) failure, ribbon connector issue</td>
+            <td><div class="repair-type">Gas: burner valve</div><div class="repair-desc">Won't simmer, stiff knob</div></td>
+            <td><div class="price-labor">$440&ndash;$680</div></td>
+            <td>Never a job to do yourself.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Electric element won&rsquo;t turn off</div><div class="repair-desc">Zone stuck on high, uncontrolled heat</div></td>
-            <td><div class="price-labor">$175&ndash;$320</div><div class="price-parts-note">+ infinite switch</div></td>
-            <td>Infinite switch failure &mdash; fire hazard. Priority repair. Same-day service recommended.</td>
+            <td><div class="repair-type">Electric: wiring block</div><div class="repair-desc">Zones cut out, burnt smell</div></td>
+            <td><div class="price-labor">$260&ndash;$420</div></td>
+            <td>Turn it off at the breaker and leave it off.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Cracked glass surface</div><div class="repair-desc">Glass cooktop cracked, chipped, or shattered</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ glass panel (can be expensive)</div></td>
-            <td>Glass panel replacement. We quote the glass cost separately before proceeding &mdash; glass sometimes approaches cooktop replacement value.</td>
+            <td><div class="repair-type">Electric: element</div><div class="repair-desc">One zone stays cold</div></td>
+            <td><div class="price-labor">$300&ndash;$540</div></td>
+            <td>We check the switch first.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Induction zone not working <span class="induction-badge">INDUCTION</span></div><div class="repair-desc">One zone not heating, pot detection failing</div></td>
-            <td><div class="price-labor">$200&ndash;$380</div><div class="price-parts-note">+ induction coil or board</div></td>
-            <td>Induction coil failure, control board zone failure, IGBT transistor replacement. Requires power electronics knowledge to diagnose correctly.</td>
+            <td><div class="repair-type">Electric: control board</div><div class="repair-desc">Touch buttons do nothing</div></td>
+            <td><div class="price-labor">$440&ndash;$720</div></td>
+            <td>Make sure the lock is off and the glass is dry.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Induction touch panel unresponsive <span class="induction-badge">INDUCTION</span></div><div class="repair-desc">Controls don&rsquo;t respond, display issues, error codes</div></td>
-            <td><div class="price-labor">$200&ndash;$400</div><div class="price-parts-note">+ control board or panel</div></td>
-            <td>Touch control board, display panel, wiring harness. We confirm board vs. panel vs. software error before ordering parts.</td>
-          </tr>
-          <tr>
-            <td><div class="repair-type">Induction error codes / shutting off <span class="induction-badge">INDUCTION</span></div><div class="repair-desc">Unit shuts off mid-cook, persistent error codes</div></td>
-            <td><div class="price-labor">$200&ndash;$380</div><div class="price-parts-note">+ parts per diagnosis</div></td>
-            <td>Overtemperature shutoff (often ventilation issue &mdash; no parts needed), temperature sensor, control board fault</td>
+            <td><div class="repair-type">Electric: glass top</div><div class="repair-desc">Cracked</div></td>
+            <td><div class="price-labor">$600&ndash;$1,100</div></td>
+            <td>Don&rsquo;t cook on it. Water can reach the wires.</td>
           </tr>
           <tr class="luxury-row">
-            <td><div class="repair-type">Wolf / Thermador / Miele <span class="luxury-badge">LUXURY</span></div><div class="repair-desc">Gas, electric, or induction &mdash; all failure types</div></td>
-            <td><div class="price-labor">$280&ndash;$560+</div><div class="price-parts-note">+ OEM parts (premium pricing)</div></td>
-            <td>Proprietary sealed burner systems (gas), premium induction electronics (Miele FlexInduction), custom control modules</td>
-          </tr>
-          <tr>
-            <td><div class="repair-type">Diagnostic fee</div><div class="repair-desc">Service call + full diagnosis &middot; gas includes pressure check</div></td>
-            <td><div class="price-labor">$89</div><div class="price-parts-note">Applied to repair</div></td>
-            <td>Applied to labor total when you approve. Gas calls include pressure check and leak test. Induction diagnosis includes power electronics check.</td>
+            <td><div class="repair-type">Induction</div><div class="repair-desc">Sensors, fans, boards and glass</div></td>
+            <td><div class="price-labor">up to $1,400</div></td>
+            <td>Small parts start at $200, a power board runs $600 to $1,200 and glass $685 to $1,400. See the <a href="/price-list/induction-cooktop-repair-cost/">induction price list</a>.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note"><strong>All prices are labor only.</strong> Parts quoted separately. Gas calls include safety check. Induction calls include power electronics diagnosis. Quote before we start; invoice matches the quote. 90-day warranty on parts and labor.</p>
+    <p class="table-note">Open the interactive <a href="/services/cooktop-repair/parts-diagram/">gas cooktop diagram</a>, or <a href="/services/cooktop-repair/whirlpool-parts-diagram/">electric</a>, <a href="/services/cooktop-repair/bosch-parts-diagram/">Bosch induction</a> and <a href="/services/cooktop-repair/wolf-parts-diagram/">Wolf induction</a>. 90-day warranty on parts and labor.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <p class="sl">Cost Factors</p>
-    <h2>What affects cooktop repair cost in Los Angeles</h2>
-    <div class="factors-grid">
-      <div class="factor-card"><div class="factor-icon">&#128267;</div><h3>Induction &mdash; specialized diagnosis</h3><p>Induction cooktops use power electronics (IGBT transistors, resonant circuits) that require different diagnostic skills than standard appliance work. Not every appliance tech works on induction. Our techs are trained specifically on induction systems common in the LA market.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128167;</div><h3>Boilover &mdash; #1 gas ignition cause</h3><p>Liquid entering the igniter module from a boilover is the most common gas cooktop ignition failure in LA. Often resolves with drying and cleaning &mdash; no parts needed. Flat-rate pricing assumes the worst before checking.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127991;</div><h3>Brand and configuration</h3><p>Standard brands (GE, Samsung, Whirlpool) have inexpensive OEM parts available quickly. Wolf, Miele, and Gaggenau use proprietary sealed burner systems and premium induction electronics. European luxury cooktops are a significant portion of our Westside and Beverly Hills calls.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128295;</div><h3>Built-in installation complexity</h3><p>Cooktops are built into counters. Some repairs require pulling the unit from the cutout, which adds labor time on certain configurations. We factor this into the quote before starting.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#9881;</div><h3>Glass panel cost transparency</h3><p>A cracked glass cooktop panel can cost more than the cooktop itself to replace with OEM glass. We quote the glass cost as a separate line item before recommending repair &mdash; so you can make an informed decision about repair vs. replacement.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128204;</div><h3>Induction ventilation issues</h3><p>Many induction cooktop shutoff errors in LA are ventilation-related &mdash; the unit overheats from inadequate clearance in the cabinet below. This resolves without parts. We check ventilation first before diagnosing electronics.</p></div>
+    <p class="sl">Before you call</p>
+    <h2>Three things to check for free</h2>
+    <div class="body-text">
+      <p>Wipe the controls dry. A wet finger or a drop of soup can lock a touch panel.</p>
+      <p>Look for a lock light. Hold that button for a few seconds.</p>
+      <p>On gas, set every cap flat. On induction, try a different pot. If a magnet doesn&rsquo;t stick to it, the cooktop can&rsquo;t heat it.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-black">
   <div class="container">
-    <p class="sl">Repair vs. Replace</p>
-    <h2>When to repair a cooktop, when to replace it</h2>
-    <p class="lead">We give you an honest assessment after diagnosis. Built-in cooktops especially tend to favor repair &mdash; replacement involves counter cutout work.</p>
+    <p class="sl">Repair or replace</p>
+    <h2>When to fix it, and when to let it go</h2>
+    <p class="lead">You get an honest price from us before you decide.</p>
     <div class="rvr-grid">
       <div class="rvr-card repair">
-        <h3>Repair makes sense when:</h3>
+        <h3>Fix it when:</h3>
         <ul class="rvr-list">
-          <li>Unit is under 10 years old</li>
-          <li>Single component failure (igniter, element, zone board)</li>
-          <li>Total repair under 50% of replacement value</li>
-          <li>Built-in unit &mdash; replacement requires counter work</li>
-          <li>Miele, Wolf, Gaggenau &mdash; these last 15+ years</li>
-          <li>Induction shutoff from ventilation (often no parts cost)</li>
+          <li>It&rsquo;s cut into stone, and a new one may not fit the hole</li>
+          <li>It needs an electrode, a switch or an element</li>
+          <li>It&rsquo;s a Wolf, Thermador, Miele or Gaggenau</li>
+          <li>The repair costs less than half of a new one</li>
         </ul>
       </div>
       <div class="rvr-card replace">
-        <h3>Replace makes more sense when:</h3>
+        <h3>Let it go when:</h3>
         <ul class="rvr-list">
-          <li>Budget unit is 10+ years old with multiple failures</li>
-          <li>Induction main board cost exceeds 60% of replacement value</li>
-          <li>Glass panel crack where glass cost exceeds cooktop value</li>
-          <li>Parts discontinued with no reliable ETA</li>
-          <li>Counter renovation already planned</li>
+          <li>The glass broke on a basic electric cooktop</li>
+          <li>The glass isn&rsquo;t made anymore</li>
+          <li>A board and the glass are both gone</li>
+          <li>You&rsquo;re replacing the counter anyway</li>
         </ul>
       </div>
     </div>
@@ -392,51 +353,37 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section section-gray">
   <div class="container">
     <p class="sl">Worked examples</p>
-    <h2>How a cooktop repair bill adds up</h2>
-    <p class="lead">These are worked examples built from our price ranges, not customer invoices. Labor and parts are separate lines, the same way we write your estimate.</p>
+    <h2>How the bill adds up</h2>
+    <p class="lead">These are examples built from our price ranges. They are not customer invoices.</p>
     <div class="examples-grid">
       <div class="example-card">
         <span class="ex-tag">Example 1</span>
-        <div class="ex-title">Miele induction cooktop &mdash; one zone stopped working</div>
-        <p class="ex-body">Miele induction &mdash; single IGBT transistor failure on left-rear zone. Replaced transistor on the induction board. Zone restored, all zones tested.</p>
+        <div class="ex-title">Clicks all night</div>
+        <p class="ex-body">The ignition switch is bad. You approve the repair, so the visit is free.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$360</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM Miele IGBT component</span><span class="ex-row-val">$130</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$401</span></div>
+          <div class="ex-row"><span class="ex-row-label">Ignition switch, parts and labor</span><span class="ex-row-val">$350</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$350</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 2</span>
-        <div class="ex-title">Gas cooktop two burners won&rsquo;t ignite after boilover</div>
-        <p class="ex-body">Thermador gas cooktop &mdash; boilover soaked two igniter electrodes. Cleaned burner caps, electrodes, and igniter tips. Both burners restored. No part needed.</p>
+        <div class="ex-title">One zone stays cold</div>
+        <p class="ex-body">The element under the glass has burned out.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor (cleaning)</span><span class="ex-row-val">$175</span></div>
-          <div class="ex-row"><span class="ex-row-label">Parts</span><span class="ex-row-val">None</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$86</span></div>
+          <div class="ex-row"><span class="ex-row-label">Electric element, parts and labor</span><span class="ex-row-val">$420</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$420</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 3</span>
-        <div class="ex-title">Induction cooktop shuts off mid-cook &mdash; overheat error</div>
-        <p class="ex-body">Samsung induction cooktop &mdash; overtemperature shutoff. Checked cabinet ventilation: prior renovation had blocked the venting clearance. No electrical failure. Cleared obstruction, tested for 45 minutes &mdash; no shutdown.</p>
+        <div class="ex-title">Touch panel is dead</div>
+        <p class="ex-body">The child lock was on. Nothing to repair.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor (ventilation diagnosis)</span><span class="ex-row-val">$200</span></div>
-          <div class="ex-row"><span class="ex-row-label">Parts</span><span class="ex-row-val">None</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$111</span></div>
-        </div>
-      </div>
-      <div class="example-card">
-        <span class="ex-tag">Example 4</span>
-        <div class="ex-title">Electric cooktop left-front element completely dead</div>
-        <p class="ex-body">GE electric smooth-top &mdash; radiant element failure on front-left zone. Infinite switch tested and confirmed good. Replaced element only.</p>
-        <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$190</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM radiant element</span><span class="ex-row-val">$70</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$171</span></div>
+          <div class="ex-row"><span class="ex-row-label">Repair</span><span class="ex-row-val">none</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">$89</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$89</span></div>
         </div>
       </div>
     </div>
@@ -446,15 +393,9 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section">
   <div class="container">
     <p class="sl">FAQ</p>
-    <h2>Questions about cooktop repair costs in Los Angeles</h2>
+    <h2>Cooktop repair cost: common questions</h2>
     <div class="faq-list">
-      <div class="faq-item"><div class="faq-q">How much does cooktop repair cost in Los Angeles?</div><div class="faq-a">Labor runs $150&ndash;$360 for standard brands depending on cooktop type. Gas burner ignition &mdash; the most common call &mdash; runs $150&ndash;$280 and often needs no part. Induction cooktop repair runs $200&ndash;$400. Parts are quoted separately. The $89 diagnostic fee applies to the repair when you approve it.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does induction cooktop repair cost in Los Angeles?</div><div class="faq-a">Labor for induction cooktop repair runs $200&ndash;$400 depending on the failure. Induction units require power electronics diagnosis &mdash; not standard appliance work. Many induction shutoff errors in LA are ventilation-related and require no parts. Parts are quoted separately after diagnosis. Miele and Gaggenau induction run $280&ndash;$560+ in labor.</div></div>
-      <div class="faq-item"><div class="faq-q">Why do you quote labor and parts separately?</div><div class="faq-a">Many LA repair companies use flat-rate BlueBook pricing. A gas burner needing only cleaning and an induction board replacement are completely different jobs. We quote separately so the price reflects your actual repair &mdash; and gas cooktop ignition calls are frequently much cheaper than people expect.</div></div>
-      <div class="faq-item"><div class="faq-q">My induction cooktop keeps shutting off. What causes that?</div><div class="faq-a">In LA, many induction shutoff errors are ventilation-related &mdash; the unit overheats from insufficient clearance in the cabinet below. This is especially common after kitchen renovations that reduced the venting space. We check ventilation first before diagnosing electronics. If ventilation is the issue, no part is needed.</div></div>
-      <div class="faq-item"><div class="faq-q">Are parts included in the quoted labor price?</div><div class="faq-a">No &mdash; all prices on this page are labor only. Parts are quoted separately as a line item after diagnosis. Gas calls include supply pressure check and leak test. Cracked glass panels are quoted separately before we recommend repair vs. replacement. OEM parts wherever available.</div></div>
-      <div class="faq-item"><div class="faq-q">What is the $89 diagnostic fee?</div><div class="faq-a">We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work. If you decide not to repair, you pay $89 and we leave.</div></div>
-      <div class="faq-item"><div class="faq-q">What warranty do you provide on cooktop repair?</div><div class="faq-a">90 days on parts and labor. Same issue within 90 days &mdash; we come back at no charge. OEM parts wherever available.</div></div>
+      {faqs.map((f) => (<div class="faq-item"><div class="faq-q">{f.q}</div><div class="faq-a">{f.a}</div></div>))}
     </div>
   </div>
 </section>
@@ -479,7 +420,7 @@ const wave46OrgSchema = mergeCredentials({
 <section class="bottom-cta">
   <div class="container">
     <h2>Cooktop not working?</h2>
-    <p>$89 diagnostic, same day available across Los Angeles. Gas, electric, induction. Labor and parts quoted separately.</p>
+    <p>$89 diagnostic, waived with the repair. Same-day across Southern California in most cases.</p>
     <div class="bottom-ctas">
       <a href="tel:+14243250520" class="btn-red">&#9990; Call (424) 325-0520</a>
       <a href="/contact/" class="btn-outline">Book Online</a>
