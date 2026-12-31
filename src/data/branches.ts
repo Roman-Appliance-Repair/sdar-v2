@@ -331,7 +331,7 @@ export const BRANCHES: Branch[] = [
       'pico-rivera',
       'whittier'
     ],
-    displayAreas: ['Pasadena', 'Arcadia', 'South Pasadena', 'San Marino', 'Glendale', 'Burbank'],
+    displayAreas: ['Pasadena', 'Arcadia', 'South Pasadena', 'San Marino', 'Glendale', 'Altadena'],
     sameAs: [
       'https://www.youtube.com/@SameDayAppliance.Repair'
     ]
