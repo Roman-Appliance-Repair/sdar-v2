@@ -290,7 +290,7 @@ export const BRANCHES: Branch[] = [
     slug: 'pasadena',
     name: 'Pasadena',
     fullName: 'Same Day Appliance Repair — Pasadena',
-    gbpName: 'Same Day Appliance Repair Pasadena',
+    gbpName: 'Same Day Appliance Repair',
     displayCity: 'Pasadena',
     isServiceArea: true,
     type: 'service_area',
