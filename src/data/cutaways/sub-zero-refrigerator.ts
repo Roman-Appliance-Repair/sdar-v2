@@ -204,7 +204,7 @@ export const subZeroRefrigerator: CutawayData = {
       c: 'Sealed system · technician',
       n: 'Two compressors',
       b: 'One for the freezer, one for the refrigerator. That is what Sub-Zero calls dual refrigeration.',
-      w: 'Failures are rarer than people fear. Start components first; a compressor with recharge usually runs $890 to $1,400.',
+      w: 'Failures are rarer than people fear. Start components first; a compressor with recharge usually runs $1,400 to $2,200.',
     },
     relay: {
       c: 'Sealed system · technician',

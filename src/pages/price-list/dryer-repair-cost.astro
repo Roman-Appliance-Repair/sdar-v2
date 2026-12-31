@@ -7,23 +7,35 @@ import { MAIN_PHONE } from '../../data/branches';
 import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
 
-const title = "Average Dryer Repair Cost LA: $150–$340 ($89 Fee Waived)";
-const description = "Clothes dryer repair labor in LA: $150–$340 standard brands, Miele/Bosch $280–$560+. Vent clearing included when needed. $89 diagnostic, waived with repair.";
-const schemaJson = `{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How much does dryer repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor costs for dryer repair in Los Angeles typically run $150-$340 for standard brands depending on the problem. Parts are quoted separately after diagnosis. The $89 diagnostic fee is applied to the repair when you approve the work." } },
-      { "@type": "Question", "name": "Why do you quote labor and parts separately?", "acceptedAnswer": { "@type": "Answer", "text": "Many appliance repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single number before diagnosis. We quote them separately. A clogged dryer vent with no part needed should not cost the same as a heating element replacement. You see exactly what your specific repair actually requires." } },
-      { "@type": "Question", "name": "Are parts included in the dryer repair price?", "acceptedAnswer": { "@type": "Answer", "text": "No. The prices listed are labor costs only. Parts are quoted separately after we diagnose the specific failure. OEM parts are used wherever available. You see the full quote before we start any repair work." } },
-      { "@type": "Question", "name": "Why does my dryer take so long to dry clothes?", "acceptedAnswer": { "@type": "Answer", "text": "The most common cause in LA is a clogged dryer vent. Lint buildup restricts airflow, and the dryer takes two or three cycles to dry a normal load. It is also a significant fire hazard. We clear the vent and inspect the heating element. In many cases no part is needed and the labor cost is at the low end of the range." } },
-      { "@type": "Question", "name": "Is dryer vent cleaning included in the repair?", "acceptedAnswer": { "@type": "Answer", "text": "When a vent blockage is causing or contributing to the failure, clearing it is part of the repair. We also inspect the vent condition and let you know if the duct routing needs attention. A thermal fuse blows for a reason - we find the cause, not just replace the fuse." } },
-      { "@type": "Question", "name": "What is the $89 diagnostic fee?", "acceptedAnswer": { "@type": "Answer", "text": "We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work. If you decide not to repair, you pay $89 and we leave." } },
-      { "@type": "Question", "name": "How much does it cost to fix a dryer that won't heat in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for a dryer that won't heat runs $150-$320 plus the part. The most common cause is a blown thermal fuse from a clogged vent, and our techs at Same Day Appliance Repair always clear the vent before replacing the fuse so it doesn't blow again. Other causes are a burned-out heating element on electric models or a $120-$260 igniter on gas models. We find why the fuse blew, not just replace it. The $89 diagnostic is applied to the repair." } },
-      { "@type": "Question", "name": "How much does it cost to fix a squeaking dryer in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for a squeaking or grinding dryer runs $180-$360 plus the part. The cause is almost always a worn drum belt and idler pulley, or worn drum support rollers or a rear bearing. Our techs at Same Day Appliance Repair carry these kits on the truck and check the belt, idler, and rollers together, since replacing one while the others are worn invites a callback. The $89 diagnostic is applied to the repair." } },
-      { "@type": "Question", "name": "What warranty do you provide on dryer repair in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "90 days on parts and labor. Same issue within 90 days and we come back at no charge. OEM parts wherever available." } }
-    ]
-  }`;
+const title = "Dryer Repair Cost LA: $145–$580, Parts Included";
+const description = "Dryer repair cost in LA with parts and labor: thermal fuse $145–$245, heating element $285–$425, drum rollers $245–$385, motor $385–$580. $89 diagnostic, waived";
+const faqs = [
+  {
+    "q": "How much does dryer repair cost in Los Angeles?",
+    "a": "Most repairs run $145 to $580 with parts and labor. A fuse is $145 to $245, a heating element $285 to $425, a motor $385 to $580. The $89 diagnostic is waived when you approve the repair."
+  },
+  {
+    "q": "Are parts included in these prices?",
+    "a": "Yes. Every range on this page is parts and labor together. You hear the exact price for your model before we start."
+  },
+  {
+    "q": "How much does it cost to fix a dryer that won't heat?",
+    "a": "A thermal fuse runs $145 to $245, a heating element $285 to $425. On a gas dryer, the igniter or the valve coils run $245 to $385."
+  },
+  {
+    "q": "Is it worth repairing a dryer?",
+    "a": "Usually. A dryer has few parts and most of them are not expensive. We'd think twice only when the motor and the board fail together, or when a basic dryer needs its second big repair."
+  },
+  {
+    "q": "Do you clean the dryer vent?",
+    "a": "Yes, vent cleaning is its own job with its own price. During a no-heat visit we check whether the vent is blocked, because a blocked vent blows the new fuse too."
+  }
+];
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+});
 
 // Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
 // Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
@@ -166,7 +178,8 @@ const wave46OrgSchema = mergeCredentials({
     .hero-bg picture, .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% center; display: block; }
     .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.76) 38%, rgba(10,10,10,0.5) 72%, rgba(10,10,10,0.34) 100%); }
     .hero-inner { position: relative; z-index: 2; }
-  </style>
+      .section p a, .price-table td a { color: var(--red); font-weight: 600; }
+</style>
 
 <section class="hero">
   <div class="hero-bg">
@@ -186,7 +199,7 @@ const wave46OrgSchema = mergeCredentials({
     <div>
       <p class="hero-eyebrow">Residential &middot; Dryer Repair Cost &middot; LA Pricing Guide &middot; Same Day</p>
       <h1>Dryer Repair Cost in Los Angeles</h1>
-      <p class="hero-sub">Labor rates by repair type &mdash; parts quoted separately after diagnosis. A clogged vent is the most common dryer problem in LA and often costs less than you think to fix.</p>
+      <p class="hero-sub">Full prices, with parts and labor together. Find your problem in the table, see the range, and decide if it&rsquo;s worth a call.</p>
       <div class="hero-ctas">
         <a href="tel:+14243250520" class="btn-red">&#9990; (424) 325-0520</a>
         <a href="/book/" class="btn-outline">Book Online</a>
@@ -196,18 +209,18 @@ const wave46OrgSchema = mergeCredentials({
       </div>
     </div>
     <div class="price-box">
-      <div class="price-box-label">Typical Labor Range</div>
-      <div class="price-main">$150&ndash;$340</div>
-      <div class="price-note">standard brands &middot; labor only</div>
+      <div class="price-box-label">Typical Repair</div>
+      <div class="price-main">$145&ndash;$580</div>
+      <div class="price-note">parts and labor</div>
       <div class="price-items">
-        <div class="pi"><span class="pi-label">Diagnostic fee</span><span class="pi-val">$89</span></div>
-        <div class="pi"><span class="pi-label">Applied to repair</span><span class="pi-val">Yes</span></div>
-        <div class="pi"><span class="pi-label">Parts</span><span class="pi-val">Quoted separately</span></div>
-        <div class="pi"><span class="pi-label">Vent clearing</span><span class="pi-val">Included when needed</span></div>
+        <div class="pi"><span class="pi-label">Diagnostic</span><span class="pi-val">$89, waived</span></div>
+        <div class="pi"><span class="pi-label">Fuse and vent check</span><span class="pi-val">$145&ndash;$245</span></div>
+        <div class="pi"><span class="pi-label">Belt and idler</span><span class="pi-val">$195&ndash;$325</span></div>
+        <div class="pi"><span class="pi-label">Heating element</span><span class="pi-val">$285&ndash;$425</span></div>
+        <div class="pi"><span class="pi-label">Drive motor</span><span class="pi-val">$385&ndash;$580</span></div>
         <div class="pi"><span class="pi-label">Warranty</span><span class="pi-val">90 days</span></div>
-        <div class="pi"><span class="pi-label">Miele / Bosch luxury</span><span class="pi-val">$280&ndash;$560+</span></div>
       </div>
-      <div class="parts-note">All prices are <strong>labor only</strong>. Parts quoted separately after diagnosis.</div>
+      <div class="parts-note">The $89 is <strong>waived when you approve the repair</strong>. You hear the exact price before we start.</div>
     </div>
   </div>
 </section>
@@ -224,159 +237,122 @@ const wave46OrgSchema = mergeCredentials({
 
 <section class="section">
   <div class="container">
-    <p class="sl">How Our Pricing Works</p>
-    <h2>Labor and parts quoted separately &mdash; and a clogged vent is often the whole story</h2>
+    <p class="sl">The short answer</p>
+    <h2>Most dryer repairs cost $145 to $580.</h2>
     <div class="body-text">
-      <p><strong>Dryer repair labor in Los Angeles typically runs $120&ndash;$360 depending on the failure, with parts quoted separately and the $89 diagnostic applied to the repair when you approve it &mdash; and the single most common dryer call, slow drying or a blown thermal fuse from a clogged vent, often needs no replacement part at all.</strong> The other common LA dryer calls our techs at Same Day Appliance Repair run are <strong>not heating</strong> ($150&ndash;$320, a thermal fuse, heating element, or on gas a $120&ndash;$260 igniter), <strong>squeaking or grinding</strong> ($180&ndash;$360, a belt, idler, or rollers), and <strong>overheating / shutting off mid-cycle</strong> ($160&ndash;$340, usually vent-related). We diagnose first and clear the vent on every no-heat call.</p>
-      <p>Most appliance repair companies in Los Angeles use flat-rate BlueBook pricing &mdash; a single bundled number before diagnosis. For dryer repairs, that approach is particularly problematic because the most common dryer problem in LA &mdash; a clogged vent causing slow drying or a blown thermal fuse &mdash; often requires no replacement parts at all. A flat rate bundles in part costs you won&rsquo;t actually need.</p>
-      <p>We diagnose first. If the problem is a blocked vent, we clear it and inspect the thermal fuse. If the fuse blew from the heat buildup, we replace it &mdash; but more importantly, we find out why it blew. A thermal fuse blows for a reason. Replacing it without clearing the vent just means it blows again in three months.</p>
-      <p>The $89 diagnostic fee covers the full diagnosis. After that you get two numbers: labor and the specific part needed (if any). You see both before approving anything.</p>
-    </div>
-
-    <div class="warning-block">
-      <div class="warning-label">&#9888; Fire hazard &mdash; clogged dryer vents in LA</div>
-      <p>Clogged dryer vents are one of the leading causes of residential fires in the US. In LA, longer vent runs in apartment buildings and older homes compound the risk. If your dryer takes two or three cycles to dry a normal load, the vent is likely the issue &mdash; and it&rsquo;s a safety problem, not just an efficiency one. We inspect vent condition on every dryer service call.</p>
-    </div>
-
-    <div class="transparency-block">
-      <div class="tr-card them">
-        <h3>Flat-Rate BlueBook pricing</h3>
-        <ul class="tr-list">
-          <li>Single price before diagnosis</li>
-          <li>Labor and parts bundled regardless of what&rsquo;s needed</li>
-          <li>Vent clearing included in a padded flat rate</li>
-          <li>You pay for parts you may not need</li>
-          <li>Root cause may go unfixed</li>
-        </ul>
-      </div>
-      <div class="tr-card us">
-        <h3>Our approach &mdash; labor + parts separate</h3>
-        <ul class="tr-list">
-          <li>Diagnose first, including vent inspection</li>
-          <li>Labor and parts shown as separate line items</li>
-          <li>No-part repairs cost less &mdash; you see why</li>
-          <li>Root cause found and fixed, not just symptoms</li>
-          <li>$89 diagnostic applied to the total</li>
-        </ul>
-      </div>
+      <p>That&rsquo;s parts and labor together. A blown fuse or a door switch is at the bottom, a motor at the top. Dryers are simple machines, so most of them are worth fixing. The visit is $89, and it&rsquo;s waived if you go ahead.</p>
+      <p>Clothes still damp after two cycles? Look at the vent before the dryer. If air barely comes out of the wall outside, the dryer can&rsquo;t do its job. A packed vent is also a fire risk, so don&rsquo;t leave it.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-gray">
   <div class="container">
-    <p class="sl">Labor Rates by Repair Type &mdash; Los Angeles 2026</p>
-    <h2>What dryer repair labor costs in Los Angeles</h2>
-    <p class="lead">All prices are labor only. Parts quoted separately after diagnosis. $89 diagnostic applied to repair total when you approve the work.</p>
-    <p class="lead">Ranked by how often our techs see them: no-heat from a blown thermal fuse (vent-related) leads, followed by heating-element and gas-igniter faults, then squeaking/grinding (belt, idler, rollers), then overheating/shut-off (vent), then no-power and door-latch issues. Error-code and control-board work is the higher-end labor we reach last.</p>
+    <p class="sl">Prices by repair &middot; 2026</p>
+    <h2>Dryer repair prices, parts and labor</h2>
+    <p class="lead">Typical ranges for the common brands. The exact price depends on your model.</p>
     <div class="price-table-wrap">
       <table class="price-table">
         <thead>
-          <tr><th>Repair Type</th><th>Labor Range</th><th>What&rsquo;s Typically Involved</th></tr>
+          <tr><th>Repair</th><th>Parts + labor</th><th>What to know</th></tr>
         </thead>
         <tbody>
-          <tr class="highlight-row">
-            <td><div class="repair-type">Takes too long to dry <span class="fire-badge">FIRE RISK</span></div><div class="repair-desc">Two or three cycles for a normal load, clothes damp after full cycle</div></td>
-            <td><div class="price-labor">$150&ndash;$320</div><div class="price-parts-note">Often no parts needed</div></td>
-            <td>Dryer vent cleaning and inspection (most common cause in LA). If thermal fuse also blew from heat buildup, added as separate line item.</td>
+          <tr>
+            <td><div class="repair-type">Thermal fuse and vent check</div><div class="repair-desc">Spins, but no heat, or won&rsquo;t start</div></td>
+            <td><div class="price-labor">$145&ndash;$245</div></td>
+            <td>A fuse blows because something got too hot. We look for the reason too.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Not heating / clothes stay wet</div><div class="repair-desc">Drum turns but no heat produced</div></td>
-            <td><div class="price-labor">$150&ndash;$340</div><div class="price-parts-note">+ heating element or gas components</div></td>
-            <td>Heating element (electric), thermal fuse, high-limit thermostat, cycling thermostat, gas valve coils (gas dryers)</td>
+            <td><div class="repair-type">Door switch</div><div class="repair-desc">Nothing happens when you press start</div></td>
+            <td><div class="price-labor">$145&ndash;$245</div></td>
+            <td>Listen for a click when you push the door closed.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Not starting / no power</div><div class="repair-desc">No response, display dead, won&rsquo;t begin cycle</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ parts if needed</div></td>
-            <td>Door switch, thermal fuse, start switch, control board, power supply board</td>
+            <td><div class="repair-type">Temperature or moisture sensor</div><div class="repair-desc">Stops too early, or never stops</div></td>
+            <td><div class="price-labor">$145&ndash;$245</div></td>
+            <td>Wipe the two metal strips in the drum first. Dryer sheets coat them.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Drum not turning</div><div class="repair-desc">Heats but drum stationary, or drum wobbling</div></td>
-            <td><div class="price-labor">$180&ndash;$360</div><div class="price-parts-note">+ belt or rollers</div></td>
-            <td>Drive belt (most common), drum support rollers, idler pulley, motor</td>
+            <td><div class="repair-type">Belt and idler pulley</div><div class="repair-desc">Motor runs, the drum doesn&rsquo;t</div></td>
+            <td><div class="price-labor">$195&ndash;$325</div></td>
+            <td>If the drum spins freely by hand, the belt has snapped.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Loud squeaking / grinding</div><div class="repair-desc">Squealing during tumble, grinding or thumping</div></td>
-            <td><div class="price-labor">$160&ndash;$340</div><div class="price-parts-note">+ parts</div></td>
-            <td>Drum support rollers, drum bearing or glides, worn belt, blower wheel obstruction</td>
+            <td><div class="repair-type">Blower wheel</div><div class="repair-desc">Weak air, rattle from the back</div></td>
+            <td><div class="price-labor">$245&ndash;$345</div></td>
+            <td>Lint and small items end up here.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Overheating / shutting off mid-cycle</div><div class="repair-desc">Gets too hot, trips thermal cutoff, stops mid-load</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ thermal cutoff if blown</div></td>
-            <td>Vent blockage (root cause), thermal cutoff fuse replacement, cycling thermostat. We address the blockage first.</td>
+            <td><div class="repair-type">Gas igniter or valve coils</div><div class="repair-desc">Gas dryer: warm at first, then cold</div></td>
+            <td><div class="price-labor">$245&ndash;$385</div></td>
+            <td>If you smell gas, leave the house and call the gas company first.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Door not latching</div><div class="repair-desc">Door won&rsquo;t stay closed, safety interlock prevents start</div></td>
-            <td><div class="price-labor">$120&ndash;$260</div><div class="price-parts-note">+ door latch assembly</div></td>
-            <td>Door latch replacement, door strike, door switch (which also controls the start interlock)</td>
+            <td><div class="repair-type">Drum rollers</div><div class="repair-desc">Thumps or rumbles as it turns</div></td>
+            <td><div class="price-labor">$245&ndash;$385</div></td>
+            <td>We change them as a set.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Gas dryer igniter failure</div><div class="repair-desc">Gas dryer runs but won&rsquo;t ignite, no heat</div></td>
-            <td><div class="price-labor">$160&ndash;$340</div><div class="price-parts-note">+ igniter and/or gas valve coils</div></td>
-            <td>Igniter replacement, radiant sensor, gas valve coil set. We confirm gas supply is reaching the valve before diagnosing igniter.</td>
+            <td><div class="repair-type">Heating element</div><div class="repair-desc">Electric dryer spins cold</div></td>
+            <td><div class="price-labor">$285&ndash;$425</div></td>
+            <td>Check the breaker first. Half of it can trip, and the drum still turns.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Error code / control board failure</div><div class="repair-desc">Persistent error codes, erratic operation</div></td>
-            <td><div class="price-labor">$240&ndash;$480</div><div class="price-parts-note">+ board (expensive on some brands)</div></td>
-            <td>Main control board or user interface board. Diagnosis confirms board vs. sensor or wiring first.</td>
+            <td><div class="repair-type">Control board</div><div class="repair-desc">Dead buttons, odd behavior</div></td>
+            <td><div class="price-labor">$345&ndash;$525</div></td>
+            <td>Tested last.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Drive motor</div><div class="repair-desc">Hums and won&rsquo;t turn</div></td>
+            <td><div class="price-labor">$385&ndash;$580</div></td>
+            <td>We check for a jammed blower before we blame the motor.</td>
           </tr>
           <tr class="luxury-row">
-            <td><div class="repair-type">Miele / Bosch <span class="luxury-badge">LUXURY</span></div><div class="repair-desc">All failure types</div></td>
-            <td><div class="price-labor">$280&ndash;$560+</div><div class="price-parts-note">+ OEM parts (premium pricing)</div></td>
-            <td>European-sourced OEM components, proprietary diagnostic protocols, heat pump dryers require specialized handling</td>
-          </tr>
-          <tr>
-            <td><div class="repair-type">Diagnostic fee</div><div class="repair-desc">Service call + full diagnosis including vent inspection</div></td>
-            <td><div class="price-labor">$89</div><div class="price-parts-note">Applied to repair</div></td>
-            <td>Applied to labor total when you approve the repair. If no repair &mdash; you pay $89.</td>
+            <td><div class="repair-type">Heat-pump dryers</div><div class="repair-desc">Miele, Bosch and other ventless models</div></td>
+            <td><div class="price-labor">up to $985</div></td>
+            <td>The heat-pump compressor runs $685 to $985. A dusty filter can look just like a failure, so clean it first. See the <a href="/services/dryer-repair/miele-parts-diagram/">Miele dryer diagram</a>.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note"><strong>All prices are labor only.</strong> Parts quoted separately as a line item after diagnosis. Vent clearing and inspection included when relevant &mdash; not a separate charge. Quote before we start; invoice matches the quote. 90-day warranty on parts and labor.</p>
+    <p class="table-note">See where each part sits: <a href="/services/dryer-repair/whirlpool-parts-diagram/">Whirlpool</a>, <a href="/services/dryer-repair/lg-parts-diagram/">LG</a>, <a href="/services/dryer-repair/samsung-parts-diagram/">Samsung</a>, <a href="/services/dryer-repair/gas-dryer-parts-diagram/">any gas dryer</a>. 90-day warranty on parts and labor.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <p class="sl">Cost Factors</p>
-    <h2>What affects dryer repair cost in Los Angeles</h2>
-    <div class="factors-grid">
-      <div class="factor-card"><div class="factor-icon">&#128293;</div><h3>Vent length and routing</h3><p>LA apartment buildings often have long vent runs &mdash; sometimes 15&ndash;25 feet with multiple bends. Longer runs are harder to clear and more prone to blockage. We inspect the full vent run as part of every dryer service call.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128200;</div><h3>Gas vs. electric</h3><p>Electric dryers fail most often with heating elements and thermal fuses. Gas dryers have igniter and gas valve coil failures in addition. Gas repairs involve confirming safe gas supply before diagnosis &mdash; which is factored into labor.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127991;</div><h3>Brand and part availability</h3><p>Standard brands (Samsung, LG, Whirlpool, GE) have heating elements and belts available same-day. Miele heat pump dryers use European-sourced components at premium pricing &mdash; which is why parts are quoted separately.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128218;</div><h3>Stacked unit access</h3><p>Stacked dryers in West Hollywood and Silver Lake apartments require removing the unit or accessing from below in tight spaces. This adds labor time and is reflected in the quote before we start work.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128197;</div><h3>Age of the unit</h3><p>Drum rollers, belts, and bearings on older units (10+ years) may come as kits rather than individual parts. We quote the kit cost separately so you see exactly what&rsquo;s being replaced and why.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127968;</div><h3>Root cause vs. symptom</h3><p>A thermal fuse replacement without clearing the vent that caused it to blow is a repair that fails again in 90 days. We find and fix the cause. The separate labor and parts breakdown shows you exactly what each fix costs.</p></div>
+    <p class="sl">Before you call</p>
+    <h2>Three things to check for free</h2>
+    <div class="body-text">
+      <p>Clean the lint screen, then hold it under a tap. If water sits on top, wash it with soap. Dryer sheets leave a film you can&rsquo;t see.</p>
+      <p>Go outside while it runs. You should feel strong warm air at the vent.</p>
+      <p>Turn the breaker fully off and on. An electric dryer can spin with no heat when half the breaker is out.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-black">
   <div class="container">
-    <p class="sl">Repair vs. Replace</p>
-    <h2>When to repair a dryer, when to replace it</h2>
-    <p class="lead">We give you an honest assessment after diagnosis. Dryers are one of the most cost-effective appliances to repair &mdash; the math almost always favors repair.</p>
+    <p class="sl">Repair or replace</p>
+    <h2>When to fix it, and when to let it go</h2>
+    <p class="lead">You get an honest price from us before you decide.</p>
     <div class="rvr-grid">
       <div class="rvr-card repair">
-        <h3>Repair makes sense when:</h3>
+        <h3>Fix it when:</h3>
         <ul class="rvr-list">
-          <li>Unit is under 12 years old</li>
-          <li>Single component failure &mdash; belt, heating element, thermal fuse</li>
-          <li>Total repair (labor + parts) is under 50% of replacement value</li>
-          <li>Stacked unit &mdash; replacement plus installation is expensive</li>
-          <li>Miele or Bosch heat pump dryer &mdash; these last 15+ years</li>
-          <li>The failure is vent-related (often no parts cost)</li>
+          <li>Almost any fuse, belt, roller or element</li>
+          <li>It&rsquo;s stacked or built into a closet</li>
+          <li>It&rsquo;s a gas dryer that still runs well</li>
+          <li>The repair costs less than half of a new one</li>
         </ul>
       </div>
       <div class="rvr-card replace">
-        <h3>Replace makes more sense when:</h3>
+        <h3>Let it go when:</h3>
         <ul class="rvr-list">
-          <li>Budget dryer is 12&ndash;15+ years old</li>
-          <li>Drum bearing or motor failed on an old unit</li>
-          <li>Control board cost exceeds 60% of replacement value</li>
-          <li>Multiple components failing simultaneously</li>
-          <li>Parts discontinued with no reliable ETA</li>
+          <li>The motor and the board failed together</li>
+          <li>The drum is worn through</li>
+          <li>A basic dryer needs its second big repair</li>
+          <li>The heat pump died on an older ventless one</li>
         </ul>
       </div>
     </div>
@@ -386,51 +362,37 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section section-gray">
   <div class="container">
     <p class="sl">Worked examples</p>
-    <h2>How a dryer repair bill adds up</h2>
-    <p class="lead">These are worked examples built from our price ranges, not customer invoices. Labor and parts are separate lines, the same way we write your estimate.</p>
+    <h2>How the bill adds up</h2>
+    <p class="lead">These are examples built from our price ranges. They are not customer invoices.</p>
     <div class="examples-grid">
       <div class="example-card">
         <span class="ex-tag">Example 1</span>
-        <div class="ex-title">Dryer takes three cycles &mdash; thermal fuse blew again</div>
-        <p class="ex-body">Maytag gas dryer &mdash; thermal fuse failed for the second time. Cleared a fully blocked vent (root cause), replaced thermal fuse. Explained why previous fuse replacement failed to hold.</p>
+        <div class="ex-title">Spins, but no heat</div>
+        <p class="ex-body">The fuse has blown because the vent was packed. You approve the repair, so the visit is free.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor (vent clear + fuse)</span><span class="ex-row-val">$240</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM thermal fuse</span><span class="ex-row-val">$22</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$173</span></div>
+          <div class="ex-row"><span class="ex-row-label">Fuse and vent check, parts and labor</span><span class="ex-row-val">$195</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$195</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 2</span>
-        <div class="ex-title">Stacked dryer squealing loudly every cycle</div>
-        <p class="ex-body">Samsung electric dryer in a stacked laundry closet &mdash; drum support rollers worn out. Removed unit from stack for access, replaced rollers and belt simultaneously while inside.</p>
+        <div class="ex-title">Loud thumping</div>
+        <p class="ex-body">The drum rollers have flat spots.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor (inc. stack access)</span><span class="ex-row-val">$320</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM roller + belt kit</span><span class="ex-row-val">$85</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$316</span></div>
+          <div class="ex-row"><span class="ex-row-label">Drum rollers, parts and labor</span><span class="ex-row-val">$315</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$315</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 3</span>
-        <div class="ex-title">Electric dryer not heating at all</div>
-        <p class="ex-body">Whirlpool electric dryer &mdash; heating element burned out. Confirmed vent was clear (no root cause issue). Replaced element on first visit.</p>
+        <div class="ex-title">Takes three cycles to dry</div>
+        <p class="ex-body">The hose behind the dryer is crushed. You decide to swap it yourself.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$200</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM heating element</span><span class="ex-row-val">$55</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$166</span></div>
-        </div>
-      </div>
-      <div class="example-card">
-        <span class="ex-tag">Example 4</span>
-        <div class="ex-title">Miele heat pump dryer stopped drying &mdash; fault message on the display</div>
-        <p class="ex-body">Miele T1 heat pump dryer &mdash; condenser unit clogged (common maintenance issue on heat pump dryers in LA). Cleaned condenser, cleared error, confirmed full heat pump operation.</p>
-        <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$280</span></div>
-          <div class="ex-row"><span class="ex-row-label">Parts</span><span class="ex-row-val">None</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$191</span></div>
+          <div class="ex-row"><span class="ex-row-label">Repair</span><span class="ex-row-val">none</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">$89</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$89</span></div>
         </div>
       </div>
     </div>
@@ -440,17 +402,9 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section">
   <div class="container">
     <p class="sl">FAQ</p>
-    <h2>Questions about dryer repair costs in Los Angeles</h2>
+    <h2>Dryer repair cost: common questions</h2>
     <div class="faq-list">
-      <div class="faq-item"><div class="faq-q">How much does dryer repair cost in Los Angeles?</div><div class="faq-a">Labor typically runs $150&ndash;$340 for standard brands. Parts are quoted separately after diagnosis. The most common LA dryer problem &mdash; a clogged vent &mdash; often requires no replacement part. The $89 diagnostic fee applies to the repair total when you approve the work.</div></div>
-      <div class="faq-item"><div class="faq-q">Why does my dryer take so long to dry clothes?</div><div class="faq-a">The most common cause in LA is a clogged dryer vent. Lint restricts airflow, the dryer can&rsquo;t exhaust heat, and a normal load takes two or three cycles. It&rsquo;s also a fire hazard. We clear the vent and inspect the thermal fuse on every slow-dryer call. In many cases no part is needed.</div></div>
-      <div class="faq-item"><div class="faq-q">Is dryer vent cleaning included in the repair?</div><div class="faq-a">When a vent blockage is causing or contributing to the failure, clearing it is part of the repair &mdash; not a separate charge. We also inspect the full vent run and let you know if the duct routing needs attention. A thermal fuse blows for a reason. We find the cause.</div></div>
-      <div class="faq-item"><div class="faq-q">Why do you quote labor and parts separately?</div><div class="faq-a">Many LA repair companies use flat-rate BlueBook pricing. A vent-clearing job with no parts needed should not cost the same as a heating element replacement. We quote separately so the price reflects your actual repair &mdash; and many dryer repairs cost less than homeowners expect.</div></div>
-      <div class="faq-item"><div class="faq-q">Are parts included in the quoted labor price?</div><div class="faq-a">No &mdash; all prices on this page are labor only. After diagnosis we quote the specific part needed as a separate line item. You see both numbers before approving anything. OEM parts used wherever available.</div></div>
-      <div class="faq-item"><div class="faq-q">What is the $89 diagnostic fee?</div><div class="faq-a">We charge $89 to come out and diagnose the problem, including vent inspection. That fee applies to the repair total when you approve the work. If you decide not to repair, you pay $89 and we leave.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does it cost to fix a dryer that won't heat in LA?</div><div class="faq-a">Labor $150&ndash;$320 plus the part. Most common: a blown thermal fuse from a clogged vent (we clear the vent first so it doesn't blow again), a burned-out heating element, or a $120&ndash;$260 igniter on gas. We find why the fuse blew, not just replace it. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does it cost to fix a squeaking dryer in LA?</div><div class="faq-a">Labor $180&ndash;$360 plus the part. Almost always a worn drum belt and idler pulley, or worn support rollers / rear bearing. We carry the kits on the truck and check belt, idler, and rollers together so one worn part doesn't cause a callback. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">What warranty do you provide on dryer repair?</div><div class="faq-a">90 days on parts and labor. Same issue within 90 days &mdash; we come back at no charge. OEM parts wherever available.</div></div>
+      {faqs.map((f) => (<div class="faq-item"><div class="faq-q">{f.q}</div><div class="faq-a">{f.a}</div></div>))}
     </div>
   </div>
 </section>
@@ -476,7 +430,7 @@ const wave46OrgSchema = mergeCredentials({
 <section class="bottom-cta">
   <div class="container">
     <h2>Dryer not working?</h2>
-    <p>$89 diagnostic, same day available across Los Angeles. Vent inspection included. Labor and parts quoted separately &mdash; clogged vent calls often cost less than you expect.</p>
+    <p>$89 diagnostic, waived with the repair. Same-day across Southern California in most cases.</p>
     <div class="bottom-ctas">
       <a href="tel:+14243250520" class="btn-red">&#9990; Call (424) 325-0520</a>
       <a href="/contact/" class="btn-outline">Book Online</a>

@@ -224,7 +224,7 @@ export const mieleDishwasher: CutawayData = {
       c: 'Water · technician',
       n: 'Inlet valve and hose',
       b: 'Lets water in from the supply.',
-      w: 'F12 to F14 with the water on and the hose clear: the inlet valve, $200 to $340.',
+      w: 'F12 to F14 with the water on and the hose clear: the inlet valve, $280 to $420.',
     },
     pan: {
       c: 'Waterproof · technician',

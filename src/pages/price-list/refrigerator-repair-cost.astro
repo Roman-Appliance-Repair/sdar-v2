@@ -7,23 +7,35 @@ import { MAIN_PHONE } from '../../data/branches';
 import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
 
-const title = "Refrigerator Repair Cost LA: $200–$440 ($89 Fee Waived)";
-const description = "Refrigerator repair cost — labor rates by repair type from $200. Parts quoted separately. See exactly what you pay for. $89 dx.";
-const schemaJson = `{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How much does refrigerator repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor costs typically run $200-$440 for standard brands. Parts are quoted separately after diagnosis. The $89 diagnostic fee is applied to the repair when you approve the work." } },
-      { "@type": "Question", "name": "Why do you quote labor and parts separately?", "acceptedAnswer": { "@type": "Answer", "text": "Many appliance repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single opaque number before diagnosis. We quote them separately so you see exactly what you are paying for. A flat rate before diagnosis is either padded for uncertainty or does not reflect the actual complexity of your repair." } },
-      { "@type": "Question", "name": "Are parts included in the refrigerator repair price?", "acceptedAnswer": { "@type": "Answer", "text": "No. The prices listed are labor costs only. Parts are quoted separately after we diagnose the specific failure. OEM parts are used wherever available. You get the full quote before we start any repair work." } },
-      { "@type": "Question", "name": "How much does Sub-Zero refrigerator repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for Sub-Zero repair in Los Angeles runs $320-$910 or more depending on the failure type. Sub-Zero uses proprietary components and sealed refrigeration systems. OEM Sub-Zero parts are priced at a premium and quoted separately after diagnosis." } },
-      { "@type": "Question", "name": "Is refrigerator repair worth it vs. buying new?", "acceptedAnswer": { "@type": "Answer", "text": "If total repair cost is less than 50 percent of a comparable new unit, repair makes sense. For standard brands under 10 years old, repair almost always wins. For luxury built-in refrigerators like Sub-Zero, the 50 percent rule rarely applies since replacing a built-in means a full kitchen renovation." } },
-      { "@type": "Question", "name": "What is the $89 diagnostic fee?", "acceptedAnswer": { "@type": "Answer", "text": "We charge $89 to come out and diagnose the problem. That fee is applied to the repair when you approve the work. If you decide not to repair, you pay $89 and we leave." } },
-      { "@type": "Question", "name": "How much does it cost to fix a refrigerator that's not cooling in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for a refrigerator that's not cooling runs $200-$440 for standard brands, plus the specific part quoted separately. The most common causes our techs at Same Day Appliance Repair find are a failed evaporator fan motor that stops circulating cold air, a defrost-system fault that ices over the coil, or a compressor start relay, and on the fridge-warm-but-freezer-cold version it's almost always the evaporator fan or defrost. We diagnose first so a fan or defrost repair isn't priced like a compressor job. The $89 diagnostic is applied to the repair when you approve it." } },
-      { "@type": "Question", "name": "How much does refrigerator compressor replacement cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Compressor replacement runs $380-$710 in labor, including evacuation, recharge, and a leak test, plus the compressor part quoted separately. Because it's the most expensive refrigerator repair, our techs at Same Day Appliance Repair confirm the compressor has actually failed (versus a start relay, overload, or control board, which are far cheaper) and give an honest repair-vs-replace assessment before proceeding, since on a standard fridge over 10 years old replacement sometimes wins. On luxury built-ins the math favors repair. The $89 diagnostic is applied to the repair." } },
-      { "@type": "Question", "name": "What warranty do you provide on refrigerator repair?", "acceptedAnswer": { "@type": "Answer", "text": "90 days on parts and labor. Same issue within 90 days and we come back at no charge. OEM parts wherever available." } }
-    ]
-  }`;
+const title = "Refrigerator Repair Cost LA: $180–$820, Parts Included";
+const description = "Refrigerator repair cost in LA with parts and labor: fan $290–$520, door gasket $280–$440, control board $520–$820, compressor from $900. $89 diagnostic, waived";
+const faqs = [
+  {
+    "q": "How much does refrigerator repair cost in Los Angeles?",
+    "a": "Most repairs run $180 to $820 with parts and labor. A refrigerant leak runs $600 to $1,200 and a compressor $900 to $1,600. The $89 diagnostic is waived when you approve the repair."
+  },
+  {
+    "q": "Are parts included in these prices?",
+    "a": "Yes. Every range on this page is parts and labor together. You hear the exact price for your model before we start."
+  },
+  {
+    "q": "How much does it cost to replace a refrigerator compressor?",
+    "a": "On most brands $900 to $1,600, with the part and the recharge. On built-in and luxury brands it can go up to $2,200. We test the start relay first, because it looks the same from outside and costs $280 to $400."
+  },
+  {
+    "q": "Is it worth fixing a 10-year-old refrigerator?",
+    "a": "For a fan, a gasket or a sensor, usually yes. For a compressor on a basic fridge, often not. A good test: if the repair costs more than half of a new one, look at new ones."
+  },
+  {
+    "q": "Why is my fridge warm but the freezer cold?",
+    "a": "The cold is made in the freezer and a fan pushes it to the fridge. If that fan stops, or frost blocks the way, the fridge side warms up. The fan runs $290 to $520, the defrost parts $440 to $680."
+  }
+];
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+});
 
 // Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
 // Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
@@ -132,8 +144,8 @@ const wave46OrgSchema = mergeCredentials({
     .rvr-list { list-style: none; }
     .rvr-list li { font-size: 14px; line-height: 1.6; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,.06); color: var(--muted); }
     .rvr-list li:last-child { border-bottom: none; }
-    .rvr-card.repair .rvr-list li::before { content: "check "; color: #207020; }
-    .rvr-card.replace .rvr-list li::before { content: "x "; color: #c02020; }
+    .rvr-card.repair .rvr-list li::before { content: "\2713  "; color: #207020; }
+    .rvr-card.replace .rvr-list li::before { content: "\2717  "; color: #c02020; }
     .lifespan-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 14px; }
     .lifespan-table th { text-align: left; padding: 11px 14px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); font-size: 12px; }
     .lifespan-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.75); }
@@ -162,7 +174,8 @@ const wave46OrgSchema = mergeCredentials({
     .bottom-cta p { font-size: 16px; color: rgba(255,255,255,.62); margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
     .bottom-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     @media (max-width: 768px) { .hero-inner, .transparency-block, .rvr-grid { grid-template-columns: 1fr; } }
-  </style>
+      .section p a, .price-table td a { color: var(--red); font-weight: 600; }
+</style>
 
 <section class="hero">
   <div class="hero-bg">
@@ -182,7 +195,7 @@ const wave46OrgSchema = mergeCredentials({
     <div>
       <p class="hero-eyebrow">Residential &middot; Refrigerator Repair Cost &middot; LA Pricing Guide &middot; Same Day</p>
       <h1>Refrigerator Repair Cost in Los Angeles</h1>
-      <p class="hero-sub">Labor rates by repair type &mdash; parts quoted separately after diagnosis. We show you exactly what you&rsquo;re paying for and why. No flat-rate guesswork.</p>
+      <p class="hero-sub">Full prices, with parts and labor together. Find your problem in the table, see the range, and decide if it&rsquo;s worth a call.</p>
       <div class="hero-ctas">
         <a href="tel:+14243250520" class="btn-red">&#9990; (424) 325-0520</a>
         <a href="/book/" class="btn-outline">Book Online</a>
@@ -192,17 +205,18 @@ const wave46OrgSchema = mergeCredentials({
       </div>
     </div>
     <div class="price-box">
-      <div class="price-box-label">Typical Labor Range</div>
-      <div class="price-main">$200&ndash;$440</div>
-      <div class="price-note">standard brands &middot; labor only</div>
+      <div class="price-box-label">Typical Repair</div>
+      <div class="price-main">$180&ndash;$820</div>
+      <div class="price-note">parts and labor</div>
       <div class="price-items">
-        <div class="pi"><span class="pi-label">Diagnostic fee</span><span class="pi-val">$89</span></div>
-        <div class="pi"><span class="pi-label">Applied to repair</span><span class="pi-val">Yes</span></div>
-        <div class="pi"><span class="pi-label">Parts</span><span class="pi-val">Quoted separately</span></div>
+        <div class="pi"><span class="pi-label">Diagnostic</span><span class="pi-val">$89, waived</span></div>
+        <div class="pi"><span class="pi-label">Fan motor</span><span class="pi-val">$290&ndash;$520</span></div>
+        <div class="pi"><span class="pi-label">Ice maker</span><span class="pi-val">$340&ndash;$540</span></div>
+        <div class="pi"><span class="pi-label">Control board</span><span class="pi-val">$520&ndash;$820</span></div>
+        <div class="pi"><span class="pi-label">Compressor</span><span class="pi-val">$900&ndash;$1,600</span></div>
         <div class="pi"><span class="pi-label">Warranty</span><span class="pi-val">90 days</span></div>
-        <div class="pi"><span class="pi-label">Sub-Zero / luxury</span><span class="pi-val">$320&ndash;$910+</span></div>
       </div>
-      <div class="parts-note">All prices are <strong>labor only</strong>. Parts are quoted separately after diagnosis &mdash; you see the full breakdown before we start anything.</div>
+      <div class="parts-note">The $89 is <strong>waived when you approve the repair</strong>. You hear the exact price before we start.</div>
     </div>
   </div>
 </section>
@@ -219,125 +233,134 @@ const wave46OrgSchema = mergeCredentials({
 
 <section class="section">
   <div class="container">
-    <p class="sl">How Our Pricing Works</p>
-    <h2>We quote labor and parts separately. Here&rsquo;s why that matters to you.</h2>
+    <p class="sl">The short answer</p>
+    <h2>Most refrigerator repairs cost $180 to $820.</h2>
     <div class="body-text">
-      <p><strong>Refrigerator repair labor in Los Angeles typically runs $150&ndash;$460 for standard brands depending on the failure, and $320&ndash;$910+ for Sub-Zero&rsquo;s sealed systems, with parts quoted separately and the $89 diagnostic applied to the repair when you approve it.</strong> The most common LA refrigerator calls our techs at Same Day Appliance Repair run are <strong>not cooling / warm fridge</strong> ($200&ndash;$440, often the evaporator fan, compressor relay, or a defrost fault), <strong>ice maker not working</strong> ($180&ndash;$380, usually the water inlet valve or ice-maker module), and <strong>leaking water</strong> ($150&ndash;$340, frequently a clogged defrost drain rather than a failed part). Because so many fridge problems trace to airflow or a clogged drain, we diagnose first and quote labor and the specific part separately.</p>
-      <p>Many appliance repair companies in Los Angeles use flat-rate BlueBook pricing &mdash; a single bundled number that covers labor and parts together before the technician has even opened the unit. It sounds simple. But it means you have no idea how much is labor, how much is the part, or whether either number is fair for your specific repair.</p>
-      <p>We quote differently. The $89 diagnostic fee covers the service call and the full diagnosis. Once we know exactly what failed, we give you two numbers: labor and the specific OEM part needed. You see the full breakdown before we start. You can look up the part cost. You know what you&rsquo;re paying for.</p>
-      <p>A flat-rate quote before diagnosis is either padded with margin for uncertainty, or it doesn&rsquo;t change regardless of how simple the job turns out to be. Our model means you pay for what the repair actually requires. Most of our repairs come in at the lower end of the labor ranges on this page.</p>
-    </div>
-    <div class="transparency-block">
-      <div class="tr-card them">
-        <h3>Flat-Rate BlueBook pricing</h3>
-        <ul class="tr-list">
-          <li>Single price before diagnosis</li>
-          <li>Labor and parts bundled &mdash; no breakdown</li>
-          <li>You don&rsquo;t know what the part costs</li>
-          <li>Price padded to cover uncertainty on every job</li>
-          <li>Doesn&rsquo;t adjust based on actual complexity</li>
-        </ul>
-      </div>
-      <div class="tr-card us">
-        <h3>Our approach &mdash; labor + parts separate</h3>
-        <ul class="tr-list">
-          <li>Diagnose first, then quote</li>
-          <li>Labor and parts shown as separate line items</li>
-          <li>You see exactly what the OEM part costs</li>
-          <li>Price reflects the actual repair needed</li>
-          <li>$89 diagnostic applied to the total</li>
-        </ul>
-      </div>
+      <p>That&rsquo;s parts and labor together. A coil cleaning is at the bottom, a control board at the top. Two repairs go past that: a refrigerant leak and a compressor. The visit is $89, and it&rsquo;s waived if you go ahead.</p>
+      <p>Is the freezer cold and the fridge warm? That&rsquo;s good news. The compressor is working, and you&rsquo;re probably looking at a fan or a defrost part, at $300 to $680.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-gray">
   <div class="container">
-    <p class="sl">Labor Rates by Repair Type &mdash; Los Angeles 2026</p>
-    <h2>What refrigerator repair labor costs in Los Angeles</h2>
-    <p class="lead">All prices are labor only. Parts quoted separately after diagnosis. $89 diagnostic applied to repair total when you approve the work.</p>
-    <p class="lead">Ranked by how often our techs see them: &ldquo;not cooling&rdquo; and &ldquo;freezer fine but fridge warm&rdquo; lead (evaporator fan, then defrost system), followed by ice-maker and water-dispenser faults, then water leaks (usually a clogged defrost drain rather than a part), then door gaskets and noise. Compressor and control-board work is the higher-end labor we reach last, and on luxury built-ins like Sub-Zero the sealed system runs the top of the range.</p>
+    <p class="sl">Prices by repair &middot; 2026</p>
+    <h2>Refrigerator repair prices, parts and labor</h2>
+    <p class="lead">Typical ranges for the common brands. The exact price depends on your model.</p>
     <div class="price-table-wrap">
       <table class="price-table">
         <thead>
-          <tr><th>Repair Type</th><th>Labor Range</th><th>What&rsquo;s Typically Involved</th></tr>
+          <tr><th>Repair</th><th>Parts + labor</th><th>What to know</th></tr>
         </thead>
         <tbody>
-          <tr><td><div class="repair-type">Not cooling / warm fridge</div><div class="repair-desc">Most common call &mdash; fridge warm, food spoiling</div></td><td><div class="price-labor">$200&ndash;$440</div><div class="price-parts-note">+ parts (varies)</div></td><td>Evaporator fan motor, compressor relay, thermostat, condenser coil cleaning</td></tr>
-          <tr><td><div class="repair-type">Freezer fine, fridge section warm</div><div class="repair-desc">Classic evaporator fan or defrost system failure</div></td><td><div class="price-labor">$220&ndash;$460</div><div class="price-parts-note">+ parts</div></td><td>Evaporator fan replacement, defrost heater, defrost thermostat or timer</td></tr>
-          <tr><td><div class="repair-type">Ice maker not working</div><div class="repair-desc">Not making ice, slow production, jammed</div></td><td><div class="price-labor">$180&ndash;$380</div><div class="price-parts-note">+ parts</div></td><td>Water inlet valve, ice maker module, ice maker assembly</td></tr>
-          <tr><td><div class="repair-type">Water dispenser not working</div><div class="repair-desc">No water from door dispenser</div></td><td><div class="price-labor">$150&ndash;$340</div><div class="price-parts-note">+ parts</div></td><td>Water inlet valve, dispenser actuator, water line, filter</td></tr>
-          <tr><td><div class="repair-type">Loud noise / vibration</div><div class="repair-desc">Rattling, humming, buzzing, clicking</div></td><td><div class="price-labor">$150&ndash;$360</div><div class="price-parts-note">+ parts if needed</div></td><td>Fan motor (evaporator or condenser), compressor mounts, drain pan</td></tr>
-          <tr><td><div class="repair-type">Leaking water</div><div class="repair-desc">Water on floor, inside fridge, or under drawers</div></td><td><div class="price-labor">$150&ndash;$340</div><div class="price-parts-note">+ parts if needed</div></td><td>Drain tube clog, defrost drain repair, water inlet valve, door seal</td></tr>
-          <tr><td><div class="repair-type">Door gasket replacement</div><div class="repair-desc">Door not sealing, condensation, frost near door</div></td><td><div class="price-labor">$120&ndash;$280</div><div class="price-parts-note">+ OEM gasket</div></td><td>Remove old gasket, install new OEM gasket, verify seal on all edges</td></tr>
-          <tr><td><div class="repair-type">Defrost system failure</div><div class="repair-desc">Frost buildup on back wall, cooling loss over time</div></td><td><div class="price-labor">$200&ndash;$410</div><div class="price-parts-note">+ parts</div></td><td>Defrost heater, defrost thermostat, defrost timer or control board defrost circuit</td></tr>
-          <tr><td><div class="repair-type">Compressor replacement</div><div class="repair-desc">Unit not cooling at all &mdash; warm throughout</div></td><td><div class="price-labor">$380&ndash;$710</div><div class="price-parts-note">+ compressor (significant cost)</div></td><td>Compressor replacement including evacuation, recharge, leak test. We assess repair vs. replace before proceeding.</td></tr>
-          <tr><td><div class="repair-type">Control board failure</div><div class="repair-desc">Erratic behavior, display issues, multiple systems failing</div></td><td><div class="price-labor">$280&ndash;$540</div><div class="price-parts-note">+ board (expensive on some brands)</div></td><td>Main control board or user interface board. Diagnosis confirms board vs. wiring issue first.</td></tr>
-          <tr class="luxury-row"><td><div class="repair-type">Sub-Zero / Wolf <span class="luxury-badge">LUXURY</span></div><div class="repair-desc">All failure types</div></td><td><div class="price-labor">$320&ndash;$910+</div><div class="price-parts-note">+ OEM parts (premium pricing)</div></td><td>Proprietary components, sealed systems, dual compressor units, custom panel integration</td></tr>
-          <tr class="luxury-row"><td><div class="repair-type">Miele / Liebherr / Gaggenau <span class="luxury-badge">LUXURY</span></div><div class="repair-desc">All failure types</div></td><td><div class="price-labor">$300&ndash;$810+</div><div class="price-parts-note">+ OEM parts</div></td><td>European engineering, proprietary parts sourcing, specialized diagnostic tools</td></tr>
-          <tr><td><div class="repair-type">Diagnostic fee</div><div class="repair-desc">Service call + full diagnosis</div></td><td><div class="price-labor">$89</div><div class="price-parts-note">Applied to repair</div></td><td>Applied to labor total when you approve the repair. If no repair &mdash; you pay $89.</td></tr>
+          <tr>
+            <td><div class="repair-type">Coil cleaning</div><div class="repair-desc">Runs all day, warmer than it should be</div></td>
+            <td><div class="price-labor">$180&ndash;$280</div></td>
+            <td>Dust and pet hair hold the heat in. You can do this one yourself with a brush.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Defrost drain clearing</div><div class="repair-desc">Water under the drawers or on the floor</div></td>
+            <td><div class="price-labor">$200&ndash;$300</div></td>
+            <td>Usually the drain is frozen or plugged. Nothing expensive is broken.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Temperature sensor</div><div class="repair-desc">Too cold or too warm, never right</div></td>
+            <td><div class="price-labor">$260&ndash;$340</div></td>
+            <td>We check it with a meter and our own thermometer.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Start relay and capacitor</div><div class="repair-desc">Clicks every few minutes, both sides warm</div></td>
+            <td><div class="price-labor">$280&ndash;$400</div></td>
+            <td>Always tested before anyone says compressor.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Door gasket</div><div class="repair-desc">Sweat, frost by the door, door pops open</div></td>
+            <td><div class="price-labor">$280&ndash;$440</div></td>
+            <td>Close the door on a dollar bill. If it slides out, the seal is weak there.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Water inlet valve</div><div class="repair-desc">No ice and no water</div></td>
+            <td><div class="price-labor">$290&ndash;$520</div></td>
+            <td>Change the filter first. An old one does the same thing.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Fan motor</div><div class="repair-desc">Freezer cold, fridge warm, or a loud whir</div></td>
+            <td><div class="price-labor">$290&ndash;$520</div></td>
+            <td>One fan moves cold air inside. Another cools the compressor.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Ice maker</div><div class="repair-desc">Everything is cold, but there is no ice</div></td>
+            <td><div class="price-labor">$340&ndash;$540</div></td>
+            <td>We check water and freezer temperature first.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Defrost heater and thermostat</div><div class="repair-desc">Frost on the back wall of the freezer</div></td>
+            <td><div class="price-labor">$440&ndash;$680</div></td>
+            <td>Thawing it out helps for a few days. Then the frost comes back.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Main control board</div><div class="repair-desc">Dead, or doing strange things</div></td>
+            <td><div class="price-labor">$520&ndash;$820</div></td>
+            <td>Tested last, after the cheap parts.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Leak repair and recharge</div><div class="repair-desc">Slowly loses its cold</div></td>
+            <td><div class="price-labor">$600&ndash;$1,200</div></td>
+            <td>We find the leak and fix it before adding refrigerant. EPA 608 certified work.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Compressor</div><div class="repair-desc">Both sides warm, compressor silent or clicking</div></td>
+            <td><div class="price-labor">$900&ndash;$1,600</div></td>
+            <td>On an older, cheaper fridge we compare it with a new one first.</td>
+          </tr>
+          <tr class="luxury-row">
+            <td><div class="repair-type">Sub-Zero, Viking and other built-ins</div><div class="repair-desc">Same repairs, more expensive parts</div></td>
+            <td><div class="price-labor">up to $2,200</div></td>
+            <td>A compressor on a built-in runs $1,400 to $2,200. See <a href="/brands/sub-zero-built-in-refrigerator-repair/">Sub-Zero built-in</a> and <a href="/brands/viking-refrigerator-repair/">Viking</a> prices.</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note"><strong>All prices are labor only.</strong> After diagnosis we quote the specific part needed as a separate line item &mdash; you see the OEM part cost before approving anything. Quote before we start; invoice matches the quote exactly. 90-day warranty on parts and labor.</p>
+    <p class="table-note">Tap through a fridge and see where each part sits: <a href="/services/refrigerator-repair/lg-parts-diagram/">LG</a>, <a href="/services/refrigerator-repair/samsung-parts-diagram/">Samsung</a>, <a href="/services/refrigerator-repair/whirlpool-parts-diagram/">Whirlpool</a>, <a href="/services/refrigerator-repair/ge-parts-diagram/">GE</a>. 90-day warranty on parts and labor.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <p class="sl">Cost Factors</p>
-    <h2>What affects refrigerator repair cost in Los Angeles</h2>
-    <div class="factors-grid">
-      <div class="factor-card"><div class="factor-icon">&#128295;</div><h3>Type of failure</h3><p>A door gasket is a straightforward swap. A compressor replacement involves refrigerant evacuation, new component installation, and system recharge &mdash; more time, more complexity, higher labor.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127991;</div><h3>Appliance brand</h3><p>Standard brands have widely available parts at lower cost. Sub-Zero, Miele, Gaggenau use proprietary OEM-only parts at a significant premium &mdash; which is precisely why we quote them as a separate line item, not buried in a flat rate.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128197;</div><h3>Age of the unit</h3><p>Parts availability drops for units over 12&ndash;15 years old. Some older models require sourced parts with longer lead times. We tell you this upfront &mdash; before you approve the repair.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127959;</div><h3>Built-in vs. freestanding</h3><p>Built-in refrigerators (Sub-Zero, Thermador, Miele) require more access work &mdash; removing trim panels, navigating custom cabinetry, limited clearance. This adds labor time and shows in the higher luxury labor ranges.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127777;</div><h3>LA climate conditions</h3><p>Coastal areas (Santa Monica, Malibu) see accelerated coil corrosion from salt air. Inland Valley homes deal with dust-clogged condensers. Both add diagnostic and cleaning steps to refrigerator service calls.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#9889;</div><h3>Root cause vs. symptom</h3><p>A struggling compressor causes evaporator ice buildup &mdash; two problems with one root. We diagnose the root cause and fix it. With separate labor and parts quotes, you see exactly what each fix costs.</p></div>
+    <p class="sl">Before you call</p>
+    <h2>Three things to check for free</h2>
+    <div class="body-text">
+      <p>Look at the display. If a Samsung says OF OF, or any fridge says DEMO, a store mode is on and nothing is broken.</p>
+      <p>Pull the fridge out and look at the coils. If they&rsquo;re under a gray blanket, vacuum them and give it a day.</p>
+      <p>Make sure nothing blocks the vents inside. A bag of salad against the back wall can keep the whole fridge side warm.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-black">
   <div class="container">
-    <p class="sl">Repair vs. Replace</p>
-    <h2>When to repair, when to replace</h2>
-    <p class="lead">We give you an honest assessment after diagnosis &mdash; the same one we&rsquo;d give if it were our own refrigerator.</p>
+    <p class="sl">Repair or replace</p>
+    <h2>When to fix it, and when to let it go</h2>
+    <p class="lead">You get an honest price from us before you decide.</p>
     <div class="rvr-grid">
       <div class="rvr-card repair">
-        <h3>Repair makes sense when:</h3>
+        <h3>Fix it when:</h3>
         <ul class="rvr-list">
-          <li>Unit is under 10 years old</li>
-          <li>Total repair (labor + parts) is under 50% of replacement value</li>
-          <li>It&rsquo;s a built-in unit &mdash; replacement means kitchen renovation</li>
-          <li>Luxury brand (Sub-Zero, Miele) &mdash; these last 20+ years with good repair</li>
-          <li>Single component failure, not systemic breakdown</li>
-          <li>Refrigerant system is intact</li>
+          <li>It&rsquo;s built in, and a new one means cabinet work</li>
+          <li>It needs a fan, a gasket, a sensor or a defrost part</li>
+          <li>It&rsquo;s a few years old and has been fine until now</li>
+          <li>The repair costs less than half of a new one</li>
         </ul>
       </div>
       <div class="rvr-card replace">
-        <h3>Replace makes more sense when:</h3>
+        <h3>Let it go when:</h3>
         <ul class="rvr-list">
-          <li>Standard brand unit is 12&ndash;15+ years old</li>
-          <li>Compressor failed on a low-end unit under 8 years old</li>
-          <li>Multiple components failing in the same repair window</li>
-          <li>Parts discontinued or have 4+ week lead times</li>
-          <li>Total repair exceeds 60&ndash;70% of a comparable new unit</li>
+          <li>The compressor died on a cheap, older fridge</li>
+          <li>It leaks refrigerant from inside the wall</li>
+          <li>The board or part isn&rsquo;t made anymore</li>
+          <li>This is the third big repair in two years</li>
         </ul>
       </div>
-    </div>
-    <div style="margin-top:32px;">
-      <p class="sl">Lifespan we typically see by brand</p>
-      <table class="lifespan-table">
-        <thead><tr><th>Brand Category</th><th>Expected Lifespan</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td class="hi">Standard (Samsung, LG, GE, Whirlpool)</td><td>10&ndash;14 years</td><td>Shorter in coastal LA due to salt air</td></tr>
-          <tr><td class="hi">Mid-range (KitchenAid, Bosch, Electrolux)</td><td>12&ndash;16 years</td><td>With proper maintenance</td></tr>
-          <tr><td class="hi">Luxury (Sub-Zero)</td><td>20&ndash;25+ years</td><td>If maintained and repaired promptly</td></tr>
-          <tr><td class="hi">Miele / Liebherr / Gaggenau</td><td>18&ndash;22 years</td><td>With proper maintenance</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -345,51 +368,37 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section section-gray">
   <div class="container">
     <p class="sl">Worked examples</p>
-    <h2>How a refrigerator repair bill adds up</h2>
-    <p class="lead">These are worked examples built from our price ranges, not customer invoices. Labor and parts are separate lines, the same way we write your estimate.</p>
+    <h2>How the bill adds up</h2>
+    <p class="lead">These are examples built from our price ranges. They are not customer invoices.</p>
     <div class="examples-grid">
       <div class="example-card">
         <span class="ex-tag">Example 1</span>
-        <div class="ex-title">Freezer fine but fridge side not cooling</div>
-        <p class="ex-body">LG French door &mdash; evaporator fan motor seized. Diagnosed and replaced in one visit.</p>
+        <div class="ex-title">Freezer cold, fridge warm</div>
+        <p class="ex-body">The inside fan stopped. You approve the repair, so the visit is free.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$280</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM fan motor (LG)</span><span class="ex-row-val">$95</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$286</span></div>
+          <div class="ex-row"><span class="ex-row-label">Fan motor, parts and labor</span><span class="ex-row-val">$400</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$400</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 2</span>
-        <div class="ex-title">Sub-Zero not cooling &mdash; ice maker also stopped</div>
-        <p class="ex-body">Sub-Zero 650 &mdash; evaporator fan failure plus ice maker water valve. Two components, one visit.</p>
+        <div class="ex-title">Clicking, both sides warm</div>
+        <p class="ex-body">It sounds like a dead compressor. The test shows the start relay.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$520</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM parts (fan + valve)</span><span class="ex-row-val">$380</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$811</span></div>
+          <div class="ex-row"><span class="ex-row-label">Start relay, parts and labor</span><span class="ex-row-val">$340</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$340</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 3</span>
-        <div class="ex-title">Water pooling under the fridge</div>
-        <p class="ex-body">Samsung &mdash; clogged defrost drain. No part needed. Cleared drain, one-hour repair.</p>
+        <div class="ex-title">Warm after a move</div>
+        <p class="ex-body">The coils are packed with dust. You decide to clean them yourself.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$160</span></div>
-          <div class="ex-row"><span class="ex-row-label">Parts</span><span class="ex-row-val">None</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$71</span></div>
-        </div>
-      </div>
-      <div class="example-card">
-        <span class="ex-tag">Example 4</span>
-        <div class="ex-title">GE fridge making loud buzzing at night</div>
-        <p class="ex-body">GE Profile &mdash; condenser fan motor worn out. Buzzing getting louder over weeks. Replaced on first visit.</p>
-        <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$200</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM fan motor (GE)</span><span class="ex-row-val">$75</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$186</span></div>
+          <div class="ex-row"><span class="ex-row-label">Repair</span><span class="ex-row-val">none</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">$89</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$89</span></div>
         </div>
       </div>
     </div>
@@ -399,17 +408,9 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section">
   <div class="container">
     <p class="sl">FAQ</p>
-    <h2>Questions about refrigerator repair costs in Los Angeles</h2>
+    <h2>Refrigerator repair cost: common questions</h2>
     <div class="faq-list">
-      <div class="faq-item"><div class="faq-q">How much does refrigerator repair cost in Los Angeles?</div><div class="faq-a">Labor typically runs $200&ndash;$440 for standard brands. Parts are quoted separately after diagnosis. The $89 diagnostic fee applies to the repair total when you approve the work. Sub-Zero and luxury brands run $320&ndash;$910+ in labor.</div></div>
-      <div class="faq-item"><div class="faq-q">Why do you quote labor and parts separately instead of a flat rate?</div><div class="faq-a">Many LA repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single number before diagnosis. We quote them separately so you see exactly what you&rsquo;re paying for. A flat rate before diagnosis is either padded for uncertainty or doesn&rsquo;t reflect the actual complexity of your specific repair.</div></div>
-      <div class="faq-item"><div class="faq-q">Are parts included in the quoted labor price?</div><div class="faq-a">No &mdash; the prices on this page are labor only. After diagnosis we identify the exact part needed and quote it as a separate line item. You see both numbers before approving anything. OEM parts used wherever available.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does Sub-Zero refrigerator repair cost in Los Angeles?</div><div class="faq-a">Labor for Sub-Zero repair runs $320&ndash;$910+ depending on the failure. Sub-Zero uses proprietary components and sealed systems. OEM parts are priced at a premium and quoted separately after diagnosis.</div></div>
-      <div class="faq-item"><div class="faq-q">Is refrigerator repair worth it vs. buying new?</div><div class="faq-a">For units under 10 years old, repair almost always makes economic sense. For luxury built-ins like Sub-Zero, repair nearly always wins &mdash; replacing a built-in means a kitchen renovation. We give you an honest assessment after diagnosis.</div></div>
-      <div class="faq-item"><div class="faq-q">What is the $89 diagnostic fee?</div><div class="faq-a">We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work &mdash; effectively free when we fix it. If you decide not to repair, you pay $89 and we leave. No pressure.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does it cost to fix a refrigerator that's not cooling in LA?</div><div class="faq-a">Labor runs $200&ndash;$440 plus the part. Most common causes: a failed evaporator fan motor (no cold-air circulation), a defrost-system fault icing the coil, or a compressor start relay. Fridge-warm-but-freezer-cold is almost always the evaporator fan or defrost. We diagnose first so a fan repair isn't priced like a compressor job. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does refrigerator compressor replacement cost in LA?</div><div class="faq-a">$380&ndash;$710 labor (evacuation, recharge, leak test) plus the compressor. It's the most expensive fridge repair, so we confirm the compressor actually failed (not a cheaper start relay or control board) and give an honest repair-vs-replace read &mdash; on a standard fridge over 10 years old replacement sometimes wins; on built-ins, repair. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">What warranty do you provide on refrigerator repair?</div><div class="faq-a">90 days on parts and labor. Same issue within 90 days &mdash; we come back at no charge. OEM parts wherever available.</div></div>
+      {faqs.map((f) => (<div class="faq-item"><div class="faq-q">{f.q}</div><div class="faq-a">{f.a}</div></div>))}
     </div>
   </div>
 </section>
@@ -444,7 +445,7 @@ const wave46OrgSchema = mergeCredentials({
 <section class="bottom-cta">
   <div class="container">
     <h2>Refrigerator not working?</h2>
-    <p>$89 diagnostic, same day available across Los Angeles. Labor and parts quoted separately &mdash; you see exactly what you&rsquo;re paying for before we start.</p>
+    <p>$89 diagnostic, waived with the repair. Same-day across Southern California in most cases.</p>
     <div class="bottom-ctas">
       <a href="tel:+14243250520" class="btn-red">&#9990; Call (424) 325-0520</a>
       <a href="/contact/" class="btn-outline">Book Online</a>

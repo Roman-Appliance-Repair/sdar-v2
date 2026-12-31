@@ -7,23 +7,35 @@ import { MAIN_PHONE } from '../../data/branches';
 import { OPENING_HOURS_SCHEMA } from '../../data/business-hours';
 import { BRANCH_LOCATIONS_GEO_NEUTRAL } from '../../lib/build-location-array';
 
-const title = "Washing Machine Repair Cost LA: $150–$380 ($89 Waived)";
-const description = "Average washer repair labor in LA: $150–$380 standard brands, Miele and Bosch $280–$560+. Parts quoted before work starts. $89 diagnostic, waived with repair.";
-const schemaJson = `{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How much does washing machine repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor costs for washer repair in Los Angeles typically run $150-$380 for standard brands depending on the problem. Parts are quoted separately after diagnosis. The $89 diagnostic fee is applied to the repair when you approve the work." } },
-      { "@type": "Question", "name": "Why do you quote labor and parts separately?", "acceptedAnswer": { "@type": "Answer", "text": "Many appliance repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single number before diagnosis. We quote them separately so you see exactly what you are paying for. A drain pump replacement and a control board failure are completely different jobs with very different part costs." } },
-      { "@type": "Question", "name": "Are parts included in the washer repair price?", "acceptedAnswer": { "@type": "Answer", "text": "No. The prices listed are labor costs only. Parts are quoted separately after we diagnose the specific failure. OEM parts are used wherever available. You see the full quote before we start any repair work." } },
-      { "@type": "Question", "name": "How much does stacked washer-dryer repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for stacked washer-dryer repair runs at the same rates as individual units but may include an access surcharge for tight installations. Stacked units in West Hollywood and Silver Lake apartments are among our most common repair scenarios. Parts are quoted separately after diagnosis." } },
-      { "@type": "Question", "name": "How much does Miele or Bosch washer repair cost in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for Miele and Bosch washer repair runs $280-$560 or more depending on the failure. These brands use proprietary components with premium OEM pricing. Parts are quoted separately after diagnosis so you see exactly what the European-sourced components cost." } },
-      { "@type": "Question", "name": "What is the $89 diagnostic fee?", "acceptedAnswer": { "@type": "Answer", "text": "We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work. If you decide not to repair, you pay $89 and we leave." } },
-      { "@type": "Question", "name": "How much does it cost to fix a washer that won't drain in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for a washer that won't drain runs $160-$340 plus the part. The most common causes our techs at Same Day Appliance Repair find are a clogged drain-pump filter (often a sock or coin, sometimes a no-parts clean-out) and a failed drain pump, so we check the filter and hose before quoting a pump. The $89 diagnostic is applied to the repair when you approve it." } },
-      { "@type": "Question", "name": "How much does it cost to fix a washer that won't spin in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "Labor for a washer that won't spin runs $180-$380 plus the part. On a top-loader a failed lid switch or lid-lock stops the spin by design; on either type a worn drive belt, motor coupling, or motor can be the cause. Our techs at Same Day Appliance Repair test the lid switch, belt, and motor before quoting so a cheap switch isn't priced like a motor. The $89 diagnostic is applied to the repair." } },
-      { "@type": "Question", "name": "What warranty do you provide on washer repair in Los Angeles?", "acceptedAnswer": { "@type": "Answer", "text": "90 days on parts and labor. Same issue within 90 days and we come back at no charge. OEM parts wherever available." } }
-    ]
-  }`;
+const title = "Washing Machine Repair Cost LA: $185–$880 With Parts";
+const description = "Washing machine repair cost in LA with parts and labor: drain pump $380–$540, door lock $260–$440, control board $580–$880. $89 diagnostic, waived with repair.";
+const faqs = [
+  {
+    "q": "How much does washing machine repair cost in Los Angeles?",
+    "a": "Most repairs run $185 to $880 with parts and labor. A door lock is $260 to $440, a drain pump $380 to $540, a control board $580 to $880. The $89 diagnostic is waived when you approve the repair."
+  },
+  {
+    "q": "Are parts included in these prices?",
+    "a": "Yes. Every range on this page is parts and labor together. You hear the exact price for your model before we start."
+  },
+  {
+    "q": "How much does it cost to replace washer bearings?",
+    "a": "$585 to $880 on most brands, and $880 to $1,280 on a Miele. The whole tub has to come out. On a basic older washer, a new one often makes more sense."
+  },
+  {
+    "q": "Is it worth repairing a washing machine?",
+    "a": "For a pump, a lock or a valve, usually yes. For bearings or a board on a cheap washer, get both numbers first. If the repair is more than half of a new one, we'll say so."
+  },
+  {
+    "q": "Why won't my washer spin?",
+    "a": "Often because it didn't drain. Look for water in the drum. If it's empty, the lock, the belt or an unbalanced load come next."
+  }
+];
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+});
 
 // Wave 46 (2026-05-21): canonical org schema — HVAC 777 LLC + 4 credentials + hours.
 // Closes Wave 35 / Phase 2b-1 gap for brand-combo and price-list pages.
@@ -164,7 +176,8 @@ const wave46OrgSchema = mergeCredentials({
     .hero-bg picture, .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% center; display: block; }
     .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.76) 38%, rgba(10,10,10,0.5) 72%, rgba(10,10,10,0.34) 100%); }
     .hero-inner { position: relative; z-index: 2; }
-  </style>
+      .section p a, .price-table td a { color: var(--red); font-weight: 600; }
+</style>
 
 <section class="hero">
   <div class="hero-bg">
@@ -184,7 +197,7 @@ const wave46OrgSchema = mergeCredentials({
     <div>
       <p class="hero-eyebrow">Residential &middot; Washer Repair Cost &middot; LA Pricing Guide &middot; Same Day</p>
       <h1>Washing Machine Repair Cost in Los Angeles</h1>
-      <p class="hero-sub">Labor rates by repair type &mdash; parts quoted separately after diagnosis. You see exactly what you&rsquo;re paying for before we start. Stacked units, front-load, top-load &mdash; all configurations.</p>
+      <p class="hero-sub">Full prices, with parts and labor together. Find your problem in the table, see the range, and decide if it&rsquo;s worth a call.</p>
       <div class="hero-ctas">
         <a href="tel:+14243250520" class="btn-red">&#9990; (424) 325-0520</a>
         <a href="/book/" class="btn-outline">Book Online</a>
@@ -194,17 +207,18 @@ const wave46OrgSchema = mergeCredentials({
       </div>
     </div>
     <div class="price-box">
-      <div class="price-box-label">Typical Labor Range</div>
-      <div class="price-main">$150&ndash;$380</div>
-      <div class="price-note">standard brands &middot; labor only</div>
+      <div class="price-box-label">Typical Repair</div>
+      <div class="price-main">$185&ndash;$880</div>
+      <div class="price-note">parts and labor</div>
       <div class="price-items">
-        <div class="pi"><span class="pi-label">Diagnostic fee</span><span class="pi-val">$89</span></div>
-        <div class="pi"><span class="pi-label">Applied to repair</span><span class="pi-val">Yes</span></div>
-        <div class="pi"><span class="pi-label">Parts</span><span class="pi-val">Quoted separately</span></div>
+        <div class="pi"><span class="pi-label">Diagnostic</span><span class="pi-val">$89, waived</span></div>
+        <div class="pi"><span class="pi-label">Door or lid lock</span><span class="pi-val">$260&ndash;$440</span></div>
+        <div class="pi"><span class="pi-label">Drain pump</span><span class="pi-val">$380&ndash;$540</span></div>
+        <div class="pi"><span class="pi-label">Suspension</span><span class="pi-val">$440&ndash;$640</span></div>
+        <div class="pi"><span class="pi-label">Control board</span><span class="pi-val">$580&ndash;$880</span></div>
         <div class="pi"><span class="pi-label">Warranty</span><span class="pi-val">90 days</span></div>
-        <div class="pi"><span class="pi-label">Miele / Bosch luxury</span><span class="pi-val">$280&ndash;$560+</span></div>
       </div>
-      <div class="parts-note">All prices are <strong>labor only</strong>. Parts are quoted separately after diagnosis &mdash; you see the full breakdown before we start anything.</div>
+      <div class="parts-note">The $89 is <strong>waived when you approve the repair</strong>. You hear the exact price before we start.</div>
     </div>
   </div>
 </section>
@@ -221,158 +235,132 @@ const wave46OrgSchema = mergeCredentials({
 
 <section class="section">
   <div class="container">
-    <p class="sl">How Our Pricing Works</p>
-    <h2>Labor and parts quoted separately &mdash; here&rsquo;s why that matters</h2>
+    <p class="sl">The short answer</p>
+    <h2>Most washer repairs cost $185 to $880.</h2>
     <div class="body-text">
-      <p><strong>Washing-machine repair labor in Los Angeles typically runs $150&ndash;$500 for standard brands depending on the failure, and $280&ndash;$560+ for Miele and Bosch, with parts quoted separately and the $89 diagnostic applied to the repair when you approve it.</strong> The most common LA washer calls our techs at Same Day Appliance Repair run are <strong>not draining</strong> ($160&ndash;$340, a drain pump or a clogged filter, often a sock or coin), <strong>not spinning</strong> ($180&ndash;$380, a lid switch/lid lock, motor, or belt), and <strong>leaking water</strong> ($150&ndash;$320, usually a door boot or a hose). We diagnose first and quote labor and the specific part separately.</p>
-      <p>Most appliance repair companies in Los Angeles use flat-rate BlueBook pricing &mdash; a single bundled number that covers labor and parts before the technician has diagnosed anything. It sounds convenient. But a drain pump replacement and a control board failure are completely different jobs with very different part costs. Bundling them into a flat rate before diagnosis means someone is paying more than they should.</p>
-      <p>We diagnose first, then quote. The $89 diagnostic fee covers the full diagnosis. Once we know what failed, we give you two numbers: labor and the specific OEM part. You see both before approving anything. You know what you&rsquo;re paying for &mdash; and why.</p>
-      <p>Washer repairs in LA have one specific pattern worth knowing: stacked washer-dryer units in West Hollywood, Silver Lake, and Koreatown apartments are among the most common calls we handle. The compact installations, limited access, and high-use patterns of rental units mean these machines see failures earlier than freestanding units in houses. Most are repairable and worth fixing &mdash; a new stacked unit plus installation is a significant expense.</p>
-    </div>
-    <div class="transparency-block">
-      <div class="tr-card them">
-        <h3>Flat-Rate BlueBook pricing</h3>
-        <ul class="tr-list">
-          <li>Single price before diagnosis</li>
-          <li>Labor and parts bundled &mdash; no breakdown</li>
-          <li>Drain pump and control board priced the same</li>
-          <li>Price padded for uncertainty on every job</li>
-          <li>You don&rsquo;t know what the part costs</li>
-        </ul>
-      </div>
-      <div class="tr-card us">
-        <h3>Our approach &mdash; labor + parts separate</h3>
-        <ul class="tr-list">
-          <li>Diagnose first, then quote</li>
-          <li>Labor and parts as separate line items</li>
-          <li>Simple repairs cost less than complex ones</li>
-          <li>You see exactly what the OEM part costs</li>
-          <li>$89 diagnostic applied to the total</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="tip-block">
-      <div class="tip-label">&#9888; Stacked washer-dryer units in LA apartments</div>
-      <p>If you have a stacked unit in a West Hollywood, Silver Lake, or Koreatown apartment &mdash; the labor range may include an access surcharge depending on the installation. We assess access when we arrive and confirm the total before starting. Stacked units are a significant part of our LA washer repair calls and our technicians know these configurations well.</p>
+      <p>That&rsquo;s parts and labor together. A belt is at the bottom. A control board or drum bearings are at the top. The visit is $89, and it&rsquo;s waived if you go ahead.</p>
+      <p>Water still in the drum? Start with the pump filter, if your washer has one. A sock or a coin in there stops the drain, and clearing it costs you nothing.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-gray">
   <div class="container">
-    <p class="sl">Labor Rates by Repair Type &mdash; Los Angeles 2026</p>
-    <h2>What washing machine repair labor costs in Los Angeles</h2>
-    <p class="lead">All prices are labor only. Parts quoted separately after diagnosis. $89 diagnostic applied to repair total when you approve the work.</p>
-    <p class="lead">Ranked by how often our techs see them: not-draining leads (drain pump, clogged filter), followed by not-spinning (lid switch/lid lock, motor, belt) and shaking/off-balance (suspension or shocks), then leaking (door boot, hose), then not-filling and no-power. Error-code and control-board work is the higher-end labor we reach last, and on Miele and Bosch the European parts run the top of the range.</p>
+    <p class="sl">Prices by repair &middot; 2026</p>
+    <h2>Washer repair prices, parts and labor</h2>
+    <p class="lead">Typical ranges for the common brands. The exact price depends on your model.</p>
     <div class="price-table-wrap">
       <table class="price-table">
         <thead>
-          <tr><th>Repair Type</th><th>Labor Range</th><th>What&rsquo;s Typically Involved</th></tr>
+          <tr><th>Repair</th><th>Parts + labor</th><th>What to know</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><div class="repair-type">Not spinning / drum not turning</div><div class="repair-desc">Drum hums but won&rsquo;t spin, or no movement at all</div></td>
-            <td><div class="price-labor">$180&ndash;$380</div><div class="price-parts-note">+ parts (varies)</div></td>
-            <td>Drive belt, motor coupling, clutch assembly, motor brushes (front-load), lid switch</td>
+            <td><div class="repair-type">Belt</div><div class="repair-desc">Motor hums, the drum sits still</div></td>
+            <td><div class="price-labor">$185&ndash;$345</div></td>
+            <td>Not every washer has one. Direct-drive models don&rsquo;t.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Not draining / water left in drum</div><div class="repair-desc">Standing water after cycle, drum won&rsquo;t empty</div></td>
-            <td><div class="price-labor">$160&ndash;$340</div><div class="price-parts-note">+ parts if needed</div></td>
-            <td>Drain pump replacement or cleaning, clogged drain hose, pump filter blockage (front-load)</td>
+            <td><div class="repair-type">Clog in the filter, pump or hose</div><div class="repair-desc">Water stays in the drum</div></td>
+            <td><div class="price-labor">$200&ndash;$340</div></td>
+            <td>Coins, socks, hair ties. If you can reach the filter, try it yourself first.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Leaking water</div><div class="repair-desc">Water on floor during or after cycle</div></td>
-            <td><div class="price-labor">$150&ndash;$320</div><div class="price-parts-note">+ parts if needed</div></td>
-            <td>Door gasket (front-load), inlet hose connections, drain pump seal, tub seal</td>
+            <td><div class="repair-type">Water inlet valve</div><div class="repair-desc">Fills slowly, or won&rsquo;t fill</div></td>
+            <td><div class="price-labor">$260&ndash;$380</div></td>
+            <td>Check that both taps are open and the hose isn&rsquo;t kinked.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Not starting / no power</div><div class="repair-desc">No response when starting, display dead</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ parts if needed</div></td>
-            <td>Door latch / lid switch, control board, thermal fuse, wiring harness</td>
+            <td><div class="repair-type">Water level sensor</div><div class="repair-desc">Overfills, or thinks it&rsquo;s full when it isn&rsquo;t</div></td>
+            <td><div class="price-labor">$260&ndash;$380</div></td>
+            <td>Sometimes it&rsquo;s only the small air hose going to it.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Shaking violently during spin</div><div class="repair-desc">Excessive vibration, machine walking across floor</div></td>
-            <td><div class="price-labor">$160&ndash;$340</div><div class="price-parts-note">+ parts</div></td>
-            <td>Drum bearing, shock absorbers, drum spider arm, leveling check. Also: shipping bolts still in place (no parts needed).</td>
+            <td><div class="repair-type">Door or lid lock</div><div class="repair-desc">Won&rsquo;t start, or won&rsquo;t open after the wash</div></td>
+            <td><div class="price-labor">$260&ndash;$440</div></td>
+            <td>The door can close fine and still not lock.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Not filling with water</div><div class="repair-desc">Cycle starts but no water enters drum</div></td>
-            <td><div class="price-labor">$150&ndash;$300</div><div class="price-parts-note">+ parts</div></td>
-            <td>Water inlet valve, pressure switch, flow meter (some models)</td>
+            <td><div class="repair-type">Heating element</div><div class="repair-desc">Washes cold on a hot cycle</div></td>
+            <td><div class="price-labor">$260&ndash;$460</div></td>
+            <td>Front loaders with their own heater.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Loud grinding / banging noise</div><div class="repair-desc">Grinding during spin, banging during agitation</div></td>
-            <td><div class="price-labor">$180&ndash;$360</div><div class="price-parts-note">+ parts</div></td>
-            <td>Drum bearing, spider arm failure, foreign object in drum or pump, worn drum glide</td>
+            <td><div class="repair-type">Door boot</div><div class="repair-desc">Puddle in front of a front loader</div></td>
+            <td><div class="price-labor">$285&ndash;$425</div></td>
+            <td>Look for a tear at the bottom of the rubber.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Error code / control board failure</div><div class="repair-desc">Persistent error codes, erratic behavior, unresponsive controls</div></td>
-            <td><div class="price-labor">$250&ndash;$500</div><div class="price-parts-note">+ board (expensive on some brands)</div></td>
-            <td>Main control board or user interface board. Diagnosis confirms board vs. sensor or wiring before ordering parts.</td>
+            <td><div class="repair-type">Drain pump</div><div class="repair-desc">Buzzes and doesn&rsquo;t drain</div></td>
+            <td><div class="price-labor">$380&ndash;$540</div></td>
+            <td>Won&rsquo;t drain also means won&rsquo;t spin.</td>
           </tr>
           <tr>
-            <td><div class="repair-type">Door latch / lid switch failure</div><div class="repair-desc">Won&rsquo;t start, door won&rsquo;t lock, safety interlock fault</div></td>
-            <td><div class="price-labor">$140&ndash;$280</div><div class="price-parts-note">+ latch assembly</div></td>
-            <td>Door latch assembly (front-load) or lid switch (top-load). Common failure on high-use rental units.</td>
+            <td><div class="repair-type">Motor</div><div class="repair-desc">Doesn&rsquo;t turn at all</div></td>
+            <td><div class="price-labor">$385&ndash;$620</div></td>
+            <td>We rule out the lock and the belt first.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Shocks or suspension rods</div><div class="repair-desc">Walks across the floor on spin</div></td>
+            <td><div class="price-labor">$440&ndash;$640</div></td>
+            <td>Try a smaller load and check that the washer is level.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Main control board</div><div class="repair-desc">Dead, or stops at random</div></td>
+            <td><div class="price-labor">$580&ndash;$880</div></td>
+            <td>Tested last.</td>
+          </tr>
+          <tr>
+            <td><div class="repair-type">Drum bearings and seal</div><div class="repair-desc">Sounds like a jet on spin</div></td>
+            <td><div class="price-labor">$585&ndash;$880</div></td>
+            <td>The biggest job on the list. The whole tub comes out.</td>
           </tr>
           <tr class="luxury-row">
-            <td><div class="repair-type">Miele / Bosch <span class="luxury-badge">LUXURY</span></div><div class="repair-desc">All failure types</div></td>
-            <td><div class="price-labor">$280&ndash;$560+</div><div class="price-parts-note">+ OEM parts (premium pricing)</div></td>
-            <td>European-sourced OEM components, proprietary diagnostic tools, precision tolerances requiring careful reassembly</td>
-          </tr>
-          <tr>
-            <td><div class="repair-type">Diagnostic fee</div><div class="repair-desc">Service call + full diagnosis</div></td>
-            <td><div class="price-labor">$89</div><div class="price-parts-note">Applied to repair</div></td>
-            <td>Applied to labor total when you approve the repair. If no repair &mdash; you pay $89.</td>
+            <td><div class="repair-type">Miele</div><div class="repair-desc">Same repairs, bigger bearing job</div></td>
+            <td><div class="price-labor">up to $1,280</div></td>
+            <td>Drum bearings run $880 to $1,280 on a Miele. More in our <a href="/services/washer-repair/miele-parts-diagram/">Miele washer diagram</a>.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note"><strong>All prices are labor only.</strong> After diagnosis we quote the specific part needed as a separate line item. Quote before we start; invoice matches the quote. 90-day warranty on parts and labor.</p>
+    <p class="table-note">See where each part sits: <a href="/services/washer-repair/lg-parts-diagram/">LG</a>, <a href="/services/washer-repair/samsung-parts-diagram/">Samsung</a>, <a href="/services/washer-repair/whirlpool-parts-diagram/">Whirlpool</a>, <a href="/services/washer-repair/maytag-parts-diagram/">Maytag</a>. 90-day warranty on parts and labor.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <p class="sl">Cost Factors</p>
-    <h2>What affects washing machine repair cost in Los Angeles</h2>
-    <div class="factors-grid">
-      <div class="factor-card"><div class="factor-icon">&#128295;</div><h3>Front-load vs. top-load</h3><p>Front-load washers have more complex door seals, drum bearings, and spider arms that fail in specific ways. Top-load units have simpler access but different failure points. Labor time differs by configuration.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128218;</div><h3>Stacked unit access</h3><p>Stacked washer-dryer units in LA apartments require working in tight spaces &mdash; sometimes the dryer has to come off to access the washer properly. This adds labor time and is reflected in the quote before we start.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127991;</div><h3>Brand and part cost</h3><p>Samsung, LG, and Whirlpool drain pumps are inexpensive and widely available. Miele and Bosch use proprietary European components at a significant premium &mdash; which is why we quote parts separately so you see the real cost.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128197;</div><h3>Age of the unit</h3><p>Control boards and drum bearings for older models (10+ years) are sometimes discontinued or sourced with lead times. We check parts availability before quoting repair so there are transparent pricing.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#127968;</div><h3>Rental vs. owner-occupied</h3><p>High-use rental washers &mdash; common in West Hollywood, Silver Lake, and Koreatown multi-unit buildings &mdash; see door latch, drain pump, and bearing failures earlier than owner-occupied units. We work with property managers frequently for exactly this reason.</p></div>
-      <div class="factor-card"><div class="factor-icon">&#128167;</div><h3>LA hard water impact</h3><p>LA&rsquo;s hard water (roughly 250&ndash;630 mg/L TDS depending on the source) builds up in pump screens, inlet valve filters, and drum seals. This can appear as a pump failure when it&rsquo;s actually a clog. Diagnosis first means we don&rsquo;t replace a pump that just needs cleaning.</p></div>
+    <p class="sl">Before you call</p>
+    <h2>Three things to check for free</h2>
+    <div class="body-text">
+      <p>Read the display. CL usually means Child Lock, and holding a button turns it off.</p>
+      <p>Clean the pump filter. On most front loaders it&rsquo;s behind a small door at the bottom. Put a towel down first.</p>
+      <p>Take out half the load and spin again. One heavy blanket can stop a healthy washer.</p>
     </div>
   </div>
 </section>
 
 <section class="section section-black">
   <div class="container">
-    <p class="sl">Repair vs. Replace</p>
-    <h2>When to repair a washer, when to replace it</h2>
-    <p class="lead">We give you an honest assessment after diagnosis &mdash; the same one we&rsquo;d give if it were our own machine.</p>
+    <p class="sl">Repair or replace</p>
+    <h2>When to fix it, and when to let it go</h2>
+    <p class="lead">You get an honest price from us before you decide.</p>
     <div class="rvr-grid">
       <div class="rvr-card repair">
-        <h3>Repair makes sense when:</h3>
+        <h3>Fix it when:</h3>
         <ul class="rvr-list">
-          <li>Unit is under 10 years old</li>
-          <li>Total repair (labor + parts) is under 50% of replacement value</li>
-          <li>Stacked unit &mdash; replacement plus installation is expensive</li>
-          <li>Miele or Bosch &mdash; these last 15+ years with proper repair</li>
-          <li>Single component failure (pump, latch, belt)</li>
-          <li>High-end front-loader under 8 years old</li>
+          <li>It needs a lock, a valve, a pump or a boot</li>
+          <li>It&rsquo;s stacked in a tight closet</li>
+          <li>It&rsquo;s a Miele or a Speed Queen</li>
+          <li>The repair costs less than half of a new one</li>
         </ul>
       </div>
       <div class="rvr-card replace">
-        <h3>Replace makes more sense when:</h3>
+        <h3>Let it go when:</h3>
         <ul class="rvr-list">
-          <li>Budget top-loader is 10&ndash;12+ years old</li>
-          <li>Drum bearing failed on a unit under 5 years old (manufacturing defect)</li>
-          <li>Multiple components failing simultaneously</li>
-          <li>Control board cost exceeds 60% of unit replacement value</li>
-          <li>Parts are discontinued with no ETA</li>
+          <li>Bearings are gone on a basic washer</li>
+          <li>The tub is cracked or rusted through</li>
+          <li>The board isn&rsquo;t made anymore</li>
+          <li>Two big parts failed at once</li>
         </ul>
       </div>
     </div>
@@ -382,51 +370,37 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section section-gray">
   <div class="container">
     <p class="sl">Worked examples</p>
-    <h2>How a washer repair bill adds up</h2>
-    <p class="lead">These are worked examples built from our price ranges, not customer invoices. Labor and parts are separate lines, the same way we write your estimate.</p>
+    <h2>How the bill adds up</h2>
+    <p class="lead">These are examples built from our price ranges. They are not customer invoices.</p>
     <div class="examples-grid">
       <div class="example-card">
         <span class="ex-tag">Example 1</span>
-        <div class="ex-title">Stacked unit won&rsquo;t drain &mdash; water sitting in drum</div>
-        <p class="ex-body">LG front-load washer in a stacked setup. Drain pump filter clogged &mdash; no part needed. Cleared filter, ran drain cycle, confirmed clear.</p>
+        <div class="ex-title">Water won&rsquo;t leave the drum</div>
+        <p class="ex-body">The filter is clean, but the pump motor is dead. You approve the repair, so the visit is free.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$180</span></div>
-          <div class="ex-row"><span class="ex-row-label">Parts</span><span class="ex-row-val">None</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$91</span></div>
+          <div class="ex-row"><span class="ex-row-label">Drain pump, parts and labor</span><span class="ex-row-val">$460</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$460</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 2</span>
-        <div class="ex-title">Washer shaking so hard it moved across the laundry room</div>
-        <p class="ex-body">Samsung top-load in a Koreatown apartment &mdash; drum bearing failure. Replaced bearing. Vibration gone, confirmed quiet spin cycle before leaving.</p>
+        <div class="ex-title">Closes, but won&rsquo;t start</div>
+        <p class="ex-body">The lock never reports that the door is shut.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$320</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM drum bearing kit</span><span class="ex-row-val">$110</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$341</span></div>
+          <div class="ex-row"><span class="ex-row-label">Door lock, parts and labor</span><span class="ex-row-val">$350</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">waived</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$350</span></div>
         </div>
       </div>
       <div class="example-card">
         <span class="ex-tag">Example 3</span>
-        <div class="ex-title">Front-loader door won&rsquo;t lock &mdash; door lock error</div>
-        <p class="ex-body">Whirlpool front-load &mdash; door latch assembly failed. High-use rental unit. Replaced latch, cleared error code, confirmed lock cycling.</p>
+        <div class="ex-title">Shakes and walks</div>
+        <p class="ex-body">The washer was never leveled. You decide to turn the feet yourself.</p>
         <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$200</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM door latch</span><span class="ex-row-val">$65</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$176</span></div>
-        </div>
-      </div>
-      <div class="example-card">
-        <span class="ex-tag">Example 4</span>
-        <div class="ex-title">Miele W1 not spinning &mdash; fault code on the display</div>
-        <p class="ex-body">Miele W1 front-load &mdash; drive motor fault. OEM Miele part sourced and replaced. Machine back to full operation.</p>
-        <div class="ex-cost">
-          <div class="ex-row"><span class="ex-row-label">Labor</span><span class="ex-row-val">$380</span></div>
-          <div class="ex-row"><span class="ex-row-label">OEM Miele motor part</span><span class="ex-row-val">$180</span></div>
-          <div class="ex-row"><span class="ex-row-label">Diagnostic (applied)</span><span class="ex-row-val">&minus;$89</span></div>
-          <div class="ex-total"><span>Left to pay after the diagnostic</span><span class="ex-total-val">$471</span></div>
+          <div class="ex-row"><span class="ex-row-label">Repair</span><span class="ex-row-val">none</span></div>
+          <div class="ex-row"><span class="ex-row-label">Diagnostic</span><span class="ex-row-val">$89</span></div>
+          <div class="ex-total"><span>Total</span><span class="ex-total-val">$89</span></div>
         </div>
       </div>
     </div>
@@ -436,17 +410,9 @@ const wave46OrgSchema = mergeCredentials({
 <section class="section">
   <div class="container">
     <p class="sl">FAQ</p>
-    <h2>Questions about washing machine repair costs in Los Angeles</h2>
+    <h2>Washing Machine repair cost: common questions</h2>
     <div class="faq-list">
-      <div class="faq-item"><div class="faq-q">How much does washing machine repair cost in Los Angeles?</div><div class="faq-a">Labor typically runs $150&ndash;$380 for standard brands depending on the repair type. Parts are quoted separately after diagnosis. The $89 diagnostic fee applies to the repair total when you approve the work. Miele and Bosch luxury washers run $280&ndash;$560+ in labor.</div></div>
-      <div class="faq-item"><div class="faq-q">Why do you quote labor and parts separately?</div><div class="faq-a">Many LA repair companies use flat-rate BlueBook pricing that bundles labor and parts into a single number. A drain pump filter clog with no part needed should not cost the same as a drum bearing replacement. We quote separately so the price reflects your actual repair.</div></div>
-      <div class="faq-item"><div class="faq-q">Are parts included in the quoted labor price?</div><div class="faq-a">No &mdash; all prices on this page are labor only. After diagnosis we quote the specific part needed as a separate line item. OEM parts wherever available. You see the full total before approving anything.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does stacked washer-dryer repair cost in Los Angeles?</div><div class="faq-a">Stacked unit repair uses the same labor rates as standard units but may include an access surcharge for tight installations. We assess access on arrival and confirm the total before starting. Stacked units are extremely common in West Hollywood, Silver Lake, and Koreatown &mdash; our technicians know these configurations well.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does Miele washer repair cost in Los Angeles?</div><div class="faq-a">Labor for Miele washer repair runs $280&ndash;$560+ depending on the failure. Miele uses proprietary European components at a premium price. Parts are quoted separately so you see exactly what the OEM Miele components cost.</div></div>
-      <div class="faq-item"><div class="faq-q">What is the $89 diagnostic fee?</div><div class="faq-a">We charge $89 to come out and diagnose the problem. That fee applies to the repair total when you approve the work &mdash; effectively free when we fix it. If you decide not to repair, you pay $89 and we leave.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does it cost to fix a washer that won't drain in LA?</div><div class="faq-a">Labor $160&ndash;$340 plus the part. Most common: a clogged drain-pump filter (often a sock or coin, sometimes a no-parts clean-out) or a failed drain pump. We check the filter and hose before quoting a pump. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">How much does it cost to fix a washer that won't spin in LA?</div><div class="faq-a">Labor $180&ndash;$380 plus the part. On a top-loader a failed lid switch/lid-lock stops the spin by design; on either type a worn belt, coupling, or motor can be the cause. We test the lid switch, belt, and motor before quoting so a cheap switch isn't priced like a motor. The $89 diagnostic applies to the repair.</div></div>
-      <div class="faq-item"><div class="faq-q">What warranty do you provide on washer repair?</div><div class="faq-a">90 days on parts and labor. Same issue within 90 days &mdash; we come back at no charge. OEM parts wherever available.</div></div>
+      {faqs.map((f) => (<div class="faq-item"><div class="faq-q">{f.q}</div><div class="faq-a">{f.a}</div></div>))}
     </div>
   </div>
 </section>
@@ -472,7 +438,7 @@ const wave46OrgSchema = mergeCredentials({
 <section class="bottom-cta">
   <div class="container">
     <h2>Washer not working?</h2>
-    <p>$89 diagnostic, same day available across Los Angeles. Labor and parts quoted separately &mdash; stacked units, front-load, top-load, all brands.</p>
+    <p>$89 diagnostic, waived with the repair. Same-day across Southern California in most cases.</p>
     <div class="bottom-ctas">
       <a href="tel:+14243250520" class="btn-red">&#9990; Call (424) 325-0520</a>
       <a href="/contact/" class="btn-outline">Book Online</a>
