@@ -52,21 +52,10 @@
 - **Правило:** грепать → читать контекст каждого вхождения → только потом править. Число из
   грепа само по себе не значит ничего.
 
-### 2.2 "Factory-trained" — статус
+### 2.2 "Factory-trained" — запрещено (решение владельца 2027-01-01)
 
-**Не запрещено.** В апреле 2026 writer-strategy кластера 17 (`wiki/page-plans/
-METHODOLOGY-GAPS.md:823`, `wiki/handoff/terminal-T1-pause-2026-04-21-evening.md:1146`)
-**предписывала** позиционирование «factory-trained appliance-repair authority» — отсюда
-122 вхождения на страницах той эпохи.
-
-**Status: pending Roman's factual ruling [дата будет проставлена при решении]** — прошли ли
-техники программы обучения производителей, да или нет. До ответа фразу не трогаем.
-
-**Защищено при любом исходе:** честные дисклеймеры вида «Are you Sub-Zero Factory-Certified?
-**No, factory-trained but independent**», «We're not factory-certified, and we say so
-plainly» (`/brands/sub-zero/`, `/brands/rational/`, `/brands/thermador/`, `/brands/bosch/`,
-`/brands/miele/`, `/brands/cove/` и др., ~24 вхождения). Это ровно та честность, которой
-требует `factual-accuracy.md`, и она отличает нас от конкурентов. Слепой свип их бы снёс.
+Техники не проходили обучение ни у одного производителя. Фразу не писать нигде. Честный
+дисклеймер остаётся без неё: «No. We're an independent shop, not factory-certified.»
 
 ## 3. Шесть правил живого голоса
 

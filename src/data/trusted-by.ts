@@ -15,6 +15,8 @@
 //   - FRANCHISES — IHOP Lake Elsinore, Ramada by Wyndham Culver City, Krispy Krunchy
 //     Chicken: no franchise-brand logo or corporate imagery, ever — text tile only
 //     (IHOP: text name + our job photo on its card).
+//   - Wave 3 (owner, 2027-01-01): named on the owner's say-so, client permission NOT recorded —
+//     so the block must not claim "named with permission".
 //   - Wave 2 (owner, 10.10.2026): strip tiles only, NO case cards — we have no
 //     verified job details for them. Add a card only from a Fixar record.
 //   - No invented quotes or testimonials, and NO Review / AggregateRating schema for
@@ -300,6 +302,108 @@ export const TRUSTED_BUSINESSES: TrustedBusiness[] = [
     area: 'Los Angeles',
     group: 'food'
   },
+  // ── Wave 3 (owner, 2027-01-01) — jobs completed and PAID in the CRM; text tiles, no logos.
+  //    Card only where the job record lists the actual work. ──
+  {
+    slug: 'yamashiro',
+    name: 'Yamashiro',
+    type: 'Restaurant',
+    area: 'Hollywood',
+    group: 'food'
+  },
+  {
+    slug: 'bluestone-lane',
+    name: 'Bluestone Lane',
+    type: 'Cafe',
+    area: 'Beverly Grove, Los Angeles',
+    group: 'food',
+    card: {
+      date: '2025-12',
+      equipment: 'Rational oven and Ice-O-Matic ice machine',
+      problem: 'The Rational oven and the Ice-O-Matic ice machine both needed repair.',
+      work: 'Our technician replaced the filter and drain valve on the oven and the water valve on the ice machine.',
+      outcome: 'repaired',
+      photos: [],
+      relatedServicePaths: ['/brands/rational/', '/commercial/oven-repair/combi-oven-repair/', '/commercial/ice-machines/'],
+      fixarJob: 'HCP 943-1'
+    }
+  },
+  {
+    slug: 'toms-watch-bar',
+    name: "Tom's Watch Bar",
+    type: 'Sports bar',
+    area: 'Inglewood',
+    group: 'food'
+  },
+  {
+    slug: 'paris-baguette-monrovia',
+    name: 'Paris Baguette — Monrovia',
+    type: 'Bakery cafe (franchise)',
+    area: 'Monrovia',
+    group: 'food'
+  },
+  {
+    slug: 'breadhead',
+    name: 'Breadhead',
+    type: 'Bakery',
+    area: 'Santa Monica',
+    group: 'food'
+  },
+  {
+    slug: 'palihotel-culver-city',
+    name: 'Palihotel Culver City',
+    type: 'Hotel',
+    area: 'Culver City',
+    group: 'food'
+  },
+  {
+    slug: 'monte-de-oro-winery',
+    name: 'Monte De Oro Winery',
+    type: 'Winery',
+    area: 'Temecula',
+    group: 'food',
+    card: {
+      date: '2026-11',
+      equipment: 'Waring WPG300 panini grill',
+      problem: 'The double panini grill was not working and needed maintenance.',
+      work: 'Our technician replaced both power switches with genuine Waring parts, then cleaned and re-seasoned the cast iron plates.',
+      outcome: 'repaired',
+      photos: [],
+      relatedServicePaths: ['/commercial/grill-repair/'],
+      fixarJob: '101601'
+    }
+  },
+  {
+    slug: 'east-los-angeles-doctors-hospital',
+    name: 'East Los Angeles Doctors Hospital',
+    type: 'Hospital',
+    area: 'East Los Angeles',
+    group: 'institution'
+  },
+  {
+    slug: 'smashbox-studios',
+    name: 'Smashbox Studios',
+    type: 'Photo studio',
+    area: 'Culver City',
+    group: 'institution',
+    card: {
+      date: '2025-08',
+      equipment: 'LG stacked commercial washer',
+      problem: 'The washer was leaking.',
+      work: 'Our technician replaced the detergent dispenser, the door boot seal and its clamp.',
+      outcome: 'repaired',
+      photos: [],
+      relatedServicePaths: ['/commercial/washer-repair/'],
+      fixarJob: 'HCP 423'
+    }
+  },
+  {
+    slug: 'pico-rivera-golf-park',
+    name: 'Pico Rivera Golf Park',
+    type: 'Golf course',
+    area: 'Pico Rivera',
+    group: 'institution'
+  },
   {
     slug: 'coast-plaza-hospital',
     name: 'Coast Plaza Hospital',
@@ -323,7 +427,17 @@ export const TRUSTED_BUSINESSES: TrustedBusiness[] = [
     area: 'Los Angeles',
     group: 'institution',
     featured: true,
-    logo: { src: `${L}blind-childrens-center.webp`, width: 275, height: 120 }
+    logo: { src: `${L}blind-childrens-center.webp`, width: 275, height: 120 },
+    card: {
+      date: '2026-03',
+      equipment: 'Commercial gas dryer',
+      problem: 'The dryer was not heating.',
+      work: 'Our technician replaced the igniter.',
+      outcome: 'repaired',
+      photos: [],
+      relatedServicePaths: ['/commercial/dryer-repair/'],
+      fixarJob: 'HCP 1446'
+    }
   },
   {
     slug: 'boys-girls-club-santa-ana',

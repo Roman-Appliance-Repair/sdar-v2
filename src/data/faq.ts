@@ -58,7 +58,7 @@ export const HOMEPAGE_FAQ: FAQItem[] = [
   {
     question: 'Can you repair high-end and luxury appliances?',
     answer:
-      'Absolutely. We specialize in luxury brands like Sub-Zero, Wolf, Viking, Thermador, La Cornue, BlueStar, and Gaggenau. Our technicians are factory-trained for these brands and stock specialty parts.'
+      'Absolutely. We specialize in luxury brands like Sub-Zero, Wolf, Viking, Thermador, La Cornue, BlueStar, and Gaggenau. We are an independent shop, not factory-certified, and our techs install OEM parts.'
   },
   {
     question: 'How do I schedule a repair?',
