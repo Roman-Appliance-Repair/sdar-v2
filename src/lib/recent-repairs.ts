@@ -139,8 +139,8 @@ export interface ServiceMatch {
 /** Hub path → which jobs belong there. A hub missing here shows no block. */
 export const SERVICE_MATCH: Record<string, ServiceMatch> = {
   '/services/dryer-repair/': { include: /dryer/i, commercial: false },
-  '/services/washer-repair/': { include: /washer/i, commercial: false },
-  '/services/laundry-repair/': { include: /washer|dryer/i, commercial: false },
+  '/services/washer-repair/': { include: /\bwasher/i, commercial: false },
+  '/services/laundry-repair/': { include: /\bwasher|dryer/i, commercial: false },
   '/services/stackable-washer-dryer-repair/': { include: /stackable|combo|washer\/dryer|dryer and washer/i, commercial: false },
   '/services/refrigerator-repair/': { include: /refrigerator/i, commercial: false },
   '/services/built-in-refrigerator-repair/': { include: /built-in (refrigerator|freezer)/i, commercial: false },
@@ -159,8 +159,8 @@ export const SERVICE_MATCH: Record<string, ServiceMatch> = {
   '/services/trash-compactor-repair/': { include: /trash compactor/i, commercial: false },
   '/services/fireplace-repair/': { include: /fireplace/i, commercial: false },
   '/commercial/dryer-repair/': { include: /dryer/i, commercial: true },
-  '/commercial/washer-repair/': { include: /washer/i, commercial: true },
-  '/commercial/laundry-repair/': { include: /washer|dryer/i, commercial: true },
+  '/commercial/washer-repair/': { include: /\bwasher/i, commercial: true },
+  '/commercial/laundry-repair/': { include: /\bwasher|dryer/i, commercial: true },
   '/commercial/dishwasher-repair/': { include: /dishwasher/i, commercial: true },
   '/commercial/oven-repair/': { include: /oven|broiler/i, exclude: /microwave/i, commercial: true },
   '/commercial/stove-repair/': { include: /range|stove/i, exclude: /hood/i, commercial: true },
